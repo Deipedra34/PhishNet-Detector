@@ -1,0 +1,65 @@
+name: Security Scan
+
+# Looks for known-vulnerable dependencies and common security bugs in the code.
+# Separate from CI: a finding here doesn't block the build or a release, but the run
+# fails so it's visible on the commit and in the Actions tab.
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes an older, still-running scan pointless.
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-check:
+    name: OWASP Dependency-Check (Maven)
+    runs-on: ubuntu-latest
+    # The first run downloads the whole NVD database, which takes a while without an API key.
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 26
+        uses: actions/setup-java@v6
+        with:
+          java-version: '26'
+          distribution: 'temurin'
+          cache: maven
+
+      # The vulnerability database is kept between runs, so later runs only fetch
+      # what changed. Each run saves its updated copy under a new key.
+      - name: Restore the vulnerability database
+        uses: actions/cache@v6
+        with:
+          path: ~/.dependency-check/data
+          key: dependency-check-data-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            dependency-check-data-${{ runner.os }}-
+
+      # The plugin and its settings (fail on CVSS >= 7, report formats) are declared in
+      # pom.xml under pluginManagement. An NVD API key (free from
+      # https://nvd.nist.gov/developers/request-an-api-key) makes the database download
+      # much faster; add it as the NVD_API_KEY repository secret. Without it the scan
+      # still runs, only slower.
+      - name: Scan Maven dependencies
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          key_option=()
+          if [ -n "$NVD_API_KEY" ]; then
+            key_option=(-DnvdApiKeyEnvironmentVariable=NVD_API_KEY)
+          else
+            echo "::notice::The NVD_API_KEY secret is not set - the vulnerability database download is slower without it."
+          fi
+          mvn -B org.owasp:dependency-check-maven:check \
+            -DdataDirectory="$HOME/.dependency-check/data" \
+            "${key_option[@]}"

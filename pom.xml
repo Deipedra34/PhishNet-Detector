@@ -37,6 +37,9 @@
         <maven.surefire.plugin.version>3.2.5</maven.surefire.plugin.version>
         <maven.resources.plugin.version>3.3.1</maven.resources.plugin.version>
         <jacoco.plugin.version>0.8.15</jacoco.plugin.version>
+        <!-- 12.x: dependency-check 13 refuses to update its database without an NVD API key.
+             12.x works without one (slowly) and uses one when the workflow provides it. -->
+        <dependency.check.plugin.version>12.2.2</dependency.check.plugin.version>
 
         <main.class>com.phishnet.cli.Main</main.class>
 
@@ -153,6 +156,32 @@
                 </includes>
             </resource>
         </resources>
+
+        <!-- Not bound to any phase, so normal builds never run it: the Security Scan
+             workflow (.github/workflows/security-scan.yml) calls it explicitly with
+             mvn org.owasp:dependency-check-maven:check -->
+        <pluginManagement>
+            <plugins>
+                <!-- OWASP Dependency-Check: compares the runtime dependencies (test scope is
+                     skipped) with the NVD's known vulnerabilities. Fails on CVSS 7.0 and up,
+                     i.e. high and critical severity. -->
+                <plugin>
+                    <groupId>org.owasp</groupId>
+                    <artifactId>dependency-check-maven</artifactId>
+                    <version>${dependency.check.plugin.version}</version>
+                    <configuration>
+                        <failBuildOnCVSS>7</failBuildOnCVSS>
+                        <formats>
+                            <format>HTML</format>
+                            <format>JSON</format>
+                            <format>SARIF</format>
+                        </formats>
+                        <!-- Sonatype OSS Index now requires an account; the NVD data is enough. -->
+                        <ossIndexAnalyzerEnabled>false</ossIndexAnalyzerEnabled>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
 
         <plugins>
             <plugin>

@@ -18,6 +18,12 @@ updates:
     open-pull-requests-limit: 10
     commit-message:
       prefix: "Maven"
+    ignore:
+      # dependency-check-maven 13 refuses to run without an NVD API key, which the
+      # security scan doesn't require; stay on 12.x (see the comment in pom.xml).
+      - dependency-name: "org.owasp:dependency-check-maven"
+        update-types:
+          - "version-update:semver-major"
     groups:
       maven-minor-and-patch:
         update-types:
