@@ -63,3 +63,29 @@ jobs:
           mvn -B org.owasp:dependency-check-maven:check \
             -DdataDirectory="$HOME/.dependency-check/data" \
             "${key_option[@]}"
+
+  npm-audit:
+    name: npm audit (dashboard)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: dashboard
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # npm audit works from a lockfile, and the dashboard doesn't commit one: resolve
+      # the dependency tree from package.json without downloading or running anything.
+      - name: Resolve the dependency tree
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      # Fails on high and critical advisories; moderate and low ones are listed but don't fail.
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
