@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The project targets Java 26 (see maven.compiler.* in pom.xml).
       # setup-java's built-in cache keys off the pom.xml hashes.
