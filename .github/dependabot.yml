@@ -1,0 +1,53 @@
+# Automated dependency update pull requests.
+#
+# Every Monday, Dependabot checks the Maven build (pom.xml), the web dashboard's npm
+# packages (dashboard/package.json), and the action versions used in
+# .github/workflows. Minor and patch updates are grouped into one pull request per
+# ecosystem; major updates, which are more likely to need code changes, get a pull
+# request each. Security updates for vulnerable dependencies are opened as soon as an
+# advisory is published, independent of this schedule (enable "Dependabot security
+# updates" under Settings > Code security).
+version: 2
+
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "Maven"
+    groups:
+      maven-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "npm"
+    directory: "/dashboard"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "Dashboard"
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "CI"
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
