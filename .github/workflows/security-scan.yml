@@ -25,34 +25,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The NVD rate-limits clients without an API key so heavily that Dependency-Check
-  # can't download its database, so the scan needs a (free) key. Without the secret it
-  # is skipped with a warning instead of failing at random; the other scans still run.
-  nvd-api-key:
-    name: Check for an NVD API key
-    runs-on: ubuntu-latest
-    outputs:
-      available: ${{ steps.check.outputs.available }}
-    steps:
-      - name: Check the NVD_API_KEY secret
-        id: check
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-        run: |
-          if [ -n "$NVD_API_KEY" ]; then
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Dependency-Check skipped::Request a free NVD API key at https://nvd.nist.gov/developers/request-an-api-key and add it as the NVD_API_KEY repository secret to scan the Maven dependencies."
-          fi
-
   dependency-check:
     name: OWASP Dependency-Check (Maven)
-    needs: nvd-api-key
-    if: needs.nvd-api-key.outputs.available == 'true'
     runs-on: ubuntu-latest
-    # The first run downloads the whole NVD database; later runs only fetch updates.
-    timeout-minutes: 60
+    # The first run downloads the whole NVD data feed; later runs only fetch updates.
+    timeout-minutes: 30
     # For uploading the SARIF report to the Security tab.
     permissions:
       contents: read
@@ -79,16 +56,12 @@ jobs:
           restore-keys: |
             dependency-check-data-${{ runner.os }}-
 
-      # The plugin and its settings (fail on CVSS >= 7, report formats) are declared in
-      # pom.xml under pluginManagement. The key is read from the environment, so it
-      # never appears on the command line or in Maven's debug output.
+      # The plugin and its settings (fail on CVSS >= 7, the NVD data feed, report
+      # formats) are declared in pom.xml under pluginManagement.
       - name: Scan Maven dependencies
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
           mvn -B org.owasp:dependency-check-maven:check \
-            -DdataDirectory="$HOME/.dependency-check/data" \
-            -DnvdApiKeyEnvironmentVariable=NVD_API_KEY
+            -DdataDirectory="$HOME/.dependency-check/data"
 
       # Kept even when the scan fails on a finding - that's when the report matters most.
       - name: Upload Dependency-Check report

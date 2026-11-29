@@ -175,14 +175,16 @@
             <plugins>
                 <!-- OWASP Dependency-Check: compares the runtime dependencies (test scope is
                      skipped) with the NVD's known vulnerabilities. Fails on CVSS 7.0 and up,
-                     i.e. high and critical severity. Needs an NVD API key to download its
-                     database: -DnvdApiKeyEnvironmentVariable=NVD_API_KEY -->
+                     i.e. high and critical severity. The vulnerability data comes from the
+                     NVD's public JSON data feeds, which need no API key (the NVD API itself
+                     rate-limits clients without a key too strictly to download it). -->
                 <plugin>
                     <groupId>org.owasp</groupId>
                     <artifactId>dependency-check-maven</artifactId>
                     <version>${dependency.check.plugin.version}</version>
                     <configuration>
                         <failBuildOnCVSS>7</failBuildOnCVSS>
+                        <nvdDatafeedUrl>https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz</nvdDatafeedUrl>
                         <formats>
                             <format>HTML</format>
                             <format>JSON</format>
