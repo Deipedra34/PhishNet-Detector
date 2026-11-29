@@ -63,6 +63,7 @@ menu. See [Languages](#languages).
 - [Docker](#docker)
 - [Configuration](#configuration)
 - [Testing](#testing)
+- [Security](#security)
 - [Project layout](#project-layout)
 - [Contributing](#contributing)
 - [License](#license)
@@ -2414,6 +2415,52 @@ card, the translations, and the language switcher), run separately from Maven:
 cd dashboard && npm install && npm test
 ```
 
+## Security
+
+Dependencies and code are scanned automatically, separately from the build:
+
+| Tool | What it checks | When |
+| --- | --- | --- |
+| [Dependabot](.github/dependabot.yml) | Opens pull requests that update the Maven dependencies, the dashboard's npm packages, and the GitHub Actions used by the workflows; minor and patch updates are grouped into one pull request per ecosystem | Weekly (Mondays); with *Dependabot security updates* turned on (Settings > Code security), also right away for a published advisory |
+| [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/) | The Java runtime dependencies against the NVD's known vulnerabilities; fails on CVSS 7.0 and up (high and critical). Needs an NVD API key, see below | Security Scan workflow |
+| `npm audit` | The web dashboard's npm packages; fails on high and critical advisories | Security Scan workflow |
+| [CodeQL](https://codeql.github.com/) | Static analysis of the Java code and of the dashboard's and extension's JavaScript for common security bugs | Security Scan workflow |
+
+The [Security Scan workflow](.github/workflows/security-scan.yml) runs on every push
+and pull request to `main`, every Monday (to catch advisories published for
+dependencies that haven't changed), and on demand from the Actions tab. It doesn't
+block CI or a release: a finding marks the scan's own run as failed.
+
+**Viewing the results:**
+
+- **Actions tab** - open a *Security Scan* run to see each job's output. Its
+  artifacts hold the full reports: `dependency-check-report` (HTML, JSON, and SARIF),
+  `npm-audit-report` (JSON), and `codeql-results-<language>` (SARIF), kept for 30 days.
+- **Security tab** - *Code scanning* lists the CodeQL and Dependency-Check findings,
+  and *Dependabot* lists vulnerable dependencies along with the pull requests that fix
+  them.
+
+**NVD API key.** Dependency-Check downloads the NVD vulnerability database (and keeps
+it in the Actions cache, so later runs only fetch updates). The NVD rate-limits clients
+without an API key too strictly for that download to finish, so the scan needs a free
+[NVD API key](https://nvd.nist.gov/developers/request-an-api-key): add it as a
+repository secret named `NVD_API_KEY` (Settings > Secrets and variables > Actions), and
+under the same name in the Dependabot secrets on that page if Dependabot's pull requests
+should be scanned too. Until the secret exists, the Dependency-Check job is skipped
+with a warning on the run, and the other scans run as usual.
+
+To run the same checks locally:
+
+```bash
+# Maven dependencies; the report is written to target/dependency-check-report.html
+NVD_API_KEY=<your key> mvn org.owasp:dependency-check-maven:check -DnvdApiKeyEnvironmentVariable=NVD_API_KEY
+
+# Dashboard npm packages
+cd dashboard && npm install --package-lock-only && npm audit
+```
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## Project layout
 
 ```
@@ -2442,7 +2489,9 @@ src/test/resources/emails/   .eml fixtures (phishing and legitimate)
 Dockerfile, .dockerignore    container image (see Docker)
 dashboard/                   React + Vite web dashboard (see Web Dashboard)
 browser-extension/           Chrome/Edge/Firefox extension (see Browser extension)
-.github/workflows/           ci.yml, release.yml, docker-publish.yml
+.github/workflows/           ci.yml, release.yml, docker-publish.yml, security-scan.yml (see Security)
+.github/dependabot.yml       weekly dependency update pull requests (see Security)
+SECURITY.md                  how to report a vulnerability
 ```
 
 ## Contributing
