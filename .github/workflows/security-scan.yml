@@ -25,11 +25,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The NVD rate-limits clients without an API key so heavily that Dependency-Check
+  # can't download its database, so the scan needs a (free) key. Without the secret it
+  # is skipped with a warning instead of failing at random; the other scans still run.
+  nvd-api-key:
+    name: Check for an NVD API key
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - name: Check the NVD_API_KEY secret
+        id: check
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: |
+          if [ -n "$NVD_API_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Dependency-Check skipped::Request a free NVD API key at https://nvd.nist.gov/developers/request-an-api-key and add it as the NVD_API_KEY repository secret to scan the Maven dependencies."
+          fi
+
   dependency-check:
     name: OWASP Dependency-Check (Maven)
+    needs: nvd-api-key
+    if: needs.nvd-api-key.outputs.available == 'true'
     runs-on: ubuntu-latest
-    # The first run downloads the whole NVD database, which takes a while without an API key.
-    timeout-minutes: 90
+    # The first run downloads the whole NVD database; later runs only fetch updates.
+    timeout-minutes: 60
     # For uploading the SARIF report to the Security tab.
     permissions:
       contents: read
@@ -57,23 +80,15 @@ jobs:
             dependency-check-data-${{ runner.os }}-
 
       # The plugin and its settings (fail on CVSS >= 7, report formats) are declared in
-      # pom.xml under pluginManagement. An NVD API key (free from
-      # https://nvd.nist.gov/developers/request-an-api-key) makes the database download
-      # much faster; add it as the NVD_API_KEY repository secret. Without it the scan
-      # still runs, only slower.
+      # pom.xml under pluginManagement. The key is read from the environment, so it
+      # never appears on the command line or in Maven's debug output.
       - name: Scan Maven dependencies
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          key_option=()
-          if [ -n "$NVD_API_KEY" ]; then
-            key_option=(-DnvdApiKeyEnvironmentVariable=NVD_API_KEY)
-          else
-            echo "::notice::The NVD_API_KEY secret is not set - the vulnerability database download is slower without it."
-          fi
           mvn -B org.owasp:dependency-check-maven:check \
             -DdataDirectory="$HOME/.dependency-check/data" \
-            "${key_option[@]}"
+            -DnvdApiKeyEnvironmentVariable=NVD_API_KEY
 
       # Kept even when the scan fails on a finding - that's when the report matters most.
       - name: Upload Dependency-Check report
