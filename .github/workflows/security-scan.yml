@@ -89,3 +89,38 @@ jobs:
       # Fails on high and critical advisories; moderate and low ones are listed but don't fail.
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # security-events: write lets the results appear in the repository's Security tab
+    # (Code scanning alerts).
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # java-kotlin: the CLI, REST API, and everything under src/.
+        # javascript-typescript: the web dashboard and the browser extension.
+        language: [ 'java-kotlin', 'javascript-typescript' ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # build-mode none analyzes the sources without compiling them, so the scan
+      # doesn't depend on the JDK 26 toolchain or the Node build.
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"
