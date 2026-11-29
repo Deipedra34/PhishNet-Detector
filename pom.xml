@@ -19,7 +19,7 @@
         <!-- Filled in by JaCoCo's prepare-agent; empty when it doesn't run. -->
         <argLine></argLine>
 
-        <junit.version>5.10.2</junit.version>
+        <junit.version>6.1.3</junit.version>
         <snakeyaml.version>2.2</snakeyaml.version>
         <jakarta.mail.version>2.1.3</jakarta.mail.version>
         <angus.mail.version>2.0.3</angus.mail.version>
