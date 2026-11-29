@@ -2,19 +2,26 @@ name: Security Scan
 
 # Looks for known-vulnerable dependencies and common security bugs in the code.
 # Separate from CI: a finding here doesn't block the build or a release, but the run
-# fails so it's visible on the commit and in the Actions tab.
+# fails so it's visible on the commit and in the Actions tab. Every job uploads its
+# report as an artifact of the run; CodeQL and Dependency-Check findings also appear
+# in the Security tab (Code scanning).
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  # Weekly, so advisories published for dependencies that haven't changed are still caught.
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays 06:17 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 # A newer push to the same branch makes an older, still-running scan pointless.
+# Scheduled runs get their own group, so they never cancel a push's scan or the reverse.
 concurrency:
-  group: security-scan-${{ github.ref }}
+  group: security-scan-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     # The first run downloads the whole NVD database, which takes a while without an API key.
     timeout-minutes: 90
+    # For uploading the SARIF report to the Security tab.
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       - name: Checkout repository
@@ -64,6 +75,28 @@ jobs:
             -DdataDirectory="$HOME/.dependency-check/data" \
             "${key_option[@]}"
 
+      # Kept even when the scan fails on a finding - that's when the report matters most.
+      - name: Upload Dependency-Check report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-check-report
+          path: |
+            target/dependency-check-report.html
+            target/dependency-check-report.json
+            target/dependency-check-report.sarif
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Show findings in the Security tab
+        if: always() && hashFiles('target/dependency-check-report.sarif') != ''
+        # A report the code scanning API won't take shouldn't hide the scan's own result.
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: target/dependency-check-report.sarif
+          category: dependency-check
+
   npm-audit:
     name: npm audit (dashboard)
     runs-on: ubuntu-latest
@@ -86,9 +119,22 @@ jobs:
       - name: Resolve the dependency tree
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
+      # The full report (every severity) for the artifact; never fails the step.
+      - name: Write npm audit report
+        run: npm audit --json > npm-audit-report.json || true
+
       # Fails on high and critical advisories; moderate and low ones are listed but don't fail.
       - name: Audit npm dependencies
         run: npm audit --audit-level=high
+
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: npm-audit-report
+          path: dashboard/npm-audit-report.json
+          if-no-files-found: ignore
+          retention-days: 30
 
   codeql:
     name: CodeQL (${{ matrix.language }})
@@ -120,7 +166,18 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: none
 
+      # Results go to the Security tab; a copy of the SARIF file is kept as an artifact.
       - name: Analyze
         uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
+          output: ${{ runner.temp }}/codeql-results
+
+      - name: Upload CodeQL results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codeql-results-${{ matrix.language }}
+          path: ${{ runner.temp }}/codeql-results
+          if-no-files-found: ignore
+          retention-days: 30
