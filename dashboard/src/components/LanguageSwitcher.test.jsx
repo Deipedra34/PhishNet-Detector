@@ -18,7 +18,7 @@ function okServer() {
 
 function renderDashboard() {
   return render(
-    <MemoryRouter initialEntries={["/somewhere"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <MemoryRouter initialEntries={["/somewhere"]}>
       <Routes>
         <Route element={<Layout />}>
           <Route path="*" element={<NotFoundPage />} />

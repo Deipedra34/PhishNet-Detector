@@ -1603,7 +1603,7 @@ and it asks the API for scan results and errors in the same language (see
 
 ### Running it
 
-Build the dashboard once (Node.js 18.18+), then start the server from the repository root:
+Build the dashboard once (Node.js 22.22+, 24.15+, or 26+), then start the server from the repository root:
 
 ```bash
 cd dashboard && npm install && npm run build && cd ..

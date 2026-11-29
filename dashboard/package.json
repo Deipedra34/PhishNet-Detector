@@ -5,7 +5,7 @@
   "description": "Web dashboard for the PhishNet Detector REST API",
   "type": "module",
   "engines": {
-    "node": ">=18.18"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "dev": "vite",
@@ -17,15 +17,15 @@
   "dependencies": {
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-router-dom": "6.28.0"
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.0",
     "@testing-library/jest-dom": "6.6.3",
     "@testing-library/react": "16.1.0",
-    "@vitejs/plugin-react": "4.3.4",
-    "jsdom": "25.0.1",
-    "vite": "5.4.11",
-    "vitest": "2.1.8"
+    "@vitejs/plugin-react": "6.3.0",
+    "jsdom": "31.0.1",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   }
 }

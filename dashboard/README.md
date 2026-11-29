@@ -13,7 +13,7 @@ A browser UI for [PhishNet Detector](../README.md), built with React and
 
 ## Requirements
 
-- Node.js 18.18 or newer, with npm
+- Node.js 22.22 or newer within the 22 line, 24.15 or newer, or 26 and up, with npm
 - A running PhishNet API (`phishnet serve`, Java 26). See the main README.
 
 ## Development
