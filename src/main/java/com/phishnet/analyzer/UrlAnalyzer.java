@@ -34,6 +34,9 @@ import java.util.regex.Pattern;
  */
 public final class UrlAnalyzer {
 
+    /** The "-" and "_" separators inside a domain label, e.g. "paypal-secure_login". */
+    private static final Pattern LABEL_SEPARATORS = Pattern.compile("[-_]");
+
     private static final Pattern IPV4_PATTERN = Pattern.compile(
             "^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$");
     private static final Pattern PERCENT_ENCODED_PATTERN = Pattern.compile("%[0-9A-Fa-f]{2}");
@@ -398,7 +401,7 @@ public final class UrlAnalyzer {
         // segment alone (split on the common "-"/"_" separators) is a close edit-distance
         // match even though the full domain isn't, and the substitution breaks plain
         // substring containment.
-        for (String token : domain.split("[-_]")) {
+        for (String token : LABEL_SEPARATORS.split(domain)) {
             if (token.isEmpty()) {
                 continue;
             }

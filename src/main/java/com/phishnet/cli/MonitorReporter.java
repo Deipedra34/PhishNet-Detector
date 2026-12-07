@@ -16,6 +16,7 @@ import java.time.Duration;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * {@code phishnet monitor}'s output, following the scan output conventions:
@@ -31,6 +32,7 @@ final class MonitorReporter implements MailMonitorService.Listener {
 
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final int MAX_FIELD_LENGTH = 120;
+    private static final Pattern CONTROL_CHARACTERS = Pattern.compile("\\p{Cntrl}+");
 
     private final PrintStream out;
     private final PrintStream err;
@@ -206,7 +208,7 @@ final class MonitorReporter implements MailMonitorService.Listener {
         if (value == null || value.isBlank()) {
             return fallback;
         }
-        String flat = value.replaceAll("\\p{Cntrl}+", " ").strip();
+        String flat = CONTROL_CHARACTERS.matcher(value).replaceAll(" ").strip();
         return flat.length() > MAX_FIELD_LENGTH ? flat.substring(0, MAX_FIELD_LENGTH - 1) + "…" : flat;
     }
 

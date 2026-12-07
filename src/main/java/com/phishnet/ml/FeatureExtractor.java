@@ -10,6 +10,7 @@ import com.phishnet.util.LevenshteinDistance;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -23,6 +24,9 @@ import java.util.stream.Collectors;
  * features are then mostly zeros - see {@link #canExtract}).
  */
 public final class FeatureExtractor {
+
+    /** The "-" and "_" separators inside a domain label (compiled once, not per URL). */
+    private static final Pattern LABEL_SEPARATORS = Pattern.compile("[-_]");
 
     /** {@code brand_distance} for domains with no near brand match, IP hosts, and exact brand matches. */
     public static final int BRAND_DISTANCE_CAP = 10;
@@ -89,7 +93,7 @@ public final class FeatureExtractor {
             return BRAND_DISTANCE_CAP;
         }
         int best = BRAND_DISTANCE_CAP;
-        for (String segment : domain.split("[-_]")) {
+        for (String segment : LABEL_SEPARATORS.split(domain)) {
             if (segment.isEmpty()) {
                 continue;
             }

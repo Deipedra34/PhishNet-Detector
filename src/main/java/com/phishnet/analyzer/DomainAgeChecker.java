@@ -92,6 +92,10 @@ public final class DomainAgeChecker {
     private record DateShape(Pattern pattern, int yearGroup, int monthGroup, int dayGroup) {
     }
 
+    /** A referral's scheme prefix ("whois://", "http://", ...) and anything after the host. */
+    private static final Pattern REFERRAL_SCHEME = Pattern.compile("^(?:whois|rwhois|https?)://");
+    private static final Pattern REFERRAL_PORT_OR_PATH = Pattern.compile("[:/].*$");
+
     /** Tried in order against the text after a creation label; first valid date wins. */
     private static final List<DateShape> DATE_SHAPES = List.of(
             // 1997-09-15T04:00:00Z, 2003-03-17 12:20:05, 2004.06.11, 2001/01/01
@@ -343,9 +347,8 @@ public final class DomainAgeChecker {
         }
         Matcher m = pattern.matcher(response);
         while (m.find()) {
-            String server = m.group(1).toLowerCase(Locale.ROOT)
-                    .replaceFirst("^(?:whois|rwhois|https?)://", "")
-                    .replaceFirst("[:/].*$", "");
+            String server = REFERRAL_SCHEME.matcher(m.group(1).toLowerCase(Locale.ROOT)).replaceFirst("");
+            server = REFERRAL_PORT_OR_PATH.matcher(server).replaceFirst("");
             // Registrars sometimes put a web URL here instead of a WHOIS host; only accept a bare hostname.
             if (VALID_DOMAIN.matcher(server).matches()) {
                 return Optional.of(server);
