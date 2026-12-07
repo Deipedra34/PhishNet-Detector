@@ -49,9 +49,18 @@ public final class UrlAnalyzer {
             "com.au", "com.br", "com.tr", "com.mx", "com.cn", "net.au");
 
     private final PhishNetConfig config;
+    /** The configured brand names, and the same names in lower case, in config order. */
+    private final String[] brands;
+    private final String[] lowerBrands;
 
     public UrlAnalyzer(PhishNetConfig config) {
         this.config = config;
+        // Computed once here rather than for every brand of every scanned URL.
+        this.brands = config.brands().toArray(String[]::new);
+        this.lowerBrands = new String[brands.length];
+        for (int i = 0; i < brands.length; i++) {
+            lowerBrands[i] = brands[i].toLowerCase(Locale.ROOT);
+        }
     }
 
     /**
@@ -343,8 +352,9 @@ public final class UrlAnalyzer {
 
         String decodedDomain = HomoglyphUtil.decodeHost(c.domain());
         String skeleton = HomoglyphUtil.toAsciiSkeleton(decodedDomain);
-        for (String brand : config.brands()) {
-            String normalizedBrand = brand.toLowerCase(Locale.ROOT);
+        for (int b = 0; b < brands.length; b++) {
+            String brand = brands[b];
+            String normalizedBrand = lowerBrands[b];
             if (skeleton.equals(normalizedBrand)) {
                 return List.of(new Signal("homograph", SignalCategory.URL,
                         Text.of("signal.homograph.brand", brand),
@@ -370,8 +380,8 @@ public final class UrlAnalyzer {
 
         String bestBrand = null;
         int bestDistance = Integer.MAX_VALUE;
-        for (String brand : config.brands()) {
-            String normalizedBrand = brand.toLowerCase(Locale.ROOT);
+        for (int b = 0; b < brands.length; b++) {
+            String normalizedBrand = lowerBrands[b];
             if (domain.equals(normalizedBrand)) {
                 return List.of(); // exact match to a known brand: not typosquatting
             }
@@ -388,8 +398,8 @@ public final class UrlAnalyzer {
         }
 
         // Combosquatting: brand name embedded in a longer domain, e.g. "paypal-secure-login".
-        for (String brand : config.brands()) {
-            String normalizedBrand = brand.toLowerCase(Locale.ROOT);
+        for (int b = 0; b < brands.length; b++) {
+            String normalizedBrand = lowerBrands[b];
             if (domain.length() > normalizedBrand.length() && domain.contains(normalizedBrand)) {
                 return List.of(new Signal("typosquatting", SignalCategory.URL,
                         Text.of("signal.typosquatting.embedded", normalizedBrand),
@@ -405,8 +415,8 @@ public final class UrlAnalyzer {
             if (token.isEmpty()) {
                 continue;
             }
-            for (String brand : config.brands()) {
-                String normalizedBrand = brand.toLowerCase(Locale.ROOT);
+            for (int b = 0; b < brands.length; b++) {
+                String normalizedBrand = lowerBrands[b];
                 if (token.equals(normalizedBrand)) {
                     continue; // exact segment match is handled by the substring check above
                 }
@@ -422,8 +432,9 @@ public final class UrlAnalyzer {
         // Brand impersonation via subdomain, e.g. "paypal.secure-login.com".
         if (!c.subdomain().isEmpty()) {
             for (String label : c.subdomain().split("\\.")) {
-                for (String brand : config.brands()) {
-                    if (label.equalsIgnoreCase(brand) && !domain.equals(brand.toLowerCase(Locale.ROOT))) {
+                for (int b = 0; b < brands.length; b++) {
+                    String brand = brands[b];
+                    if (label.equalsIgnoreCase(brand) && !domain.equals(lowerBrands[b])) {
                         return List.of(new Signal("typosquatting", SignalCategory.URL,
                                 Text.of("signal.typosquatting.subdomain", brand),
                                 c.host()));

@@ -34,6 +34,8 @@ public final class Messages {
     private static final Map<Locale, Messages> CACHE = new ConcurrentHashMap<>();
 
     private static volatile Messages current;
+    /** Messages.english(), which every scan result asks for; resolved once. */
+    private static volatile Messages english;
 
     private final Locale locale;
     private final ResourceBundle bundle;
@@ -60,7 +62,12 @@ public final class Messages {
     }
 
     public static Messages english() {
-        return forLocale(Locale.ENGLISH);
+        Messages messages = english;
+        if (messages == null) {
+            messages = forLocale(Locale.ENGLISH);
+            english = messages;
+        }
+        return messages;
     }
 
     /**
