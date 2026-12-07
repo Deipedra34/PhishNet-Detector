@@ -129,10 +129,48 @@ class ScanBenchmarkTest {
         record("");
     }
 
+    @Test
+    @Order(3)
+    void whoisReferralsAcrossThreads() throws InterruptedException {
+        // TLDs without a built-in registry server need an IANA referral first.
+        String[] tlds = {"xyz", "top", "tk", "online", "shop"};
+        List<String> urls = new ArrayList<>();
+        for (int i = 0; i < 1_000; i++) {
+            urls.add("https://example-store-" + (i % 100) + "." + tlds[i % tlds.length] + "/item/" + i);
+        }
+        record("## WHOIS-bound batch, 1,000 URLs on 100 domains in 5 TLDs that need an IANA referral"
+                + " (fake WHOIS server, 20 ms per query)");
+        record("");
+        record("| Threads | Median time | IANA referral queries | All WHOIS queries |");
+        record("| --- | --- | --- | --- |");
+        for (int threads : threadCounts()) {
+            AtomicInteger queries = new AtomicInteger();
+            AtomicInteger referrals = new AtomicInteger();
+            long[] times = new long[RUNS];
+            for (int run = 0; run < RUNS; run++) {
+                queries.set(0);
+                referrals.set(0);
+                WhoisClient slow = slowWhois(queries, 20);
+                DomainAgeChecker checker = new DomainAgeChecker((server, query, timeout) -> {
+                    if (server.equals("whois.iana.org")) {
+                        referrals.incrementAndGet();
+                    }
+                    return slow.query(server, query, timeout);
+                });
+                UrlScanner scanner = scanner(analysis -> checker.check(analysis.components()));
+                times[run] = timeNanos(() -> runParallel(scanner, urls, threads));
+            }
+            Arrays.sort(times);
+            record(String.format(Locale.ROOT, "| %d | %s | %d | %d |", threads, ms(times[RUNS / 2]),
+                    referrals.get(), queries.get()));
+        }
+        record("");
+    }
+
     // --- 2. end to end: phishnet --batch with history, and peak memory --------------------
 
     @Test
-    @Order(3)
+    @Order(4)
     void largeBatchEndToEndWithHistoryAndPeakMemory() throws IOException {
         Path batchFile = tempDir.resolve("urls.txt");
         Files.write(batchFile, corpus, StandardCharsets.UTF_8);
@@ -177,7 +215,7 @@ class ScanBenchmarkTest {
     // --- 3. JVM startup to first scan (separate processes) --------------------------------
 
     @Test
-    @Order(4)
+    @Order(5)
     void startupToFirstScan() throws IOException, InterruptedException {
         Path model = tempDir.resolve("model.json");
         String[] minimal = {"--url", "https://example.com/login", "--no-whois", "--no-threat-feeds", "--no-ml",
