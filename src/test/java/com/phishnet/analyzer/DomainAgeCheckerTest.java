@@ -415,4 +415,83 @@ class DomainAgeCheckerTest {
     private static DomainAgeResult known(long days) {
         return DomainAgeResult.known("example.com", TODAY.minusDays(days), days, "whois.test");
     }
+
+    // --- IANA referrals shared between threads ---------------------------------------
+
+    @Test
+    void concurrentLookupsInOneTldShareASingleIanaReferral() throws Exception {
+        java.util.concurrent.atomic.AtomicInteger ianaQueries = new java.util.concurrent.atomic.AtomicInteger();
+        WhoisClient slowIana = (server, query, timeoutMillis) -> {
+            if (server.equals("whois.iana.org")) {
+                ianaQueries.incrementAndGet();
+                sleep(150);
+                return "refer:        whois.nic.xyz\n";
+            }
+            return "Domain Name: " + query + "\nCreation Date: 2020-01-15T00:00:00Z\n";
+        };
+        DomainAgeChecker shared = checker(slowIana);
+
+        List<DomainAgeResult> results = checkConcurrently(shared, 24, "xyz");
+
+        assertEquals(1, ianaQueries.get());
+        for (DomainAgeResult result : results) {
+            assertTrue(result.isKnown(), result.toString());
+            assertEquals("whois.nic.xyz", result.whoisServer());
+        }
+    }
+
+    @Test
+    void aFailedReferralIsNotSharedAndLaterLookupsBehaveAsBefore() throws Exception {
+        WhoisClient refusing = (server, query, timeoutMillis) -> {
+            if (server.equals("whois.iana.org")) {
+                sleep(100);
+                throw new IOException("connection refused");
+            }
+            return "Creation Date: 2020-01-15T00:00:00Z\n";
+        };
+        DomainAgeChecker shared = checker(refusing);
+
+        // Threads waiting on the failing query neither hang nor get a result.
+        for (DomainAgeResult result : checkConcurrently(shared, 8, "top")) {
+            assertEquals(DomainAgeResult.Status.UNKNOWN, result.status());
+            assertTrue(result.reason().startsWith("WHOIS lookup failed: "), result.reason());
+        }
+        // A later lookup in that TLD fails fast, exactly as an unshared one did.
+        DomainAgeResult later = shared.check("another.top");
+        assertEquals("WHOIS lookup failed: whois.iana.org already failed earlier in this run", later.reason());
+    }
+
+    /** Looks up {@code count} different domains in {@code tld}, all starting at the same moment. */
+    private static List<DomainAgeResult> checkConcurrently(DomainAgeChecker checker, int count, String tld)
+            throws Exception {
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(count);
+        try {
+            java.util.concurrent.CountDownLatch start = new java.util.concurrent.CountDownLatch(1);
+            List<java.util.concurrent.Future<DomainAgeResult>> futures = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                String domain = "site-" + i + "." + tld;
+                futures.add(pool.submit(() -> {
+                    start.await();
+                    return checker.check(domain);
+                }));
+            }
+            start.countDown();
+            List<DomainAgeResult> results = new ArrayList<>();
+            for (java.util.concurrent.Future<DomainAgeResult> future : futures) {
+                results.add(future.get(30, java.util.concurrent.TimeUnit.SECONDS));
+            }
+            return results;
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    private static void sleep(long millis) throws IOException {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("interrupted", e);
+        }
+    }
 }

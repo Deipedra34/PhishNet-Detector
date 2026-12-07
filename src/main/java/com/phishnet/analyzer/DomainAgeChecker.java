@@ -5,6 +5,7 @@ import com.phishnet.model.DomainAgeResult;
 import com.phishnet.model.UrlComponents;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.net.IDN;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
@@ -19,6 +20,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -129,7 +133,12 @@ public final class DomainAgeChecker {
     /** Per domain: the finished result, or the lookup another thread is still running. */
     private final Map<String, CompletableFuture<DomainAgeResult>> resultCache = new ConcurrentHashMap<>();
     // Two threads may occasionally both ask IANA about the same new TLD; harmless, and rare.
-    private final Map<String, Optional<String>> registryServerCache = new ConcurrentHashMap<>();
+    /**
+     * IANA referrals per TLD. A future, like {@link #resultCache}, so threads asking for
+     * the same TLD at the same time share one query instead of each sending their own;
+     * an entry completed with {@code null} means that query failed.
+     */
+    private final Map<String, CompletableFuture<Optional<String>>> registryServerCache = new ConcurrentHashMap<>();
     private final Set<String> failedServers = ConcurrentHashMap.newKeySet();
 
     public DomainAgeChecker() {
@@ -234,13 +243,45 @@ public final class DomainAgeChecker {
         if (known != null) {
             return Optional.of(known);
         }
-        Optional<String> cached = registryServerCache.get(tld);
-        if (cached != null) {
-            return cached;
+        CompletableFuture<Optional<String>> mine = new CompletableFuture<>();
+        CompletableFuture<Optional<String>> existing = registryServerCache.putIfAbsent(tld, mine);
+        if (existing != null) {
+            Optional<String> shared = awaitReferral(existing, tld, deadline);
+            // null: that query failed and isn't cached, so look it up as if nothing were.
+            return shared != null ? shared : registryServerFor(tld, deadline);
         }
-        Optional<String> referred = parseReferral(query(IANA_SERVER, tld, deadline), IANA_REFER);
-        registryServerCache.put(tld, referred);
-        return referred;
+        try {
+            Optional<String> referred = parseReferral(query(IANA_SERVER, tld, deadline), IANA_REFER);
+            mine.complete(referred);
+            return referred;
+        } catch (IOException | RuntimeException | Error e) {
+            // Failures aren't cached; whoever was waiting retries on its own.
+            registryServerCache.remove(tld, mine);
+            mine.complete(null);
+            throw e;
+        }
+    }
+
+    /**
+     * Another thread's referral for {@code tld}, waiting no longer than this lookup's own
+     * time budget allows; {@code null} if that query failed.
+     */
+    private static Optional<String> awaitReferral(CompletableFuture<Optional<String>> pending, String tld,
+                                                  long deadline) throws IOException {
+        long remaining = deadline - System.nanoTime();
+        try {
+            if (remaining <= 0 && !pending.isDone()) {
+                throw new TimeoutException();
+            }
+            return pending.isDone() ? pending.get() : pending.get(remaining, TimeUnit.NANOSECONDS);
+        } catch (TimeoutException e) {
+            throw new SocketTimeoutException("lookup time budget used up waiting for the ." + tld + " referral");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new InterruptedIOException("interrupted waiting for the ." + tld + " referral");
+        } catch (ExecutionException e) {
+            return null; // never completed exceptionally, but treat it like a failed query
+        }
     }
 
     private String query(String server, String query, long deadline) throws IOException {
