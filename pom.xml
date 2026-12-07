@@ -44,10 +44,11 @@
 
         <main.class>com.phishnet.cli.Main</main.class>
 
-        <!-- Tests tagged "network" make real WHOIS connections, and tests tagged "redis" need a
-             running Redis server; keep both out of the default (and CI) run. Opt in with e.g.
+        <!-- Tests tagged "network" make real WHOIS connections, tests tagged "redis" need a
+             running Redis server, and tests tagged "benchmark" measure performance (see
+             PERFORMANCE.md); keep all three out of the default (and CI) run. Opt in with e.g.
              mvn test -Dgroups=network -DexcludedGroups=none   or   mvn test -Dgroups=redis -DexcludedGroups=none -->
-        <excludedGroups>network,redis</excludedGroups>
+        <excludedGroups>network,redis,benchmark</excludedGroups>
     </properties>
 
     <dependencyManagement>
