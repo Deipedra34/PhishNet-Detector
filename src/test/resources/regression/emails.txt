@@ -1,0 +1,163 @@
+=== legitimate
+Target: legitimate.eml
+Risk Score: 0/100 (LOW)
+✓ No phishing indicators detected
+Recommendation: No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.
+Details:
+  From: Alice <alice@example.com>
+  Reply-To: alice@example.com
+  Subject: Lunch tomorrow?
+  Links inspected (0):
+{
+  "target" : "legitimate.eml (from: alice@example.com, subject: \"Lunch tomorrow?\")",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}
+=== missing_headers
+Target: missing_headers.eml
+Risk Score: 0/100 (LOW)
+✓ No phishing indicators detected
+Recommendation: No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.
+Details:
+  From:  <>
+  Reply-To: (none)
+  Subject: 
+  Links inspected (0):
+{
+  "target" : "missing_headers.eml (from: , subject: \"\")",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}
+=== phishing_html_shortener
+Target: phishing_html_shortener.eml
+Risk Score: 30/100 (MEDIUM)
+Signals:
+  ⚠ [riskyEmbeddedLink] Embedded link triggered its own risk signals (http://bit.ly/xyz123)
+  ⚠ [urlShortener] URL uses a link-shortening service, which hides the real destination (bit.ly)
+Recommendation: Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.
+Details:
+  From: Notice <notice@example.com>
+  Reply-To: notice@example.com
+  Subject: Update
+  Links inspected (1):
+    - http://bit.ly/xyz123
+{
+  "target" : "phishing_html_shortener.eml (from: notice@example.com, subject: \"Update\")",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "riskyEmbeddedLink",
+    "category" : "EMAIL",
+    "description" : "Embedded link triggered its own risk signals",
+    "evidence" : "http://bit.ly/xyz123"
+  }, {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}
+=== phishing_ip_link
+Target: phishing_ip_link.eml
+Risk Score: 40/100 (MEDIUM)
+Signals:
+  ⚠ [riskyEmbeddedLink] Embedded link triggered its own risk signals (http://192.168.1.5/delivery)
+  ⚠ [ipAddressHost] URL uses a raw IP address instead of a domain name (192.168.1.5)
+Recommendation: Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.
+Details:
+  From: Notice <notice@example.com>
+  Reply-To: notice@example.com
+  Subject: Delivery Update
+  Links inspected (1):
+    - http://192.168.1.5/delivery
+{
+  "target" : "phishing_ip_link.eml (from: notice@example.com, subject: \"Delivery Update\")",
+  "score" : 40,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "riskyEmbeddedLink",
+    "category" : "EMAIL",
+    "description" : "Embedded link triggered its own risk signals",
+    "evidence" : "http://192.168.1.5/delivery"
+  }, {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.5"
+  } ]
+}
+=== phishing_sender_mismatch
+Target: phishing_sender_mismatch.eml
+Risk Score: 25/100 (LOW)
+Signals:
+  ⚠ [senderMismatch] Display name references brand 'paypal' but sender address domain does not match (PayPal Security <alert@random-mailer.info>)
+Recommendation: No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.
+Details:
+  From: PayPal Security <alert@random-mailer.info>
+  Reply-To: alert@random-mailer.info
+  Subject: Account Alert
+  Links inspected (0):
+{
+  "target" : "phishing_sender_mismatch.eml (from: alert@random-mailer.info, subject: \"Account Alert\")",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "senderMismatch",
+    "category" : "EMAIL",
+    "description" : "Display name references brand 'paypal' but sender address domain does not match",
+    "evidence" : "PayPal Security <alert@random-mailer.info>"
+  } ]
+}
+=== phishing_urgency_en
+Target: phishing_urgency_en.eml
+Risk Score: 20/100 (LOW)
+Signals:
+  ⚠ [urgencyLanguage] Message uses urgency/threat language typical of phishing ([en] your account will be suspended)
+Recommendation: No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.
+Details:
+  From: Support <support@legitproviderexample.com>
+  Reply-To: support@legitproviderexample.com
+  Subject: Important notice about your account
+  Links inspected (0):
+{
+  "target" : "phishing_urgency_en.eml (from: support@legitproviderexample.com, subject: \"Important notice about your account\")",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urgencyLanguage",
+    "category" : "EMAIL",
+    "description" : "Message uses urgency/threat language typical of phishing",
+    "evidence" : "[en] your account will be suspended"
+  } ]
+}
+=== phishing_urgency_tr
+Target: phishing_urgency_tr.eml
+Risk Score: 20/100 (LOW)
+Signals:
+  ⚠ [urgencyLanguage] Message uses urgency/threat language typical of phishing ([tr] hesabınız askıya alınacak)
+Recommendation: No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.
+Details:
+  From: Destek <destek@example.com>
+  Reply-To: destek@example.com
+  Subject: Hesap Uyarisi
+  Links inspected (0):
+{
+  "target" : "phishing_urgency_tr.eml (from: destek@example.com, subject: \"Hesap Uyarisi\")",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urgencyLanguage",
+    "category" : "EMAIL",
+    "description" : "Message uses urgency/threat language typical of phishing",
+    "evidence" : "[tr] hesabınız askıya alınacak"
+  } ]
+}

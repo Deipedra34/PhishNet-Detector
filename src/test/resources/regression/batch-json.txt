@@ -1,0 +1,1441 @@
+[ {
+  "target" : "http://paypa1.com/signin/verify-account?n=0",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain closely resembles brand 'paypal' (edit distance 1)",
+    "evidence" : "paypa1.com"
+  } ]
+}, {
+  "target" : "http://paypal-secure-login-update.com/webapps?n=1",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'paypal' alongside other text",
+    "evidence" : "paypal-secure-login-update.com"
+  } ]
+}, {
+  "target" : "http://192.168.1.1/wp-login.php?n=2",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.1"
+  } ]
+}, {
+  "target" : "http://free-gift-card.tk/claim?winner=1&n=3",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".tk"
+  } ]
+}, {
+  "target" : "https://bit.ly/3fakeLink?n=4",
+  "score" : 15,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}, {
+  "target" : "http://amazon-account-verification.info/signin?n=5",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'amazon' alongside other text",
+    "evidence" : "amazon-account-verification.info"
+  } ]
+}, {
+  "target" : "http://apple.secure-id-locked.com/unlock?n=6",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)",
+    "evidence" : "secure-id-locked.com"
+  } ]
+}, {
+  "target" : "http://micros0ft-support.com/security-alert?n=7",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)",
+    "evidence" : "micros0ft-support.com"
+  } ]
+}, {
+  "target" : "https://chase-secure-banking.ml/login?n=8",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".ml"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'chase' alongside other text",
+    "evidence" : "chase-secure-banking.ml"
+  } ]
+}, {
+  "target" : "http://example.com/redirect?url=http://credential-harvest.tk/login&n=9",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "nestedRedirect",
+    "category" : "URL",
+    "description" : "URL appears to embed another URL in its query string, a common open-redirect phishing pattern",
+    "evidence" : ""
+  } ]
+}, {
+  "target" : "http://amaz0n-support.xyz/verify-payment?n=10",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".xyz"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)",
+    "evidence" : "amaz0n-support.xyz"
+  } ]
+}, {
+  "target" : "http://coinbase-wallet-recovery.top/unlock?n=11",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".top"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'coinbase' alongside other text",
+    "evidence" : "coinbase-wallet-recovery.top"
+  } ]
+}, {
+  "target" : "http://garanti-guvenlik-girisi.com/login?n=12",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'garanti' alongside other text",
+    "evidence" : "garanti-guvenlik-girisi.com"
+  } ]
+}, {
+  "target" : "http://payday-cash-now.loan/apply?n=13",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".loan"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)",
+    "evidence" : "payday-cash-now.loan"
+  } ]
+}, {
+  "target" : "https://www.google.com/search?q=phishnet&n=14",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.paypal.com/signin?n=15",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://appleid.apple.com/account?n=16",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.microsoft.com/en-us/microsoft-365?n=17",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.amazon.com/gp/css/order-history?n=18",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://mail.google.com/mail/u/0/#inbox?n=19",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://github.com/anthropics?n=20",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.wikipedia.org/wiki/Phishing?n=21",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.dropbox.com/login?n=22",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.linkedin.com/feed/?n=23",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.coinbase.com/signin?n=24",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.turkcell.com.tr/?n=25",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://secure.chase.com/web/auth/dashboard?n=26",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "http://paypa1.com/signin/verify-account?n=27",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain closely resembles brand 'paypal' (edit distance 1)",
+    "evidence" : "paypa1.com"
+  } ]
+}, {
+  "target" : "http://paypal-secure-login-update.com/webapps?n=28",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'paypal' alongside other text",
+    "evidence" : "paypal-secure-login-update.com"
+  } ]
+}, {
+  "target" : "http://192.168.1.1/wp-login.php?n=29",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.1"
+  } ]
+}, {
+  "target" : "http://free-gift-card.tk/claim?winner=1&n=30",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".tk"
+  } ]
+}, {
+  "target" : "https://bit.ly/3fakeLink?n=31",
+  "score" : 15,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}, {
+  "target" : "http://amazon-account-verification.info/signin?n=32",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'amazon' alongside other text",
+    "evidence" : "amazon-account-verification.info"
+  } ]
+}, {
+  "target" : "http://apple.secure-id-locked.com/unlock?n=33",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)",
+    "evidence" : "secure-id-locked.com"
+  } ]
+}, {
+  "target" : "http://micros0ft-support.com/security-alert?n=34",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)",
+    "evidence" : "micros0ft-support.com"
+  } ]
+}, {
+  "target" : "https://chase-secure-banking.ml/login?n=35",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".ml"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'chase' alongside other text",
+    "evidence" : "chase-secure-banking.ml"
+  } ]
+}, {
+  "target" : "http://example.com/redirect?url=http://credential-harvest.tk/login&n=36",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "nestedRedirect",
+    "category" : "URL",
+    "description" : "URL appears to embed another URL in its query string, a common open-redirect phishing pattern",
+    "evidence" : ""
+  } ]
+}, {
+  "target" : "http://amaz0n-support.xyz/verify-payment?n=37",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".xyz"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)",
+    "evidence" : "amaz0n-support.xyz"
+  } ]
+}, {
+  "target" : "http://coinbase-wallet-recovery.top/unlock?n=38",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".top"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'coinbase' alongside other text",
+    "evidence" : "coinbase-wallet-recovery.top"
+  } ]
+}, {
+  "target" : "http://garanti-guvenlik-girisi.com/login?n=39",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'garanti' alongside other text",
+    "evidence" : "garanti-guvenlik-girisi.com"
+  } ]
+}, {
+  "target" : "http://payday-cash-now.loan/apply?n=40",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".loan"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)",
+    "evidence" : "payday-cash-now.loan"
+  } ]
+}, {
+  "target" : "https://www.google.com/search?q=phishnet&n=41",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.paypal.com/signin?n=42",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://appleid.apple.com/account?n=43",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.microsoft.com/en-us/microsoft-365?n=44",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.amazon.com/gp/css/order-history?n=45",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://mail.google.com/mail/u/0/#inbox?n=46",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://github.com/anthropics?n=47",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.wikipedia.org/wiki/Phishing?n=48",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.dropbox.com/login?n=49",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.linkedin.com/feed/?n=50",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.coinbase.com/signin?n=51",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.turkcell.com.tr/?n=52",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://secure.chase.com/web/auth/dashboard?n=53",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "http://paypa1.com/signin/verify-account?n=54",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain closely resembles brand 'paypal' (edit distance 1)",
+    "evidence" : "paypa1.com"
+  } ]
+}, {
+  "target" : "http://paypal-secure-login-update.com/webapps?n=55",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'paypal' alongside other text",
+    "evidence" : "paypal-secure-login-update.com"
+  } ]
+}, {
+  "target" : "http://192.168.1.1/wp-login.php?n=56",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.1"
+  } ]
+}, {
+  "target" : "http://free-gift-card.tk/claim?winner=1&n=57",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".tk"
+  } ]
+}, {
+  "target" : "https://bit.ly/3fakeLink?n=58",
+  "score" : 15,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}, {
+  "target" : "http://amazon-account-verification.info/signin?n=59",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'amazon' alongside other text",
+    "evidence" : "amazon-account-verification.info"
+  } ]
+}, {
+  "target" : "http://apple.secure-id-locked.com/unlock?n=60",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)",
+    "evidence" : "secure-id-locked.com"
+  } ]
+}, {
+  "target" : "http://micros0ft-support.com/security-alert?n=61",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)",
+    "evidence" : "micros0ft-support.com"
+  } ]
+}, {
+  "target" : "https://chase-secure-banking.ml/login?n=62",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".ml"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'chase' alongside other text",
+    "evidence" : "chase-secure-banking.ml"
+  } ]
+}, {
+  "target" : "http://example.com/redirect?url=http://credential-harvest.tk/login&n=63",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "nestedRedirect",
+    "category" : "URL",
+    "description" : "URL appears to embed another URL in its query string, a common open-redirect phishing pattern",
+    "evidence" : ""
+  } ]
+}, {
+  "target" : "http://amaz0n-support.xyz/verify-payment?n=64",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".xyz"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)",
+    "evidence" : "amaz0n-support.xyz"
+  } ]
+}, {
+  "target" : "http://coinbase-wallet-recovery.top/unlock?n=65",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".top"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'coinbase' alongside other text",
+    "evidence" : "coinbase-wallet-recovery.top"
+  } ]
+}, {
+  "target" : "http://garanti-guvenlik-girisi.com/login?n=66",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'garanti' alongside other text",
+    "evidence" : "garanti-guvenlik-girisi.com"
+  } ]
+}, {
+  "target" : "http://payday-cash-now.loan/apply?n=67",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".loan"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)",
+    "evidence" : "payday-cash-now.loan"
+  } ]
+}, {
+  "target" : "https://www.google.com/search?q=phishnet&n=68",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.paypal.com/signin?n=69",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://appleid.apple.com/account?n=70",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.microsoft.com/en-us/microsoft-365?n=71",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.amazon.com/gp/css/order-history?n=72",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://mail.google.com/mail/u/0/#inbox?n=73",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://github.com/anthropics?n=74",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.wikipedia.org/wiki/Phishing?n=75",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.dropbox.com/login?n=76",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.linkedin.com/feed/?n=77",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.coinbase.com/signin?n=78",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.turkcell.com.tr/?n=79",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://secure.chase.com/web/auth/dashboard?n=80",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "http://paypa1.com/signin/verify-account?n=81",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain closely resembles brand 'paypal' (edit distance 1)",
+    "evidence" : "paypa1.com"
+  } ]
+}, {
+  "target" : "http://paypal-secure-login-update.com/webapps?n=82",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'paypal' alongside other text",
+    "evidence" : "paypal-secure-login-update.com"
+  } ]
+}, {
+  "target" : "http://192.168.1.1/wp-login.php?n=83",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.1"
+  } ]
+}, {
+  "target" : "http://free-gift-card.tk/claim?winner=1&n=84",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".tk"
+  } ]
+}, {
+  "target" : "https://bit.ly/3fakeLink?n=85",
+  "score" : 15,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}, {
+  "target" : "http://amazon-account-verification.info/signin?n=86",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'amazon' alongside other text",
+    "evidence" : "amazon-account-verification.info"
+  } ]
+}, {
+  "target" : "http://apple.secure-id-locked.com/unlock?n=87",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)",
+    "evidence" : "secure-id-locked.com"
+  } ]
+}, {
+  "target" : "http://micros0ft-support.com/security-alert?n=88",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)",
+    "evidence" : "micros0ft-support.com"
+  } ]
+}, {
+  "target" : "https://chase-secure-banking.ml/login?n=89",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".ml"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'chase' alongside other text",
+    "evidence" : "chase-secure-banking.ml"
+  } ]
+}, {
+  "target" : "http://example.com/redirect?url=http://credential-harvest.tk/login&n=90",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "nestedRedirect",
+    "category" : "URL",
+    "description" : "URL appears to embed another URL in its query string, a common open-redirect phishing pattern",
+    "evidence" : ""
+  } ]
+}, {
+  "target" : "http://amaz0n-support.xyz/verify-payment?n=91",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".xyz"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)",
+    "evidence" : "amaz0n-support.xyz"
+  } ]
+}, {
+  "target" : "http://coinbase-wallet-recovery.top/unlock?n=92",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".top"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'coinbase' alongside other text",
+    "evidence" : "coinbase-wallet-recovery.top"
+  } ]
+}, {
+  "target" : "http://garanti-guvenlik-girisi.com/login?n=93",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'garanti' alongside other text",
+    "evidence" : "garanti-guvenlik-girisi.com"
+  } ]
+}, {
+  "target" : "http://payday-cash-now.loan/apply?n=94",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".loan"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)",
+    "evidence" : "payday-cash-now.loan"
+  } ]
+}, {
+  "target" : "https://www.google.com/search?q=phishnet&n=95",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.paypal.com/signin?n=96",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://appleid.apple.com/account?n=97",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.microsoft.com/en-us/microsoft-365?n=98",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.amazon.com/gp/css/order-history?n=99",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://mail.google.com/mail/u/0/#inbox?n=100",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://github.com/anthropics?n=101",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.wikipedia.org/wiki/Phishing?n=102",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.dropbox.com/login?n=103",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.linkedin.com/feed/?n=104",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.coinbase.com/signin?n=105",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.turkcell.com.tr/?n=106",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://secure.chase.com/web/auth/dashboard?n=107",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "http://paypa1.com/signin/verify-account?n=108",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain closely resembles brand 'paypal' (edit distance 1)",
+    "evidence" : "paypa1.com"
+  } ]
+}, {
+  "target" : "http://paypal-secure-login-update.com/webapps?n=109",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'paypal' alongside other text",
+    "evidence" : "paypal-secure-login-update.com"
+  } ]
+}, {
+  "target" : "http://192.168.1.1/wp-login.php?n=110",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.1"
+  } ]
+}, {
+  "target" : "http://free-gift-card.tk/claim?winner=1&n=111",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".tk"
+  } ]
+}, {
+  "target" : "https://bit.ly/3fakeLink?n=112",
+  "score" : 15,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}, {
+  "target" : "http://amazon-account-verification.info/signin?n=113",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'amazon' alongside other text",
+    "evidence" : "amazon-account-verification.info"
+  } ]
+}, {
+  "target" : "http://apple.secure-id-locked.com/unlock?n=114",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)",
+    "evidence" : "secure-id-locked.com"
+  } ]
+}, {
+  "target" : "http://micros0ft-support.com/security-alert?n=115",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)",
+    "evidence" : "micros0ft-support.com"
+  } ]
+}, {
+  "target" : "https://chase-secure-banking.ml/login?n=116",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".ml"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'chase' alongside other text",
+    "evidence" : "chase-secure-banking.ml"
+  } ]
+}, {
+  "target" : "http://example.com/redirect?url=http://credential-harvest.tk/login&n=117",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "nestedRedirect",
+    "category" : "URL",
+    "description" : "URL appears to embed another URL in its query string, a common open-redirect phishing pattern",
+    "evidence" : ""
+  } ]
+}, {
+  "target" : "http://amaz0n-support.xyz/verify-payment?n=118",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".xyz"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)",
+    "evidence" : "amaz0n-support.xyz"
+  } ]
+}, {
+  "target" : "http://coinbase-wallet-recovery.top/unlock?n=119",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".top"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'coinbase' alongside other text",
+    "evidence" : "coinbase-wallet-recovery.top"
+  } ]
+}, {
+  "target" : "http://garanti-guvenlik-girisi.com/login?n=120",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'garanti' alongside other text",
+    "evidence" : "garanti-guvenlik-girisi.com"
+  } ]
+}, {
+  "target" : "http://payday-cash-now.loan/apply?n=121",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".loan"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)",
+    "evidence" : "payday-cash-now.loan"
+  } ]
+}, {
+  "target" : "https://www.google.com/search?q=phishnet&n=122",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.paypal.com/signin?n=123",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://appleid.apple.com/account?n=124",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.microsoft.com/en-us/microsoft-365?n=125",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.amazon.com/gp/css/order-history?n=126",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://mail.google.com/mail/u/0/#inbox?n=127",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://github.com/anthropics?n=128",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.wikipedia.org/wiki/Phishing?n=129",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.dropbox.com/login?n=130",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.linkedin.com/feed/?n=131",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.coinbase.com/signin?n=132",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://www.turkcell.com.tr/?n=133",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "https://secure.chase.com/web/auth/dashboard?n=134",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+}, {
+  "target" : "http://paypa1.com/signin/verify-account?n=135",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain closely resembles brand 'paypal' (edit distance 1)",
+    "evidence" : "paypa1.com"
+  } ]
+}, {
+  "target" : "http://paypal-secure-login-update.com/webapps?n=136",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'paypal' alongside other text",
+    "evidence" : "paypal-secure-login-update.com"
+  } ]
+}, {
+  "target" : "http://192.168.1.1/wp-login.php?n=137",
+  "score" : 25,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "ipAddressHost",
+    "category" : "URL",
+    "description" : "URL uses a raw IP address instead of a domain name",
+    "evidence" : "192.168.1.1"
+  } ]
+}, {
+  "target" : "http://free-gift-card.tk/claim?winner=1&n=138",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".tk"
+  } ]
+}, {
+  "target" : "https://bit.ly/3fakeLink?n=139",
+  "score" : 15,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "urlShortener",
+    "category" : "URL",
+    "description" : "URL uses a link-shortening service, which hides the real destination",
+    "evidence" : "bit.ly"
+  } ]
+}, {
+  "target" : "http://amazon-account-verification.info/signin?n=140",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'amazon' alongside other text",
+    "evidence" : "amazon-account-verification.info"
+  } ]
+}, {
+  "target" : "http://apple.secure-id-locked.com/unlock?n=141",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)",
+    "evidence" : "secure-id-locked.com"
+  } ]
+}, {
+  "target" : "http://micros0ft-support.com/security-alert?n=142",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)",
+    "evidence" : "micros0ft-support.com"
+  } ]
+}, {
+  "target" : "https://chase-secure-banking.ml/login?n=143",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".ml"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'chase' alongside other text",
+    "evidence" : "chase-secure-banking.ml"
+  } ]
+}, {
+  "target" : "http://example.com/redirect?url=http://credential-harvest.tk/login&n=144",
+  "score" : 20,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ {
+    "id" : "nestedRedirect",
+    "category" : "URL",
+    "description" : "URL appears to embed another URL in its query string, a common open-redirect phishing pattern",
+    "evidence" : ""
+  } ]
+}, {
+  "target" : "http://amaz0n-support.xyz/verify-payment?n=145",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".xyz"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)",
+    "evidence" : "amaz0n-support.xyz"
+  } ]
+}, {
+  "target" : "http://coinbase-wallet-recovery.top/unlock?n=146",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".top"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'coinbase' alongside other text",
+    "evidence" : "coinbase-wallet-recovery.top"
+  } ]
+}, {
+  "target" : "http://garanti-guvenlik-girisi.com/login?n=147",
+  "score" : 30,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain embeds brand name 'garanti' alongside other text",
+    "evidence" : "garanti-guvenlik-girisi.com"
+  } ]
+}, {
+  "target" : "http://payday-cash-now.loan/apply?n=148",
+  "score" : 50,
+  "level" : "MEDIUM",
+  "recommendation" : "Some phishing indicators found. Proceed with caution: verify the sender/domain through a separate trusted channel before interacting.",
+  "signals" : [ {
+    "id" : "suspiciousTld",
+    "category" : "URL",
+    "description" : "URL uses a TLD commonly abused for phishing",
+    "evidence" : ".loan"
+  }, {
+    "id" : "typosquatting",
+    "category" : "URL",
+    "description" : "Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)",
+    "evidence" : "payday-cash-now.loan"
+  } ]
+}, {
+  "target" : "https://www.google.com/search?q=phishnet&n=149",
+  "score" : 0,
+  "level" : "LOW",
+  "recommendation" : "No strong phishing indicators found. Still verify anything requesting credentials or payment before acting on it.",
+  "signals" : [ ]
+} ]

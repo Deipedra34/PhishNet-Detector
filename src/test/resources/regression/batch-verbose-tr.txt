@@ -1,0 +1,355 @@
+Hedef: http://paypa1.com/signin/verify-account?n=0
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı 'paypal' markasına çok benziyor (düzenleme uzaklığı 1) (paypa1.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://paypal-secure-login-update.com/webapps?n=1
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'paypal' marka adını başka metinlerle birlikte içeriyor (paypal-secure-login-update.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://192.168.1.1/wp-login.php?n=2
+Risk Puanı: 25/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [ipAddressHost] URL, alan adı yerine doğrudan bir IP adresi kullanıyor (192.168.1.1)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://free-gift-card.tk/claim?winner=1&n=3
+Risk Puanı: 20/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.tk)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://bit.ly/3fakeLink?n=4
+Risk Puanı: 15/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [urlShortener] URL, gerçek hedefi gizleyen bir bağlantı kısaltma hizmeti kullanıyor (bit.ly)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://amazon-account-verification.info/signin?n=5
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'amazon' marka adını başka metinlerle birlikte içeriyor (amazon-account-verification.info)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://apple.secure-id-locked.com/unlock?n=6
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı parçası 'id', 'dpd' markasına çok benziyor (düzenleme uzaklığı 2) (secure-id-locked.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://micros0ft-support.com/security-alert?n=7
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı parçası 'micros0ft', 'microsoft' markasına çok benziyor (düzenleme uzaklığı 1) (micros0ft-support.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: https://chase-secure-banking.ml/login?n=8
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.ml)
+  ⚠ [typosquatting] Alan adı, 'chase' marka adını başka metinlerle birlikte içeriyor (chase-secure-banking.ml)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://example.com/redirect?url=http://credential-harvest.tk/login&n=9
+Risk Puanı: 20/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [nestedRedirect] URL, sorgu dizesinde başka bir URL barındırıyor gibi görünüyor; bu yaygın bir açık yönlendirme (open redirect) oltalama kalıbıdır
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://amaz0n-support.xyz/verify-payment?n=10
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.xyz)
+  ⚠ [typosquatting] Alan adı parçası 'amaz0n', 'amazon' markasına çok benziyor (düzenleme uzaklığı 1) (amaz0n-support.xyz)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://coinbase-wallet-recovery.top/unlock?n=11
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.top)
+  ⚠ [typosquatting] Alan adı, 'coinbase' marka adını başka metinlerle birlikte içeriyor (coinbase-wallet-recovery.top)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://garanti-guvenlik-girisi.com/login?n=12
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'garanti' marka adını başka metinlerle birlikte içeriyor (garanti-guvenlik-girisi.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://payday-cash-now.loan/apply?n=13
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.loan)
+  ⚠ [typosquatting] Alan adı parçası 'payday', 'paypal' markasına çok benziyor (düzenleme uzaklığı 2) (payday-cash-now.loan)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: https://www.google.com/search?q=phishnet&n=14
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.paypal.com/signin?n=15
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://appleid.apple.com/account?n=16
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.microsoft.com/en-us/microsoft-365?n=17
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.amazon.com/gp/css/order-history?n=18
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://mail.google.com/mail/u/0/#inbox?n=19
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://github.com/anthropics?n=20
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.wikipedia.org/wiki/Phishing?n=21
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.dropbox.com/login?n=22
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.linkedin.com/feed/?n=23
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.coinbase.com/signin?n=24
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.turkcell.com.tr/?n=25
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://secure.chase.com/web/auth/dashboard?n=26
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://paypa1.com/signin/verify-account?n=27
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı 'paypal' markasına çok benziyor (düzenleme uzaklığı 1) (paypa1.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://paypal-secure-login-update.com/webapps?n=28
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'paypal' marka adını başka metinlerle birlikte içeriyor (paypal-secure-login-update.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://192.168.1.1/wp-login.php?n=29
+Risk Puanı: 25/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [ipAddressHost] URL, alan adı yerine doğrudan bir IP adresi kullanıyor (192.168.1.1)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://free-gift-card.tk/claim?winner=1&n=30
+Risk Puanı: 20/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.tk)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://bit.ly/3fakeLink?n=31
+Risk Puanı: 15/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [urlShortener] URL, gerçek hedefi gizleyen bir bağlantı kısaltma hizmeti kullanıyor (bit.ly)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://amazon-account-verification.info/signin?n=32
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'amazon' marka adını başka metinlerle birlikte içeriyor (amazon-account-verification.info)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://apple.secure-id-locked.com/unlock?n=33
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı parçası 'id', 'dpd' markasına çok benziyor (düzenleme uzaklığı 2) (secure-id-locked.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://micros0ft-support.com/security-alert?n=34
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı parçası 'micros0ft', 'microsoft' markasına çok benziyor (düzenleme uzaklığı 1) (micros0ft-support.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: https://chase-secure-banking.ml/login?n=35
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.ml)
+  ⚠ [typosquatting] Alan adı, 'chase' marka adını başka metinlerle birlikte içeriyor (chase-secure-banking.ml)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://example.com/redirect?url=http://credential-harvest.tk/login&n=36
+Risk Puanı: 20/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [nestedRedirect] URL, sorgu dizesinde başka bir URL barındırıyor gibi görünüyor; bu yaygın bir açık yönlendirme (open redirect) oltalama kalıbıdır
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://amaz0n-support.xyz/verify-payment?n=37
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.xyz)
+  ⚠ [typosquatting] Alan adı parçası 'amaz0n', 'amazon' markasına çok benziyor (düzenleme uzaklığı 1) (amaz0n-support.xyz)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://coinbase-wallet-recovery.top/unlock?n=38
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.top)
+  ⚠ [typosquatting] Alan adı, 'coinbase' marka adını başka metinlerle birlikte içeriyor (coinbase-wallet-recovery.top)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://garanti-guvenlik-girisi.com/login?n=39
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'garanti' marka adını başka metinlerle birlikte içeriyor (garanti-guvenlik-girisi.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://payday-cash-now.loan/apply?n=40
+Risk Puanı: 50/100 (ORTA)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.loan)
+  ⚠ [typosquatting] Alan adı parçası 'payday', 'paypal' markasına çok benziyor (düzenleme uzaklığı 2) (payday-cash-now.loan)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: https://www.google.com/search?q=phishnet&n=41
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.paypal.com/signin?n=42
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://appleid.apple.com/account?n=43
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.microsoft.com/en-us/microsoft-365?n=44
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.amazon.com/gp/css/order-history?n=45
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://mail.google.com/mail/u/0/#inbox?n=46
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://github.com/anthropics?n=47
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.wikipedia.org/wiki/Phishing?n=48
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.dropbox.com/login?n=49
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.linkedin.com/feed/?n=50
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.coinbase.com/signin?n=51
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://www.turkcell.com.tr/?n=52
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://secure.chase.com/web/auth/dashboard?n=53
+Risk Puanı: 0/100 (DÜŞÜK)
+✓ Oltalama belirtisi bulunmadı
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://paypa1.com/signin/verify-account?n=54
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı 'paypal' markasına çok benziyor (düzenleme uzaklığı 1) (paypa1.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://paypal-secure-login-update.com/webapps?n=55
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'paypal' marka adını başka metinlerle birlikte içeriyor (paypal-secure-login-update.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://192.168.1.1/wp-login.php?n=56
+Risk Puanı: 25/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [ipAddressHost] URL, alan adı yerine doğrudan bir IP adresi kullanıyor (192.168.1.1)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://free-gift-card.tk/claim?winner=1&n=57
+Risk Puanı: 20/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [suspiciousTld] URL, oltalamada sıkça kötüye kullanılan bir TLD kullanıyor (.tk)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: https://bit.ly/3fakeLink?n=58
+Risk Puanı: 15/100 (DÜŞÜK)
+Sinyaller:
+  ⚠ [urlShortener] URL, gerçek hedefi gizleyen bir bağlantı kısaltma hizmeti kullanıyor (bit.ly)
+Öneri: Güçlü bir oltalama belirtisi bulunmadı. Yine de kimlik bilgisi veya ödeme isteyen her şeyi, gereğini yapmadan önce doğrulayın.
+---
+Hedef: http://amazon-account-verification.info/signin?n=59
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı, 'amazon' marka adını başka metinlerle birlikte içeriyor (amazon-account-verification.info)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://apple.secure-id-locked.com/unlock?n=60
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı parçası 'id', 'dpd' markasına çok benziyor (düzenleme uzaklığı 2) (secure-id-locked.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Hedef: http://micros0ft-support.com/security-alert?n=61
+Risk Puanı: 30/100 (ORTA)
+Sinyaller:
+  ⚠ [typosquatting] Alan adı parçası 'micros0ft', 'microsoft' markasına çok benziyor (düzenleme uzaklığı 1) (micros0ft-support.com)
+Öneri: Bazı oltalama belirtileri bulundu. Dikkatli olun: etkileşime geçmeden önce göndereni/alan adını ayrı ve güvenilir bir kanaldan doğrulayın.
+---
+Özet: 62 URL analiz edildi - 0 yüksek riskli, 25 orta riskli

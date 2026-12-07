@@ -1,0 +1,1200 @@
+1|URL|http://paypa1.com/signin/verify-account?n=0|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+2|URL|http://paypal-secure-login-update.com/webapps?n=1|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+3|URL|http://192.168.1.1/wp-login.php?n=2|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+4|URL|http://free-gift-card.tk/claim?winner=1&n=3|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+5|URL|https://bit.ly/3fakeLink?n=4|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+6|URL|http://amazon-account-verification.info/signin?n=5|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+7|URL|http://apple.secure-id-locked.com/unlock?n=6|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+8|URL|http://micros0ft-support.com/security-alert?n=7|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+9|URL|https://chase-secure-banking.ml/login?n=8|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+10|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=9|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+11|URL|http://amaz0n-support.xyz/verify-payment?n=10|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+12|URL|http://coinbase-wallet-recovery.top/unlock?n=11|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+13|URL|http://garanti-guvenlik-girisi.com/login?n=12|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+14|URL|http://payday-cash-now.loan/apply?n=13|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+15|URL|https://www.google.com/search?q=phishnet&n=14|google.com|null|0|LOW|[]|null
+16|URL|https://www.paypal.com/signin?n=15|paypal.com|null|0|LOW|[]|null
+17|URL|https://appleid.apple.com/account?n=16|apple.com|null|0|LOW|[]|null
+18|URL|https://www.microsoft.com/en-us/microsoft-365?n=17|microsoft.com|null|0|LOW|[]|null
+19|URL|https://www.amazon.com/gp/css/order-history?n=18|amazon.com|null|0|LOW|[]|null
+20|URL|https://mail.google.com/mail/u/0/#inbox?n=19|google.com|null|0|LOW|[]|null
+21|URL|https://github.com/anthropics?n=20|github.com|null|0|LOW|[]|null
+22|URL|https://www.wikipedia.org/wiki/Phishing?n=21|wikipedia.org|null|0|LOW|[]|null
+23|URL|https://www.dropbox.com/login?n=22|dropbox.com|null|0|LOW|[]|null
+24|URL|https://www.linkedin.com/feed/?n=23|linkedin.com|null|0|LOW|[]|null
+25|URL|https://www.coinbase.com/signin?n=24|coinbase.com|null|0|LOW|[]|null
+26|URL|https://www.turkcell.com.tr/?n=25|turkcell.com.tr|null|0|LOW|[]|null
+27|URL|https://secure.chase.com/web/auth/dashboard?n=26|chase.com|null|0|LOW|[]|null
+28|URL|http://paypa1.com/signin/verify-account?n=27|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+29|URL|http://paypal-secure-login-update.com/webapps?n=28|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+30|URL|http://192.168.1.1/wp-login.php?n=29|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+31|URL|http://free-gift-card.tk/claim?winner=1&n=30|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+32|URL|https://bit.ly/3fakeLink?n=31|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+33|URL|http://amazon-account-verification.info/signin?n=32|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+34|URL|http://apple.secure-id-locked.com/unlock?n=33|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+35|URL|http://micros0ft-support.com/security-alert?n=34|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+36|URL|https://chase-secure-banking.ml/login?n=35|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+37|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=36|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+38|URL|http://amaz0n-support.xyz/verify-payment?n=37|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+39|URL|http://coinbase-wallet-recovery.top/unlock?n=38|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+40|URL|http://garanti-guvenlik-girisi.com/login?n=39|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+41|URL|http://payday-cash-now.loan/apply?n=40|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+42|URL|https://www.google.com/search?q=phishnet&n=41|google.com|null|0|LOW|[]|null
+43|URL|https://www.paypal.com/signin?n=42|paypal.com|null|0|LOW|[]|null
+44|URL|https://appleid.apple.com/account?n=43|apple.com|null|0|LOW|[]|null
+45|URL|https://www.microsoft.com/en-us/microsoft-365?n=44|microsoft.com|null|0|LOW|[]|null
+46|URL|https://www.amazon.com/gp/css/order-history?n=45|amazon.com|null|0|LOW|[]|null
+47|URL|https://mail.google.com/mail/u/0/#inbox?n=46|google.com|null|0|LOW|[]|null
+48|URL|https://github.com/anthropics?n=47|github.com|null|0|LOW|[]|null
+49|URL|https://www.wikipedia.org/wiki/Phishing?n=48|wikipedia.org|null|0|LOW|[]|null
+50|URL|https://www.dropbox.com/login?n=49|dropbox.com|null|0|LOW|[]|null
+51|URL|https://www.linkedin.com/feed/?n=50|linkedin.com|null|0|LOW|[]|null
+52|URL|https://www.coinbase.com/signin?n=51|coinbase.com|null|0|LOW|[]|null
+53|URL|https://www.turkcell.com.tr/?n=52|turkcell.com.tr|null|0|LOW|[]|null
+54|URL|https://secure.chase.com/web/auth/dashboard?n=53|chase.com|null|0|LOW|[]|null
+55|URL|http://paypa1.com/signin/verify-account?n=54|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+56|URL|http://paypal-secure-login-update.com/webapps?n=55|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+57|URL|http://192.168.1.1/wp-login.php?n=56|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+58|URL|http://free-gift-card.tk/claim?winner=1&n=57|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+59|URL|https://bit.ly/3fakeLink?n=58|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+60|URL|http://amazon-account-verification.info/signin?n=59|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+61|URL|http://apple.secure-id-locked.com/unlock?n=60|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+62|URL|http://micros0ft-support.com/security-alert?n=61|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+63|URL|https://chase-secure-banking.ml/login?n=62|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+64|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=63|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+65|URL|http://amaz0n-support.xyz/verify-payment?n=64|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+66|URL|http://coinbase-wallet-recovery.top/unlock?n=65|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+67|URL|http://garanti-guvenlik-girisi.com/login?n=66|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+68|URL|http://payday-cash-now.loan/apply?n=67|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+69|URL|https://www.google.com/search?q=phishnet&n=68|google.com|null|0|LOW|[]|null
+70|URL|https://www.paypal.com/signin?n=69|paypal.com|null|0|LOW|[]|null
+71|URL|https://appleid.apple.com/account?n=70|apple.com|null|0|LOW|[]|null
+72|URL|https://www.microsoft.com/en-us/microsoft-365?n=71|microsoft.com|null|0|LOW|[]|null
+73|URL|https://www.amazon.com/gp/css/order-history?n=72|amazon.com|null|0|LOW|[]|null
+74|URL|https://mail.google.com/mail/u/0/#inbox?n=73|google.com|null|0|LOW|[]|null
+75|URL|https://github.com/anthropics?n=74|github.com|null|0|LOW|[]|null
+76|URL|https://www.wikipedia.org/wiki/Phishing?n=75|wikipedia.org|null|0|LOW|[]|null
+77|URL|https://www.dropbox.com/login?n=76|dropbox.com|null|0|LOW|[]|null
+78|URL|https://www.linkedin.com/feed/?n=77|linkedin.com|null|0|LOW|[]|null
+79|URL|https://www.coinbase.com/signin?n=78|coinbase.com|null|0|LOW|[]|null
+80|URL|https://www.turkcell.com.tr/?n=79|turkcell.com.tr|null|0|LOW|[]|null
+81|URL|https://secure.chase.com/web/auth/dashboard?n=80|chase.com|null|0|LOW|[]|null
+82|URL|http://paypa1.com/signin/verify-account?n=81|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+83|URL|http://paypal-secure-login-update.com/webapps?n=82|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+84|URL|http://192.168.1.1/wp-login.php?n=83|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+85|URL|http://free-gift-card.tk/claim?winner=1&n=84|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+86|URL|https://bit.ly/3fakeLink?n=85|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+87|URL|http://amazon-account-verification.info/signin?n=86|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+88|URL|http://apple.secure-id-locked.com/unlock?n=87|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+89|URL|http://micros0ft-support.com/security-alert?n=88|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+90|URL|https://chase-secure-banking.ml/login?n=89|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+91|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=90|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+92|URL|http://amaz0n-support.xyz/verify-payment?n=91|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+93|URL|http://coinbase-wallet-recovery.top/unlock?n=92|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+94|URL|http://garanti-guvenlik-girisi.com/login?n=93|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+95|URL|http://payday-cash-now.loan/apply?n=94|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+96|URL|https://www.google.com/search?q=phishnet&n=95|google.com|null|0|LOW|[]|null
+97|URL|https://www.paypal.com/signin?n=96|paypal.com|null|0|LOW|[]|null
+98|URL|https://appleid.apple.com/account?n=97|apple.com|null|0|LOW|[]|null
+99|URL|https://www.microsoft.com/en-us/microsoft-365?n=98|microsoft.com|null|0|LOW|[]|null
+100|URL|https://www.amazon.com/gp/css/order-history?n=99|amazon.com|null|0|LOW|[]|null
+101|URL|https://mail.google.com/mail/u/0/#inbox?n=100|google.com|null|0|LOW|[]|null
+102|URL|https://github.com/anthropics?n=101|github.com|null|0|LOW|[]|null
+103|URL|https://www.wikipedia.org/wiki/Phishing?n=102|wikipedia.org|null|0|LOW|[]|null
+104|URL|https://www.dropbox.com/login?n=103|dropbox.com|null|0|LOW|[]|null
+105|URL|https://www.linkedin.com/feed/?n=104|linkedin.com|null|0|LOW|[]|null
+106|URL|https://www.coinbase.com/signin?n=105|coinbase.com|null|0|LOW|[]|null
+107|URL|https://www.turkcell.com.tr/?n=106|turkcell.com.tr|null|0|LOW|[]|null
+108|URL|https://secure.chase.com/web/auth/dashboard?n=107|chase.com|null|0|LOW|[]|null
+109|URL|http://paypa1.com/signin/verify-account?n=108|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+110|URL|http://paypal-secure-login-update.com/webapps?n=109|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+111|URL|http://192.168.1.1/wp-login.php?n=110|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+112|URL|http://free-gift-card.tk/claim?winner=1&n=111|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+113|URL|https://bit.ly/3fakeLink?n=112|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+114|URL|http://amazon-account-verification.info/signin?n=113|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+115|URL|http://apple.secure-id-locked.com/unlock?n=114|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+116|URL|http://micros0ft-support.com/security-alert?n=115|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+117|URL|https://chase-secure-banking.ml/login?n=116|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+118|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=117|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+119|URL|http://amaz0n-support.xyz/verify-payment?n=118|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+120|URL|http://coinbase-wallet-recovery.top/unlock?n=119|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+121|URL|http://garanti-guvenlik-girisi.com/login?n=120|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+122|URL|http://payday-cash-now.loan/apply?n=121|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+123|URL|https://www.google.com/search?q=phishnet&n=122|google.com|null|0|LOW|[]|null
+124|URL|https://www.paypal.com/signin?n=123|paypal.com|null|0|LOW|[]|null
+125|URL|https://appleid.apple.com/account?n=124|apple.com|null|0|LOW|[]|null
+126|URL|https://www.microsoft.com/en-us/microsoft-365?n=125|microsoft.com|null|0|LOW|[]|null
+127|URL|https://www.amazon.com/gp/css/order-history?n=126|amazon.com|null|0|LOW|[]|null
+128|URL|https://mail.google.com/mail/u/0/#inbox?n=127|google.com|null|0|LOW|[]|null
+129|URL|https://github.com/anthropics?n=128|github.com|null|0|LOW|[]|null
+130|URL|https://www.wikipedia.org/wiki/Phishing?n=129|wikipedia.org|null|0|LOW|[]|null
+131|URL|https://www.dropbox.com/login?n=130|dropbox.com|null|0|LOW|[]|null
+132|URL|https://www.linkedin.com/feed/?n=131|linkedin.com|null|0|LOW|[]|null
+133|URL|https://www.coinbase.com/signin?n=132|coinbase.com|null|0|LOW|[]|null
+134|URL|https://www.turkcell.com.tr/?n=133|turkcell.com.tr|null|0|LOW|[]|null
+135|URL|https://secure.chase.com/web/auth/dashboard?n=134|chase.com|null|0|LOW|[]|null
+136|URL|http://paypa1.com/signin/verify-account?n=135|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+137|URL|http://paypal-secure-login-update.com/webapps?n=136|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+138|URL|http://192.168.1.1/wp-login.php?n=137|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+139|URL|http://free-gift-card.tk/claim?winner=1&n=138|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+140|URL|https://bit.ly/3fakeLink?n=139|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+141|URL|http://amazon-account-verification.info/signin?n=140|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+142|URL|http://apple.secure-id-locked.com/unlock?n=141|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+143|URL|http://micros0ft-support.com/security-alert?n=142|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+144|URL|https://chase-secure-banking.ml/login?n=143|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+145|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=144|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+146|URL|http://amaz0n-support.xyz/verify-payment?n=145|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+147|URL|http://coinbase-wallet-recovery.top/unlock?n=146|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+148|URL|http://garanti-guvenlik-girisi.com/login?n=147|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+149|URL|http://payday-cash-now.loan/apply?n=148|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+150|URL|https://www.google.com/search?q=phishnet&n=149|google.com|null|0|LOW|[]|null
+151|URL|https://www.paypal.com/signin?n=150|paypal.com|null|0|LOW|[]|null
+152|URL|https://appleid.apple.com/account?n=151|apple.com|null|0|LOW|[]|null
+153|URL|https://www.microsoft.com/en-us/microsoft-365?n=152|microsoft.com|null|0|LOW|[]|null
+154|URL|https://www.amazon.com/gp/css/order-history?n=153|amazon.com|null|0|LOW|[]|null
+155|URL|https://mail.google.com/mail/u/0/#inbox?n=154|google.com|null|0|LOW|[]|null
+156|URL|https://github.com/anthropics?n=155|github.com|null|0|LOW|[]|null
+157|URL|https://www.wikipedia.org/wiki/Phishing?n=156|wikipedia.org|null|0|LOW|[]|null
+158|URL|https://www.dropbox.com/login?n=157|dropbox.com|null|0|LOW|[]|null
+159|URL|https://www.linkedin.com/feed/?n=158|linkedin.com|null|0|LOW|[]|null
+160|URL|https://www.coinbase.com/signin?n=159|coinbase.com|null|0|LOW|[]|null
+161|URL|https://www.turkcell.com.tr/?n=160|turkcell.com.tr|null|0|LOW|[]|null
+162|URL|https://secure.chase.com/web/auth/dashboard?n=161|chase.com|null|0|LOW|[]|null
+163|URL|http://paypa1.com/signin/verify-account?n=162|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+164|URL|http://paypal-secure-login-update.com/webapps?n=163|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+165|URL|http://192.168.1.1/wp-login.php?n=164|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+166|URL|http://free-gift-card.tk/claim?winner=1&n=165|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+167|URL|https://bit.ly/3fakeLink?n=166|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+168|URL|http://amazon-account-verification.info/signin?n=167|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+169|URL|http://apple.secure-id-locked.com/unlock?n=168|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+170|URL|http://micros0ft-support.com/security-alert?n=169|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+171|URL|https://chase-secure-banking.ml/login?n=170|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+172|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=171|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+173|URL|http://amaz0n-support.xyz/verify-payment?n=172|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+174|URL|http://coinbase-wallet-recovery.top/unlock?n=173|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+175|URL|http://garanti-guvenlik-girisi.com/login?n=174|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+176|URL|http://payday-cash-now.loan/apply?n=175|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+177|URL|https://www.google.com/search?q=phishnet&n=176|google.com|null|0|LOW|[]|null
+178|URL|https://www.paypal.com/signin?n=177|paypal.com|null|0|LOW|[]|null
+179|URL|https://appleid.apple.com/account?n=178|apple.com|null|0|LOW|[]|null
+180|URL|https://www.microsoft.com/en-us/microsoft-365?n=179|microsoft.com|null|0|LOW|[]|null
+181|URL|https://www.amazon.com/gp/css/order-history?n=180|amazon.com|null|0|LOW|[]|null
+182|URL|https://mail.google.com/mail/u/0/#inbox?n=181|google.com|null|0|LOW|[]|null
+183|URL|https://github.com/anthropics?n=182|github.com|null|0|LOW|[]|null
+184|URL|https://www.wikipedia.org/wiki/Phishing?n=183|wikipedia.org|null|0|LOW|[]|null
+185|URL|https://www.dropbox.com/login?n=184|dropbox.com|null|0|LOW|[]|null
+186|URL|https://www.linkedin.com/feed/?n=185|linkedin.com|null|0|LOW|[]|null
+187|URL|https://www.coinbase.com/signin?n=186|coinbase.com|null|0|LOW|[]|null
+188|URL|https://www.turkcell.com.tr/?n=187|turkcell.com.tr|null|0|LOW|[]|null
+189|URL|https://secure.chase.com/web/auth/dashboard?n=188|chase.com|null|0|LOW|[]|null
+190|URL|http://paypa1.com/signin/verify-account?n=189|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+191|URL|http://paypal-secure-login-update.com/webapps?n=190|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+192|URL|http://192.168.1.1/wp-login.php?n=191|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+193|URL|http://free-gift-card.tk/claim?winner=1&n=192|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+194|URL|https://bit.ly/3fakeLink?n=193|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+195|URL|http://amazon-account-verification.info/signin?n=194|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+196|URL|http://apple.secure-id-locked.com/unlock?n=195|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+197|URL|http://micros0ft-support.com/security-alert?n=196|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+198|URL|https://chase-secure-banking.ml/login?n=197|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+199|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=198|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+200|URL|http://amaz0n-support.xyz/verify-payment?n=199|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+201|URL|http://coinbase-wallet-recovery.top/unlock?n=200|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+202|URL|http://garanti-guvenlik-girisi.com/login?n=201|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+203|URL|http://payday-cash-now.loan/apply?n=202|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+204|URL|https://www.google.com/search?q=phishnet&n=203|google.com|null|0|LOW|[]|null
+205|URL|https://www.paypal.com/signin?n=204|paypal.com|null|0|LOW|[]|null
+206|URL|https://appleid.apple.com/account?n=205|apple.com|null|0|LOW|[]|null
+207|URL|https://www.microsoft.com/en-us/microsoft-365?n=206|microsoft.com|null|0|LOW|[]|null
+208|URL|https://www.amazon.com/gp/css/order-history?n=207|amazon.com|null|0|LOW|[]|null
+209|URL|https://mail.google.com/mail/u/0/#inbox?n=208|google.com|null|0|LOW|[]|null
+210|URL|https://github.com/anthropics?n=209|github.com|null|0|LOW|[]|null
+211|URL|https://www.wikipedia.org/wiki/Phishing?n=210|wikipedia.org|null|0|LOW|[]|null
+212|URL|https://www.dropbox.com/login?n=211|dropbox.com|null|0|LOW|[]|null
+213|URL|https://www.linkedin.com/feed/?n=212|linkedin.com|null|0|LOW|[]|null
+214|URL|https://www.coinbase.com/signin?n=213|coinbase.com|null|0|LOW|[]|null
+215|URL|https://www.turkcell.com.tr/?n=214|turkcell.com.tr|null|0|LOW|[]|null
+216|URL|https://secure.chase.com/web/auth/dashboard?n=215|chase.com|null|0|LOW|[]|null
+217|URL|http://paypa1.com/signin/verify-account?n=216|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+218|URL|http://paypal-secure-login-update.com/webapps?n=217|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+219|URL|http://192.168.1.1/wp-login.php?n=218|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+220|URL|http://free-gift-card.tk/claim?winner=1&n=219|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+221|URL|https://bit.ly/3fakeLink?n=220|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+222|URL|http://amazon-account-verification.info/signin?n=221|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+223|URL|http://apple.secure-id-locked.com/unlock?n=222|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+224|URL|http://micros0ft-support.com/security-alert?n=223|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+225|URL|https://chase-secure-banking.ml/login?n=224|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+226|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=225|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+227|URL|http://amaz0n-support.xyz/verify-payment?n=226|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+228|URL|http://coinbase-wallet-recovery.top/unlock?n=227|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+229|URL|http://garanti-guvenlik-girisi.com/login?n=228|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+230|URL|http://payday-cash-now.loan/apply?n=229|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+231|URL|https://www.google.com/search?q=phishnet&n=230|google.com|null|0|LOW|[]|null
+232|URL|https://www.paypal.com/signin?n=231|paypal.com|null|0|LOW|[]|null
+233|URL|https://appleid.apple.com/account?n=232|apple.com|null|0|LOW|[]|null
+234|URL|https://www.microsoft.com/en-us/microsoft-365?n=233|microsoft.com|null|0|LOW|[]|null
+235|URL|https://www.amazon.com/gp/css/order-history?n=234|amazon.com|null|0|LOW|[]|null
+236|URL|https://mail.google.com/mail/u/0/#inbox?n=235|google.com|null|0|LOW|[]|null
+237|URL|https://github.com/anthropics?n=236|github.com|null|0|LOW|[]|null
+238|URL|https://www.wikipedia.org/wiki/Phishing?n=237|wikipedia.org|null|0|LOW|[]|null
+239|URL|https://www.dropbox.com/login?n=238|dropbox.com|null|0|LOW|[]|null
+240|URL|https://www.linkedin.com/feed/?n=239|linkedin.com|null|0|LOW|[]|null
+241|URL|https://www.coinbase.com/signin?n=240|coinbase.com|null|0|LOW|[]|null
+242|URL|https://www.turkcell.com.tr/?n=241|turkcell.com.tr|null|0|LOW|[]|null
+243|URL|https://secure.chase.com/web/auth/dashboard?n=242|chase.com|null|0|LOW|[]|null
+244|URL|http://paypa1.com/signin/verify-account?n=243|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+245|URL|http://paypal-secure-login-update.com/webapps?n=244|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+246|URL|http://192.168.1.1/wp-login.php?n=245|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+247|URL|http://free-gift-card.tk/claim?winner=1&n=246|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+248|URL|https://bit.ly/3fakeLink?n=247|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+249|URL|http://amazon-account-verification.info/signin?n=248|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+250|URL|http://apple.secure-id-locked.com/unlock?n=249|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+251|URL|http://micros0ft-support.com/security-alert?n=250|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+252|URL|https://chase-secure-banking.ml/login?n=251|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+253|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=252|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+254|URL|http://amaz0n-support.xyz/verify-payment?n=253|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+255|URL|http://coinbase-wallet-recovery.top/unlock?n=254|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+256|URL|http://garanti-guvenlik-girisi.com/login?n=255|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+257|URL|http://payday-cash-now.loan/apply?n=256|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+258|URL|https://www.google.com/search?q=phishnet&n=257|google.com|null|0|LOW|[]|null
+259|URL|https://www.paypal.com/signin?n=258|paypal.com|null|0|LOW|[]|null
+260|URL|https://appleid.apple.com/account?n=259|apple.com|null|0|LOW|[]|null
+261|URL|https://www.microsoft.com/en-us/microsoft-365?n=260|microsoft.com|null|0|LOW|[]|null
+262|URL|https://www.amazon.com/gp/css/order-history?n=261|amazon.com|null|0|LOW|[]|null
+263|URL|https://mail.google.com/mail/u/0/#inbox?n=262|google.com|null|0|LOW|[]|null
+264|URL|https://github.com/anthropics?n=263|github.com|null|0|LOW|[]|null
+265|URL|https://www.wikipedia.org/wiki/Phishing?n=264|wikipedia.org|null|0|LOW|[]|null
+266|URL|https://www.dropbox.com/login?n=265|dropbox.com|null|0|LOW|[]|null
+267|URL|https://www.linkedin.com/feed/?n=266|linkedin.com|null|0|LOW|[]|null
+268|URL|https://www.coinbase.com/signin?n=267|coinbase.com|null|0|LOW|[]|null
+269|URL|https://www.turkcell.com.tr/?n=268|turkcell.com.tr|null|0|LOW|[]|null
+270|URL|https://secure.chase.com/web/auth/dashboard?n=269|chase.com|null|0|LOW|[]|null
+271|URL|http://paypa1.com/signin/verify-account?n=270|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+272|URL|http://paypal-secure-login-update.com/webapps?n=271|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+273|URL|http://192.168.1.1/wp-login.php?n=272|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+274|URL|http://free-gift-card.tk/claim?winner=1&n=273|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+275|URL|https://bit.ly/3fakeLink?n=274|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+276|URL|http://amazon-account-verification.info/signin?n=275|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+277|URL|http://apple.secure-id-locked.com/unlock?n=276|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+278|URL|http://micros0ft-support.com/security-alert?n=277|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+279|URL|https://chase-secure-banking.ml/login?n=278|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+280|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=279|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+281|URL|http://amaz0n-support.xyz/verify-payment?n=280|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+282|URL|http://coinbase-wallet-recovery.top/unlock?n=281|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+283|URL|http://garanti-guvenlik-girisi.com/login?n=282|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+284|URL|http://payday-cash-now.loan/apply?n=283|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+285|URL|https://www.google.com/search?q=phishnet&n=284|google.com|null|0|LOW|[]|null
+286|URL|https://www.paypal.com/signin?n=285|paypal.com|null|0|LOW|[]|null
+287|URL|https://appleid.apple.com/account?n=286|apple.com|null|0|LOW|[]|null
+288|URL|https://www.microsoft.com/en-us/microsoft-365?n=287|microsoft.com|null|0|LOW|[]|null
+289|URL|https://www.amazon.com/gp/css/order-history?n=288|amazon.com|null|0|LOW|[]|null
+290|URL|https://mail.google.com/mail/u/0/#inbox?n=289|google.com|null|0|LOW|[]|null
+291|URL|https://github.com/anthropics?n=290|github.com|null|0|LOW|[]|null
+292|URL|https://www.wikipedia.org/wiki/Phishing?n=291|wikipedia.org|null|0|LOW|[]|null
+293|URL|https://www.dropbox.com/login?n=292|dropbox.com|null|0|LOW|[]|null
+294|URL|https://www.linkedin.com/feed/?n=293|linkedin.com|null|0|LOW|[]|null
+295|URL|https://www.coinbase.com/signin?n=294|coinbase.com|null|0|LOW|[]|null
+296|URL|https://www.turkcell.com.tr/?n=295|turkcell.com.tr|null|0|LOW|[]|null
+297|URL|https://secure.chase.com/web/auth/dashboard?n=296|chase.com|null|0|LOW|[]|null
+298|URL|http://paypa1.com/signin/verify-account?n=297|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+299|URL|http://paypal-secure-login-update.com/webapps?n=298|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+300|URL|http://192.168.1.1/wp-login.php?n=299|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+301|URL|http://free-gift-card.tk/claim?winner=1&n=300|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+302|URL|https://bit.ly/3fakeLink?n=301|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+303|URL|http://amazon-account-verification.info/signin?n=302|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+304|URL|http://apple.secure-id-locked.com/unlock?n=303|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+305|URL|http://micros0ft-support.com/security-alert?n=304|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+306|URL|https://chase-secure-banking.ml/login?n=305|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+307|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=306|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+308|URL|http://amaz0n-support.xyz/verify-payment?n=307|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+309|URL|http://coinbase-wallet-recovery.top/unlock?n=308|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+310|URL|http://garanti-guvenlik-girisi.com/login?n=309|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+311|URL|http://payday-cash-now.loan/apply?n=310|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+312|URL|https://www.google.com/search?q=phishnet&n=311|google.com|null|0|LOW|[]|null
+313|URL|https://www.paypal.com/signin?n=312|paypal.com|null|0|LOW|[]|null
+314|URL|https://appleid.apple.com/account?n=313|apple.com|null|0|LOW|[]|null
+315|URL|https://www.microsoft.com/en-us/microsoft-365?n=314|microsoft.com|null|0|LOW|[]|null
+316|URL|https://www.amazon.com/gp/css/order-history?n=315|amazon.com|null|0|LOW|[]|null
+317|URL|https://mail.google.com/mail/u/0/#inbox?n=316|google.com|null|0|LOW|[]|null
+318|URL|https://github.com/anthropics?n=317|github.com|null|0|LOW|[]|null
+319|URL|https://www.wikipedia.org/wiki/Phishing?n=318|wikipedia.org|null|0|LOW|[]|null
+320|URL|https://www.dropbox.com/login?n=319|dropbox.com|null|0|LOW|[]|null
+321|URL|https://www.linkedin.com/feed/?n=320|linkedin.com|null|0|LOW|[]|null
+322|URL|https://www.coinbase.com/signin?n=321|coinbase.com|null|0|LOW|[]|null
+323|URL|https://www.turkcell.com.tr/?n=322|turkcell.com.tr|null|0|LOW|[]|null
+324|URL|https://secure.chase.com/web/auth/dashboard?n=323|chase.com|null|0|LOW|[]|null
+325|URL|http://paypa1.com/signin/verify-account?n=324|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+326|URL|http://paypal-secure-login-update.com/webapps?n=325|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+327|URL|http://192.168.1.1/wp-login.php?n=326|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+328|URL|http://free-gift-card.tk/claim?winner=1&n=327|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+329|URL|https://bit.ly/3fakeLink?n=328|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+330|URL|http://amazon-account-verification.info/signin?n=329|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+331|URL|http://apple.secure-id-locked.com/unlock?n=330|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+332|URL|http://micros0ft-support.com/security-alert?n=331|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+333|URL|https://chase-secure-banking.ml/login?n=332|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+334|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=333|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+335|URL|http://amaz0n-support.xyz/verify-payment?n=334|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+336|URL|http://coinbase-wallet-recovery.top/unlock?n=335|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+337|URL|http://garanti-guvenlik-girisi.com/login?n=336|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+338|URL|http://payday-cash-now.loan/apply?n=337|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+339|URL|https://www.google.com/search?q=phishnet&n=338|google.com|null|0|LOW|[]|null
+340|URL|https://www.paypal.com/signin?n=339|paypal.com|null|0|LOW|[]|null
+341|URL|https://appleid.apple.com/account?n=340|apple.com|null|0|LOW|[]|null
+342|URL|https://www.microsoft.com/en-us/microsoft-365?n=341|microsoft.com|null|0|LOW|[]|null
+343|URL|https://www.amazon.com/gp/css/order-history?n=342|amazon.com|null|0|LOW|[]|null
+344|URL|https://mail.google.com/mail/u/0/#inbox?n=343|google.com|null|0|LOW|[]|null
+345|URL|https://github.com/anthropics?n=344|github.com|null|0|LOW|[]|null
+346|URL|https://www.wikipedia.org/wiki/Phishing?n=345|wikipedia.org|null|0|LOW|[]|null
+347|URL|https://www.dropbox.com/login?n=346|dropbox.com|null|0|LOW|[]|null
+348|URL|https://www.linkedin.com/feed/?n=347|linkedin.com|null|0|LOW|[]|null
+349|URL|https://www.coinbase.com/signin?n=348|coinbase.com|null|0|LOW|[]|null
+350|URL|https://www.turkcell.com.tr/?n=349|turkcell.com.tr|null|0|LOW|[]|null
+351|URL|https://secure.chase.com/web/auth/dashboard?n=350|chase.com|null|0|LOW|[]|null
+352|URL|http://paypa1.com/signin/verify-account?n=351|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+353|URL|http://paypal-secure-login-update.com/webapps?n=352|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+354|URL|http://192.168.1.1/wp-login.php?n=353|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+355|URL|http://free-gift-card.tk/claim?winner=1&n=354|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+356|URL|https://bit.ly/3fakeLink?n=355|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+357|URL|http://amazon-account-verification.info/signin?n=356|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+358|URL|http://apple.secure-id-locked.com/unlock?n=357|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+359|URL|http://micros0ft-support.com/security-alert?n=358|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+360|URL|https://chase-secure-banking.ml/login?n=359|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+361|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=360|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+362|URL|http://amaz0n-support.xyz/verify-payment?n=361|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+363|URL|http://coinbase-wallet-recovery.top/unlock?n=362|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+364|URL|http://garanti-guvenlik-girisi.com/login?n=363|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+365|URL|http://payday-cash-now.loan/apply?n=364|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+366|URL|https://www.google.com/search?q=phishnet&n=365|google.com|null|0|LOW|[]|null
+367|URL|https://www.paypal.com/signin?n=366|paypal.com|null|0|LOW|[]|null
+368|URL|https://appleid.apple.com/account?n=367|apple.com|null|0|LOW|[]|null
+369|URL|https://www.microsoft.com/en-us/microsoft-365?n=368|microsoft.com|null|0|LOW|[]|null
+370|URL|https://www.amazon.com/gp/css/order-history?n=369|amazon.com|null|0|LOW|[]|null
+371|URL|https://mail.google.com/mail/u/0/#inbox?n=370|google.com|null|0|LOW|[]|null
+372|URL|https://github.com/anthropics?n=371|github.com|null|0|LOW|[]|null
+373|URL|https://www.wikipedia.org/wiki/Phishing?n=372|wikipedia.org|null|0|LOW|[]|null
+374|URL|https://www.dropbox.com/login?n=373|dropbox.com|null|0|LOW|[]|null
+375|URL|https://www.linkedin.com/feed/?n=374|linkedin.com|null|0|LOW|[]|null
+376|URL|https://www.coinbase.com/signin?n=375|coinbase.com|null|0|LOW|[]|null
+377|URL|https://www.turkcell.com.tr/?n=376|turkcell.com.tr|null|0|LOW|[]|null
+378|URL|https://secure.chase.com/web/auth/dashboard?n=377|chase.com|null|0|LOW|[]|null
+379|URL|http://paypa1.com/signin/verify-account?n=378|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+380|URL|http://paypal-secure-login-update.com/webapps?n=379|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+381|URL|http://192.168.1.1/wp-login.php?n=380|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+382|URL|http://free-gift-card.tk/claim?winner=1&n=381|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+383|URL|https://bit.ly/3fakeLink?n=382|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+384|URL|http://amazon-account-verification.info/signin?n=383|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+385|URL|http://apple.secure-id-locked.com/unlock?n=384|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+386|URL|http://micros0ft-support.com/security-alert?n=385|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+387|URL|https://chase-secure-banking.ml/login?n=386|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+388|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=387|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+389|URL|http://amaz0n-support.xyz/verify-payment?n=388|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+390|URL|http://coinbase-wallet-recovery.top/unlock?n=389|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+391|URL|http://garanti-guvenlik-girisi.com/login?n=390|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+392|URL|http://payday-cash-now.loan/apply?n=391|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+393|URL|https://www.google.com/search?q=phishnet&n=392|google.com|null|0|LOW|[]|null
+394|URL|https://www.paypal.com/signin?n=393|paypal.com|null|0|LOW|[]|null
+395|URL|https://appleid.apple.com/account?n=394|apple.com|null|0|LOW|[]|null
+396|URL|https://www.microsoft.com/en-us/microsoft-365?n=395|microsoft.com|null|0|LOW|[]|null
+397|URL|https://www.amazon.com/gp/css/order-history?n=396|amazon.com|null|0|LOW|[]|null
+398|URL|https://mail.google.com/mail/u/0/#inbox?n=397|google.com|null|0|LOW|[]|null
+399|URL|https://github.com/anthropics?n=398|github.com|null|0|LOW|[]|null
+400|URL|https://www.wikipedia.org/wiki/Phishing?n=399|wikipedia.org|null|0|LOW|[]|null
+401|URL|https://www.dropbox.com/login?n=400|dropbox.com|null|0|LOW|[]|null
+402|URL|https://www.linkedin.com/feed/?n=401|linkedin.com|null|0|LOW|[]|null
+403|URL|https://www.coinbase.com/signin?n=402|coinbase.com|null|0|LOW|[]|null
+404|URL|https://www.turkcell.com.tr/?n=403|turkcell.com.tr|null|0|LOW|[]|null
+405|URL|https://secure.chase.com/web/auth/dashboard?n=404|chase.com|null|0|LOW|[]|null
+406|URL|http://paypa1.com/signin/verify-account?n=405|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+407|URL|http://paypal-secure-login-update.com/webapps?n=406|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+408|URL|http://192.168.1.1/wp-login.php?n=407|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+409|URL|http://free-gift-card.tk/claim?winner=1&n=408|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+410|URL|https://bit.ly/3fakeLink?n=409|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+411|URL|http://amazon-account-verification.info/signin?n=410|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+412|URL|http://apple.secure-id-locked.com/unlock?n=411|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+413|URL|http://micros0ft-support.com/security-alert?n=412|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+414|URL|https://chase-secure-banking.ml/login?n=413|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+415|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=414|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+416|URL|http://amaz0n-support.xyz/verify-payment?n=415|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+417|URL|http://coinbase-wallet-recovery.top/unlock?n=416|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+418|URL|http://garanti-guvenlik-girisi.com/login?n=417|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+419|URL|http://payday-cash-now.loan/apply?n=418|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+420|URL|https://www.google.com/search?q=phishnet&n=419|google.com|null|0|LOW|[]|null
+421|URL|https://www.paypal.com/signin?n=420|paypal.com|null|0|LOW|[]|null
+422|URL|https://appleid.apple.com/account?n=421|apple.com|null|0|LOW|[]|null
+423|URL|https://www.microsoft.com/en-us/microsoft-365?n=422|microsoft.com|null|0|LOW|[]|null
+424|URL|https://www.amazon.com/gp/css/order-history?n=423|amazon.com|null|0|LOW|[]|null
+425|URL|https://mail.google.com/mail/u/0/#inbox?n=424|google.com|null|0|LOW|[]|null
+426|URL|https://github.com/anthropics?n=425|github.com|null|0|LOW|[]|null
+427|URL|https://www.wikipedia.org/wiki/Phishing?n=426|wikipedia.org|null|0|LOW|[]|null
+428|URL|https://www.dropbox.com/login?n=427|dropbox.com|null|0|LOW|[]|null
+429|URL|https://www.linkedin.com/feed/?n=428|linkedin.com|null|0|LOW|[]|null
+430|URL|https://www.coinbase.com/signin?n=429|coinbase.com|null|0|LOW|[]|null
+431|URL|https://www.turkcell.com.tr/?n=430|turkcell.com.tr|null|0|LOW|[]|null
+432|URL|https://secure.chase.com/web/auth/dashboard?n=431|chase.com|null|0|LOW|[]|null
+433|URL|http://paypa1.com/signin/verify-account?n=432|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+434|URL|http://paypal-secure-login-update.com/webapps?n=433|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+435|URL|http://192.168.1.1/wp-login.php?n=434|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+436|URL|http://free-gift-card.tk/claim?winner=1&n=435|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+437|URL|https://bit.ly/3fakeLink?n=436|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+438|URL|http://amazon-account-verification.info/signin?n=437|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+439|URL|http://apple.secure-id-locked.com/unlock?n=438|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+440|URL|http://micros0ft-support.com/security-alert?n=439|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+441|URL|https://chase-secure-banking.ml/login?n=440|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+442|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=441|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+443|URL|http://amaz0n-support.xyz/verify-payment?n=442|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+444|URL|http://coinbase-wallet-recovery.top/unlock?n=443|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+445|URL|http://garanti-guvenlik-girisi.com/login?n=444|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+446|URL|http://payday-cash-now.loan/apply?n=445|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+447|URL|https://www.google.com/search?q=phishnet&n=446|google.com|null|0|LOW|[]|null
+448|URL|https://www.paypal.com/signin?n=447|paypal.com|null|0|LOW|[]|null
+449|URL|https://appleid.apple.com/account?n=448|apple.com|null|0|LOW|[]|null
+450|URL|https://www.microsoft.com/en-us/microsoft-365?n=449|microsoft.com|null|0|LOW|[]|null
+451|URL|https://www.amazon.com/gp/css/order-history?n=450|amazon.com|null|0|LOW|[]|null
+452|URL|https://mail.google.com/mail/u/0/#inbox?n=451|google.com|null|0|LOW|[]|null
+453|URL|https://github.com/anthropics?n=452|github.com|null|0|LOW|[]|null
+454|URL|https://www.wikipedia.org/wiki/Phishing?n=453|wikipedia.org|null|0|LOW|[]|null
+455|URL|https://www.dropbox.com/login?n=454|dropbox.com|null|0|LOW|[]|null
+456|URL|https://www.linkedin.com/feed/?n=455|linkedin.com|null|0|LOW|[]|null
+457|URL|https://www.coinbase.com/signin?n=456|coinbase.com|null|0|LOW|[]|null
+458|URL|https://www.turkcell.com.tr/?n=457|turkcell.com.tr|null|0|LOW|[]|null
+459|URL|https://secure.chase.com/web/auth/dashboard?n=458|chase.com|null|0|LOW|[]|null
+460|URL|http://paypa1.com/signin/verify-account?n=459|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+461|URL|http://paypal-secure-login-update.com/webapps?n=460|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+462|URL|http://192.168.1.1/wp-login.php?n=461|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+463|URL|http://free-gift-card.tk/claim?winner=1&n=462|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+464|URL|https://bit.ly/3fakeLink?n=463|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+465|URL|http://amazon-account-verification.info/signin?n=464|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+466|URL|http://apple.secure-id-locked.com/unlock?n=465|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+467|URL|http://micros0ft-support.com/security-alert?n=466|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+468|URL|https://chase-secure-banking.ml/login?n=467|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+469|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=468|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+470|URL|http://amaz0n-support.xyz/verify-payment?n=469|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+471|URL|http://coinbase-wallet-recovery.top/unlock?n=470|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+472|URL|http://garanti-guvenlik-girisi.com/login?n=471|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+473|URL|http://payday-cash-now.loan/apply?n=472|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+474|URL|https://www.google.com/search?q=phishnet&n=473|google.com|null|0|LOW|[]|null
+475|URL|https://www.paypal.com/signin?n=474|paypal.com|null|0|LOW|[]|null
+476|URL|https://appleid.apple.com/account?n=475|apple.com|null|0|LOW|[]|null
+477|URL|https://www.microsoft.com/en-us/microsoft-365?n=476|microsoft.com|null|0|LOW|[]|null
+478|URL|https://www.amazon.com/gp/css/order-history?n=477|amazon.com|null|0|LOW|[]|null
+479|URL|https://mail.google.com/mail/u/0/#inbox?n=478|google.com|null|0|LOW|[]|null
+480|URL|https://github.com/anthropics?n=479|github.com|null|0|LOW|[]|null
+481|URL|https://www.wikipedia.org/wiki/Phishing?n=480|wikipedia.org|null|0|LOW|[]|null
+482|URL|https://www.dropbox.com/login?n=481|dropbox.com|null|0|LOW|[]|null
+483|URL|https://www.linkedin.com/feed/?n=482|linkedin.com|null|0|LOW|[]|null
+484|URL|https://www.coinbase.com/signin?n=483|coinbase.com|null|0|LOW|[]|null
+485|URL|https://www.turkcell.com.tr/?n=484|turkcell.com.tr|null|0|LOW|[]|null
+486|URL|https://secure.chase.com/web/auth/dashboard?n=485|chase.com|null|0|LOW|[]|null
+487|URL|http://paypa1.com/signin/verify-account?n=486|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+488|URL|http://paypal-secure-login-update.com/webapps?n=487|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+489|URL|http://192.168.1.1/wp-login.php?n=488|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+490|URL|http://free-gift-card.tk/claim?winner=1&n=489|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+491|URL|https://bit.ly/3fakeLink?n=490|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+492|URL|http://amazon-account-verification.info/signin?n=491|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+493|URL|http://apple.secure-id-locked.com/unlock?n=492|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+494|URL|http://micros0ft-support.com/security-alert?n=493|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+495|URL|https://chase-secure-banking.ml/login?n=494|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+496|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=495|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+497|URL|http://amaz0n-support.xyz/verify-payment?n=496|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+498|URL|http://coinbase-wallet-recovery.top/unlock?n=497|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+499|URL|http://garanti-guvenlik-girisi.com/login?n=498|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+500|URL|http://payday-cash-now.loan/apply?n=499|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+501|URL|https://www.google.com/search?q=phishnet&n=500|google.com|null|0|LOW|[]|null
+502|URL|https://www.paypal.com/signin?n=501|paypal.com|null|0|LOW|[]|null
+503|URL|https://appleid.apple.com/account?n=502|apple.com|null|0|LOW|[]|null
+504|URL|https://www.microsoft.com/en-us/microsoft-365?n=503|microsoft.com|null|0|LOW|[]|null
+505|URL|https://www.amazon.com/gp/css/order-history?n=504|amazon.com|null|0|LOW|[]|null
+506|URL|https://mail.google.com/mail/u/0/#inbox?n=505|google.com|null|0|LOW|[]|null
+507|URL|https://github.com/anthropics?n=506|github.com|null|0|LOW|[]|null
+508|URL|https://www.wikipedia.org/wiki/Phishing?n=507|wikipedia.org|null|0|LOW|[]|null
+509|URL|https://www.dropbox.com/login?n=508|dropbox.com|null|0|LOW|[]|null
+510|URL|https://www.linkedin.com/feed/?n=509|linkedin.com|null|0|LOW|[]|null
+511|URL|https://www.coinbase.com/signin?n=510|coinbase.com|null|0|LOW|[]|null
+512|URL|https://www.turkcell.com.tr/?n=511|turkcell.com.tr|null|0|LOW|[]|null
+513|URL|https://secure.chase.com/web/auth/dashboard?n=512|chase.com|null|0|LOW|[]|null
+514|URL|http://paypa1.com/signin/verify-account?n=513|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+515|URL|http://paypal-secure-login-update.com/webapps?n=514|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+516|URL|http://192.168.1.1/wp-login.php?n=515|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+517|URL|http://free-gift-card.tk/claim?winner=1&n=516|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+518|URL|https://bit.ly/3fakeLink?n=517|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+519|URL|http://amazon-account-verification.info/signin?n=518|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+520|URL|http://apple.secure-id-locked.com/unlock?n=519|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+521|URL|http://micros0ft-support.com/security-alert?n=520|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+522|URL|https://chase-secure-banking.ml/login?n=521|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+523|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=522|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+524|URL|http://amaz0n-support.xyz/verify-payment?n=523|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+525|URL|http://coinbase-wallet-recovery.top/unlock?n=524|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+526|URL|http://garanti-guvenlik-girisi.com/login?n=525|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+527|URL|http://payday-cash-now.loan/apply?n=526|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+528|URL|https://www.google.com/search?q=phishnet&n=527|google.com|null|0|LOW|[]|null
+529|URL|https://www.paypal.com/signin?n=528|paypal.com|null|0|LOW|[]|null
+530|URL|https://appleid.apple.com/account?n=529|apple.com|null|0|LOW|[]|null
+531|URL|https://www.microsoft.com/en-us/microsoft-365?n=530|microsoft.com|null|0|LOW|[]|null
+532|URL|https://www.amazon.com/gp/css/order-history?n=531|amazon.com|null|0|LOW|[]|null
+533|URL|https://mail.google.com/mail/u/0/#inbox?n=532|google.com|null|0|LOW|[]|null
+534|URL|https://github.com/anthropics?n=533|github.com|null|0|LOW|[]|null
+535|URL|https://www.wikipedia.org/wiki/Phishing?n=534|wikipedia.org|null|0|LOW|[]|null
+536|URL|https://www.dropbox.com/login?n=535|dropbox.com|null|0|LOW|[]|null
+537|URL|https://www.linkedin.com/feed/?n=536|linkedin.com|null|0|LOW|[]|null
+538|URL|https://www.coinbase.com/signin?n=537|coinbase.com|null|0|LOW|[]|null
+539|URL|https://www.turkcell.com.tr/?n=538|turkcell.com.tr|null|0|LOW|[]|null
+540|URL|https://secure.chase.com/web/auth/dashboard?n=539|chase.com|null|0|LOW|[]|null
+541|URL|http://paypa1.com/signin/verify-account?n=540|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+542|URL|http://paypal-secure-login-update.com/webapps?n=541|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+543|URL|http://192.168.1.1/wp-login.php?n=542|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+544|URL|http://free-gift-card.tk/claim?winner=1&n=543|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+545|URL|https://bit.ly/3fakeLink?n=544|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+546|URL|http://amazon-account-verification.info/signin?n=545|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+547|URL|http://apple.secure-id-locked.com/unlock?n=546|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+548|URL|http://micros0ft-support.com/security-alert?n=547|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+549|URL|https://chase-secure-banking.ml/login?n=548|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+550|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=549|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+551|URL|http://amaz0n-support.xyz/verify-payment?n=550|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+552|URL|http://coinbase-wallet-recovery.top/unlock?n=551|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+553|URL|http://garanti-guvenlik-girisi.com/login?n=552|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+554|URL|http://payday-cash-now.loan/apply?n=553|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+555|URL|https://www.google.com/search?q=phishnet&n=554|google.com|null|0|LOW|[]|null
+556|URL|https://www.paypal.com/signin?n=555|paypal.com|null|0|LOW|[]|null
+557|URL|https://appleid.apple.com/account?n=556|apple.com|null|0|LOW|[]|null
+558|URL|https://www.microsoft.com/en-us/microsoft-365?n=557|microsoft.com|null|0|LOW|[]|null
+559|URL|https://www.amazon.com/gp/css/order-history?n=558|amazon.com|null|0|LOW|[]|null
+560|URL|https://mail.google.com/mail/u/0/#inbox?n=559|google.com|null|0|LOW|[]|null
+561|URL|https://github.com/anthropics?n=560|github.com|null|0|LOW|[]|null
+562|URL|https://www.wikipedia.org/wiki/Phishing?n=561|wikipedia.org|null|0|LOW|[]|null
+563|URL|https://www.dropbox.com/login?n=562|dropbox.com|null|0|LOW|[]|null
+564|URL|https://www.linkedin.com/feed/?n=563|linkedin.com|null|0|LOW|[]|null
+565|URL|https://www.coinbase.com/signin?n=564|coinbase.com|null|0|LOW|[]|null
+566|URL|https://www.turkcell.com.tr/?n=565|turkcell.com.tr|null|0|LOW|[]|null
+567|URL|https://secure.chase.com/web/auth/dashboard?n=566|chase.com|null|0|LOW|[]|null
+568|URL|http://paypa1.com/signin/verify-account?n=567|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+569|URL|http://paypal-secure-login-update.com/webapps?n=568|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+570|URL|http://192.168.1.1/wp-login.php?n=569|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+571|URL|http://free-gift-card.tk/claim?winner=1&n=570|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+572|URL|https://bit.ly/3fakeLink?n=571|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+573|URL|http://amazon-account-verification.info/signin?n=572|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+574|URL|http://apple.secure-id-locked.com/unlock?n=573|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+575|URL|http://micros0ft-support.com/security-alert?n=574|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+576|URL|https://chase-secure-banking.ml/login?n=575|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+577|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=576|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+578|URL|http://amaz0n-support.xyz/verify-payment?n=577|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+579|URL|http://coinbase-wallet-recovery.top/unlock?n=578|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+580|URL|http://garanti-guvenlik-girisi.com/login?n=579|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+581|URL|http://payday-cash-now.loan/apply?n=580|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+582|URL|https://www.google.com/search?q=phishnet&n=581|google.com|null|0|LOW|[]|null
+583|URL|https://www.paypal.com/signin?n=582|paypal.com|null|0|LOW|[]|null
+584|URL|https://appleid.apple.com/account?n=583|apple.com|null|0|LOW|[]|null
+585|URL|https://www.microsoft.com/en-us/microsoft-365?n=584|microsoft.com|null|0|LOW|[]|null
+586|URL|https://www.amazon.com/gp/css/order-history?n=585|amazon.com|null|0|LOW|[]|null
+587|URL|https://mail.google.com/mail/u/0/#inbox?n=586|google.com|null|0|LOW|[]|null
+588|URL|https://github.com/anthropics?n=587|github.com|null|0|LOW|[]|null
+589|URL|https://www.wikipedia.org/wiki/Phishing?n=588|wikipedia.org|null|0|LOW|[]|null
+590|URL|https://www.dropbox.com/login?n=589|dropbox.com|null|0|LOW|[]|null
+591|URL|https://www.linkedin.com/feed/?n=590|linkedin.com|null|0|LOW|[]|null
+592|URL|https://www.coinbase.com/signin?n=591|coinbase.com|null|0|LOW|[]|null
+593|URL|https://www.turkcell.com.tr/?n=592|turkcell.com.tr|null|0|LOW|[]|null
+594|URL|https://secure.chase.com/web/auth/dashboard?n=593|chase.com|null|0|LOW|[]|null
+595|URL|http://paypa1.com/signin/verify-account?n=594|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+596|URL|http://paypal-secure-login-update.com/webapps?n=595|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+597|URL|http://192.168.1.1/wp-login.php?n=596|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+598|URL|http://free-gift-card.tk/claim?winner=1&n=597|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+599|URL|https://bit.ly/3fakeLink?n=598|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+600|URL|http://amazon-account-verification.info/signin?n=599|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+601|URL|http://apple.secure-id-locked.com/unlock?n=600|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+602|URL|http://micros0ft-support.com/security-alert?n=601|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+603|URL|https://chase-secure-banking.ml/login?n=602|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+604|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=603|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+605|URL|http://amaz0n-support.xyz/verify-payment?n=604|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+606|URL|http://coinbase-wallet-recovery.top/unlock?n=605|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+607|URL|http://garanti-guvenlik-girisi.com/login?n=606|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+608|URL|http://payday-cash-now.loan/apply?n=607|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+609|URL|https://www.google.com/search?q=phishnet&n=608|google.com|null|0|LOW|[]|null
+610|URL|https://www.paypal.com/signin?n=609|paypal.com|null|0|LOW|[]|null
+611|URL|https://appleid.apple.com/account?n=610|apple.com|null|0|LOW|[]|null
+612|URL|https://www.microsoft.com/en-us/microsoft-365?n=611|microsoft.com|null|0|LOW|[]|null
+613|URL|https://www.amazon.com/gp/css/order-history?n=612|amazon.com|null|0|LOW|[]|null
+614|URL|https://mail.google.com/mail/u/0/#inbox?n=613|google.com|null|0|LOW|[]|null
+615|URL|https://github.com/anthropics?n=614|github.com|null|0|LOW|[]|null
+616|URL|https://www.wikipedia.org/wiki/Phishing?n=615|wikipedia.org|null|0|LOW|[]|null
+617|URL|https://www.dropbox.com/login?n=616|dropbox.com|null|0|LOW|[]|null
+618|URL|https://www.linkedin.com/feed/?n=617|linkedin.com|null|0|LOW|[]|null
+619|URL|https://www.coinbase.com/signin?n=618|coinbase.com|null|0|LOW|[]|null
+620|URL|https://www.turkcell.com.tr/?n=619|turkcell.com.tr|null|0|LOW|[]|null
+621|URL|https://secure.chase.com/web/auth/dashboard?n=620|chase.com|null|0|LOW|[]|null
+622|URL|http://paypa1.com/signin/verify-account?n=621|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+623|URL|http://paypal-secure-login-update.com/webapps?n=622|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+624|URL|http://192.168.1.1/wp-login.php?n=623|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+625|URL|http://free-gift-card.tk/claim?winner=1&n=624|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+626|URL|https://bit.ly/3fakeLink?n=625|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+627|URL|http://amazon-account-verification.info/signin?n=626|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+628|URL|http://apple.secure-id-locked.com/unlock?n=627|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+629|URL|http://micros0ft-support.com/security-alert?n=628|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+630|URL|https://chase-secure-banking.ml/login?n=629|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+631|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=630|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+632|URL|http://amaz0n-support.xyz/verify-payment?n=631|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+633|URL|http://coinbase-wallet-recovery.top/unlock?n=632|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+634|URL|http://garanti-guvenlik-girisi.com/login?n=633|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+635|URL|http://payday-cash-now.loan/apply?n=634|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+636|URL|https://www.google.com/search?q=phishnet&n=635|google.com|null|0|LOW|[]|null
+637|URL|https://www.paypal.com/signin?n=636|paypal.com|null|0|LOW|[]|null
+638|URL|https://appleid.apple.com/account?n=637|apple.com|null|0|LOW|[]|null
+639|URL|https://www.microsoft.com/en-us/microsoft-365?n=638|microsoft.com|null|0|LOW|[]|null
+640|URL|https://www.amazon.com/gp/css/order-history?n=639|amazon.com|null|0|LOW|[]|null
+641|URL|https://mail.google.com/mail/u/0/#inbox?n=640|google.com|null|0|LOW|[]|null
+642|URL|https://github.com/anthropics?n=641|github.com|null|0|LOW|[]|null
+643|URL|https://www.wikipedia.org/wiki/Phishing?n=642|wikipedia.org|null|0|LOW|[]|null
+644|URL|https://www.dropbox.com/login?n=643|dropbox.com|null|0|LOW|[]|null
+645|URL|https://www.linkedin.com/feed/?n=644|linkedin.com|null|0|LOW|[]|null
+646|URL|https://www.coinbase.com/signin?n=645|coinbase.com|null|0|LOW|[]|null
+647|URL|https://www.turkcell.com.tr/?n=646|turkcell.com.tr|null|0|LOW|[]|null
+648|URL|https://secure.chase.com/web/auth/dashboard?n=647|chase.com|null|0|LOW|[]|null
+649|URL|http://paypa1.com/signin/verify-account?n=648|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+650|URL|http://paypal-secure-login-update.com/webapps?n=649|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+651|URL|http://192.168.1.1/wp-login.php?n=650|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+652|URL|http://free-gift-card.tk/claim?winner=1&n=651|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+653|URL|https://bit.ly/3fakeLink?n=652|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+654|URL|http://amazon-account-verification.info/signin?n=653|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+655|URL|http://apple.secure-id-locked.com/unlock?n=654|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+656|URL|http://micros0ft-support.com/security-alert?n=655|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+657|URL|https://chase-secure-banking.ml/login?n=656|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+658|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=657|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+659|URL|http://amaz0n-support.xyz/verify-payment?n=658|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+660|URL|http://coinbase-wallet-recovery.top/unlock?n=659|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+661|URL|http://garanti-guvenlik-girisi.com/login?n=660|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+662|URL|http://payday-cash-now.loan/apply?n=661|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+663|URL|https://www.google.com/search?q=phishnet&n=662|google.com|null|0|LOW|[]|null
+664|URL|https://www.paypal.com/signin?n=663|paypal.com|null|0|LOW|[]|null
+665|URL|https://appleid.apple.com/account?n=664|apple.com|null|0|LOW|[]|null
+666|URL|https://www.microsoft.com/en-us/microsoft-365?n=665|microsoft.com|null|0|LOW|[]|null
+667|URL|https://www.amazon.com/gp/css/order-history?n=666|amazon.com|null|0|LOW|[]|null
+668|URL|https://mail.google.com/mail/u/0/#inbox?n=667|google.com|null|0|LOW|[]|null
+669|URL|https://github.com/anthropics?n=668|github.com|null|0|LOW|[]|null
+670|URL|https://www.wikipedia.org/wiki/Phishing?n=669|wikipedia.org|null|0|LOW|[]|null
+671|URL|https://www.dropbox.com/login?n=670|dropbox.com|null|0|LOW|[]|null
+672|URL|https://www.linkedin.com/feed/?n=671|linkedin.com|null|0|LOW|[]|null
+673|URL|https://www.coinbase.com/signin?n=672|coinbase.com|null|0|LOW|[]|null
+674|URL|https://www.turkcell.com.tr/?n=673|turkcell.com.tr|null|0|LOW|[]|null
+675|URL|https://secure.chase.com/web/auth/dashboard?n=674|chase.com|null|0|LOW|[]|null
+676|URL|http://paypa1.com/signin/verify-account?n=675|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+677|URL|http://paypal-secure-login-update.com/webapps?n=676|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+678|URL|http://192.168.1.1/wp-login.php?n=677|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+679|URL|http://free-gift-card.tk/claim?winner=1&n=678|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+680|URL|https://bit.ly/3fakeLink?n=679|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+681|URL|http://amazon-account-verification.info/signin?n=680|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+682|URL|http://apple.secure-id-locked.com/unlock?n=681|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+683|URL|http://micros0ft-support.com/security-alert?n=682|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+684|URL|https://chase-secure-banking.ml/login?n=683|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+685|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=684|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+686|URL|http://amaz0n-support.xyz/verify-payment?n=685|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+687|URL|http://coinbase-wallet-recovery.top/unlock?n=686|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+688|URL|http://garanti-guvenlik-girisi.com/login?n=687|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+689|URL|http://payday-cash-now.loan/apply?n=688|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+690|URL|https://www.google.com/search?q=phishnet&n=689|google.com|null|0|LOW|[]|null
+691|URL|https://www.paypal.com/signin?n=690|paypal.com|null|0|LOW|[]|null
+692|URL|https://appleid.apple.com/account?n=691|apple.com|null|0|LOW|[]|null
+693|URL|https://www.microsoft.com/en-us/microsoft-365?n=692|microsoft.com|null|0|LOW|[]|null
+694|URL|https://www.amazon.com/gp/css/order-history?n=693|amazon.com|null|0|LOW|[]|null
+695|URL|https://mail.google.com/mail/u/0/#inbox?n=694|google.com|null|0|LOW|[]|null
+696|URL|https://github.com/anthropics?n=695|github.com|null|0|LOW|[]|null
+697|URL|https://www.wikipedia.org/wiki/Phishing?n=696|wikipedia.org|null|0|LOW|[]|null
+698|URL|https://www.dropbox.com/login?n=697|dropbox.com|null|0|LOW|[]|null
+699|URL|https://www.linkedin.com/feed/?n=698|linkedin.com|null|0|LOW|[]|null
+700|URL|https://www.coinbase.com/signin?n=699|coinbase.com|null|0|LOW|[]|null
+701|URL|https://www.turkcell.com.tr/?n=700|turkcell.com.tr|null|0|LOW|[]|null
+702|URL|https://secure.chase.com/web/auth/dashboard?n=701|chase.com|null|0|LOW|[]|null
+703|URL|http://paypa1.com/signin/verify-account?n=702|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+704|URL|http://paypal-secure-login-update.com/webapps?n=703|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+705|URL|http://192.168.1.1/wp-login.php?n=704|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+706|URL|http://free-gift-card.tk/claim?winner=1&n=705|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+707|URL|https://bit.ly/3fakeLink?n=706|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+708|URL|http://amazon-account-verification.info/signin?n=707|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+709|URL|http://apple.secure-id-locked.com/unlock?n=708|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+710|URL|http://micros0ft-support.com/security-alert?n=709|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+711|URL|https://chase-secure-banking.ml/login?n=710|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+712|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=711|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+713|URL|http://amaz0n-support.xyz/verify-payment?n=712|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+714|URL|http://coinbase-wallet-recovery.top/unlock?n=713|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+715|URL|http://garanti-guvenlik-girisi.com/login?n=714|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+716|URL|http://payday-cash-now.loan/apply?n=715|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+717|URL|https://www.google.com/search?q=phishnet&n=716|google.com|null|0|LOW|[]|null
+718|URL|https://www.paypal.com/signin?n=717|paypal.com|null|0|LOW|[]|null
+719|URL|https://appleid.apple.com/account?n=718|apple.com|null|0|LOW|[]|null
+720|URL|https://www.microsoft.com/en-us/microsoft-365?n=719|microsoft.com|null|0|LOW|[]|null
+721|URL|https://www.amazon.com/gp/css/order-history?n=720|amazon.com|null|0|LOW|[]|null
+722|URL|https://mail.google.com/mail/u/0/#inbox?n=721|google.com|null|0|LOW|[]|null
+723|URL|https://github.com/anthropics?n=722|github.com|null|0|LOW|[]|null
+724|URL|https://www.wikipedia.org/wiki/Phishing?n=723|wikipedia.org|null|0|LOW|[]|null
+725|URL|https://www.dropbox.com/login?n=724|dropbox.com|null|0|LOW|[]|null
+726|URL|https://www.linkedin.com/feed/?n=725|linkedin.com|null|0|LOW|[]|null
+727|URL|https://www.coinbase.com/signin?n=726|coinbase.com|null|0|LOW|[]|null
+728|URL|https://www.turkcell.com.tr/?n=727|turkcell.com.tr|null|0|LOW|[]|null
+729|URL|https://secure.chase.com/web/auth/dashboard?n=728|chase.com|null|0|LOW|[]|null
+730|URL|http://paypa1.com/signin/verify-account?n=729|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+731|URL|http://paypal-secure-login-update.com/webapps?n=730|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+732|URL|http://192.168.1.1/wp-login.php?n=731|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+733|URL|http://free-gift-card.tk/claim?winner=1&n=732|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+734|URL|https://bit.ly/3fakeLink?n=733|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+735|URL|http://amazon-account-verification.info/signin?n=734|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+736|URL|http://apple.secure-id-locked.com/unlock?n=735|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+737|URL|http://micros0ft-support.com/security-alert?n=736|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+738|URL|https://chase-secure-banking.ml/login?n=737|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+739|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=738|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+740|URL|http://amaz0n-support.xyz/verify-payment?n=739|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+741|URL|http://coinbase-wallet-recovery.top/unlock?n=740|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+742|URL|http://garanti-guvenlik-girisi.com/login?n=741|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+743|URL|http://payday-cash-now.loan/apply?n=742|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+744|URL|https://www.google.com/search?q=phishnet&n=743|google.com|null|0|LOW|[]|null
+745|URL|https://www.paypal.com/signin?n=744|paypal.com|null|0|LOW|[]|null
+746|URL|https://appleid.apple.com/account?n=745|apple.com|null|0|LOW|[]|null
+747|URL|https://www.microsoft.com/en-us/microsoft-365?n=746|microsoft.com|null|0|LOW|[]|null
+748|URL|https://www.amazon.com/gp/css/order-history?n=747|amazon.com|null|0|LOW|[]|null
+749|URL|https://mail.google.com/mail/u/0/#inbox?n=748|google.com|null|0|LOW|[]|null
+750|URL|https://github.com/anthropics?n=749|github.com|null|0|LOW|[]|null
+751|URL|https://www.wikipedia.org/wiki/Phishing?n=750|wikipedia.org|null|0|LOW|[]|null
+752|URL|https://www.dropbox.com/login?n=751|dropbox.com|null|0|LOW|[]|null
+753|URL|https://www.linkedin.com/feed/?n=752|linkedin.com|null|0|LOW|[]|null
+754|URL|https://www.coinbase.com/signin?n=753|coinbase.com|null|0|LOW|[]|null
+755|URL|https://www.turkcell.com.tr/?n=754|turkcell.com.tr|null|0|LOW|[]|null
+756|URL|https://secure.chase.com/web/auth/dashboard?n=755|chase.com|null|0|LOW|[]|null
+757|URL|http://paypa1.com/signin/verify-account?n=756|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+758|URL|http://paypal-secure-login-update.com/webapps?n=757|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+759|URL|http://192.168.1.1/wp-login.php?n=758|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+760|URL|http://free-gift-card.tk/claim?winner=1&n=759|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+761|URL|https://bit.ly/3fakeLink?n=760|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+762|URL|http://amazon-account-verification.info/signin?n=761|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+763|URL|http://apple.secure-id-locked.com/unlock?n=762|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+764|URL|http://micros0ft-support.com/security-alert?n=763|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+765|URL|https://chase-secure-banking.ml/login?n=764|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+766|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=765|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+767|URL|http://amaz0n-support.xyz/verify-payment?n=766|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+768|URL|http://coinbase-wallet-recovery.top/unlock?n=767|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+769|URL|http://garanti-guvenlik-girisi.com/login?n=768|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+770|URL|http://payday-cash-now.loan/apply?n=769|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+771|URL|https://www.google.com/search?q=phishnet&n=770|google.com|null|0|LOW|[]|null
+772|URL|https://www.paypal.com/signin?n=771|paypal.com|null|0|LOW|[]|null
+773|URL|https://appleid.apple.com/account?n=772|apple.com|null|0|LOW|[]|null
+774|URL|https://www.microsoft.com/en-us/microsoft-365?n=773|microsoft.com|null|0|LOW|[]|null
+775|URL|https://www.amazon.com/gp/css/order-history?n=774|amazon.com|null|0|LOW|[]|null
+776|URL|https://mail.google.com/mail/u/0/#inbox?n=775|google.com|null|0|LOW|[]|null
+777|URL|https://github.com/anthropics?n=776|github.com|null|0|LOW|[]|null
+778|URL|https://www.wikipedia.org/wiki/Phishing?n=777|wikipedia.org|null|0|LOW|[]|null
+779|URL|https://www.dropbox.com/login?n=778|dropbox.com|null|0|LOW|[]|null
+780|URL|https://www.linkedin.com/feed/?n=779|linkedin.com|null|0|LOW|[]|null
+781|URL|https://www.coinbase.com/signin?n=780|coinbase.com|null|0|LOW|[]|null
+782|URL|https://www.turkcell.com.tr/?n=781|turkcell.com.tr|null|0|LOW|[]|null
+783|URL|https://secure.chase.com/web/auth/dashboard?n=782|chase.com|null|0|LOW|[]|null
+784|URL|http://paypa1.com/signin/verify-account?n=783|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+785|URL|http://paypal-secure-login-update.com/webapps?n=784|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+786|URL|http://192.168.1.1/wp-login.php?n=785|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+787|URL|http://free-gift-card.tk/claim?winner=1&n=786|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+788|URL|https://bit.ly/3fakeLink?n=787|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+789|URL|http://amazon-account-verification.info/signin?n=788|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+790|URL|http://apple.secure-id-locked.com/unlock?n=789|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+791|URL|http://micros0ft-support.com/security-alert?n=790|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+792|URL|https://chase-secure-banking.ml/login?n=791|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+793|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=792|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+794|URL|http://amaz0n-support.xyz/verify-payment?n=793|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+795|URL|http://coinbase-wallet-recovery.top/unlock?n=794|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+796|URL|http://garanti-guvenlik-girisi.com/login?n=795|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+797|URL|http://payday-cash-now.loan/apply?n=796|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+798|URL|https://www.google.com/search?q=phishnet&n=797|google.com|null|0|LOW|[]|null
+799|URL|https://www.paypal.com/signin?n=798|paypal.com|null|0|LOW|[]|null
+800|URL|https://appleid.apple.com/account?n=799|apple.com|null|0|LOW|[]|null
+801|URL|https://www.microsoft.com/en-us/microsoft-365?n=800|microsoft.com|null|0|LOW|[]|null
+802|URL|https://www.amazon.com/gp/css/order-history?n=801|amazon.com|null|0|LOW|[]|null
+803|URL|https://mail.google.com/mail/u/0/#inbox?n=802|google.com|null|0|LOW|[]|null
+804|URL|https://github.com/anthropics?n=803|github.com|null|0|LOW|[]|null
+805|URL|https://www.wikipedia.org/wiki/Phishing?n=804|wikipedia.org|null|0|LOW|[]|null
+806|URL|https://www.dropbox.com/login?n=805|dropbox.com|null|0|LOW|[]|null
+807|URL|https://www.linkedin.com/feed/?n=806|linkedin.com|null|0|LOW|[]|null
+808|URL|https://www.coinbase.com/signin?n=807|coinbase.com|null|0|LOW|[]|null
+809|URL|https://www.turkcell.com.tr/?n=808|turkcell.com.tr|null|0|LOW|[]|null
+810|URL|https://secure.chase.com/web/auth/dashboard?n=809|chase.com|null|0|LOW|[]|null
+811|URL|http://paypa1.com/signin/verify-account?n=810|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+812|URL|http://paypal-secure-login-update.com/webapps?n=811|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+813|URL|http://192.168.1.1/wp-login.php?n=812|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+814|URL|http://free-gift-card.tk/claim?winner=1&n=813|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+815|URL|https://bit.ly/3fakeLink?n=814|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+816|URL|http://amazon-account-verification.info/signin?n=815|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+817|URL|http://apple.secure-id-locked.com/unlock?n=816|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+818|URL|http://micros0ft-support.com/security-alert?n=817|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+819|URL|https://chase-secure-banking.ml/login?n=818|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+820|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=819|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+821|URL|http://amaz0n-support.xyz/verify-payment?n=820|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+822|URL|http://coinbase-wallet-recovery.top/unlock?n=821|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+823|URL|http://garanti-guvenlik-girisi.com/login?n=822|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+824|URL|http://payday-cash-now.loan/apply?n=823|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+825|URL|https://www.google.com/search?q=phishnet&n=824|google.com|null|0|LOW|[]|null
+826|URL|https://www.paypal.com/signin?n=825|paypal.com|null|0|LOW|[]|null
+827|URL|https://appleid.apple.com/account?n=826|apple.com|null|0|LOW|[]|null
+828|URL|https://www.microsoft.com/en-us/microsoft-365?n=827|microsoft.com|null|0|LOW|[]|null
+829|URL|https://www.amazon.com/gp/css/order-history?n=828|amazon.com|null|0|LOW|[]|null
+830|URL|https://mail.google.com/mail/u/0/#inbox?n=829|google.com|null|0|LOW|[]|null
+831|URL|https://github.com/anthropics?n=830|github.com|null|0|LOW|[]|null
+832|URL|https://www.wikipedia.org/wiki/Phishing?n=831|wikipedia.org|null|0|LOW|[]|null
+833|URL|https://www.dropbox.com/login?n=832|dropbox.com|null|0|LOW|[]|null
+834|URL|https://www.linkedin.com/feed/?n=833|linkedin.com|null|0|LOW|[]|null
+835|URL|https://www.coinbase.com/signin?n=834|coinbase.com|null|0|LOW|[]|null
+836|URL|https://www.turkcell.com.tr/?n=835|turkcell.com.tr|null|0|LOW|[]|null
+837|URL|https://secure.chase.com/web/auth/dashboard?n=836|chase.com|null|0|LOW|[]|null
+838|URL|http://paypa1.com/signin/verify-account?n=837|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+839|URL|http://paypal-secure-login-update.com/webapps?n=838|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+840|URL|http://192.168.1.1/wp-login.php?n=839|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+841|URL|http://free-gift-card.tk/claim?winner=1&n=840|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+842|URL|https://bit.ly/3fakeLink?n=841|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+843|URL|http://amazon-account-verification.info/signin?n=842|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+844|URL|http://apple.secure-id-locked.com/unlock?n=843|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+845|URL|http://micros0ft-support.com/security-alert?n=844|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+846|URL|https://chase-secure-banking.ml/login?n=845|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+847|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=846|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+848|URL|http://amaz0n-support.xyz/verify-payment?n=847|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+849|URL|http://coinbase-wallet-recovery.top/unlock?n=848|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+850|URL|http://garanti-guvenlik-girisi.com/login?n=849|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+851|URL|http://payday-cash-now.loan/apply?n=850|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+852|URL|https://www.google.com/search?q=phishnet&n=851|google.com|null|0|LOW|[]|null
+853|URL|https://www.paypal.com/signin?n=852|paypal.com|null|0|LOW|[]|null
+854|URL|https://appleid.apple.com/account?n=853|apple.com|null|0|LOW|[]|null
+855|URL|https://www.microsoft.com/en-us/microsoft-365?n=854|microsoft.com|null|0|LOW|[]|null
+856|URL|https://www.amazon.com/gp/css/order-history?n=855|amazon.com|null|0|LOW|[]|null
+857|URL|https://mail.google.com/mail/u/0/#inbox?n=856|google.com|null|0|LOW|[]|null
+858|URL|https://github.com/anthropics?n=857|github.com|null|0|LOW|[]|null
+859|URL|https://www.wikipedia.org/wiki/Phishing?n=858|wikipedia.org|null|0|LOW|[]|null
+860|URL|https://www.dropbox.com/login?n=859|dropbox.com|null|0|LOW|[]|null
+861|URL|https://www.linkedin.com/feed/?n=860|linkedin.com|null|0|LOW|[]|null
+862|URL|https://www.coinbase.com/signin?n=861|coinbase.com|null|0|LOW|[]|null
+863|URL|https://www.turkcell.com.tr/?n=862|turkcell.com.tr|null|0|LOW|[]|null
+864|URL|https://secure.chase.com/web/auth/dashboard?n=863|chase.com|null|0|LOW|[]|null
+865|URL|http://paypa1.com/signin/verify-account?n=864|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+866|URL|http://paypal-secure-login-update.com/webapps?n=865|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+867|URL|http://192.168.1.1/wp-login.php?n=866|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+868|URL|http://free-gift-card.tk/claim?winner=1&n=867|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+869|URL|https://bit.ly/3fakeLink?n=868|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+870|URL|http://amazon-account-verification.info/signin?n=869|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+871|URL|http://apple.secure-id-locked.com/unlock?n=870|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+872|URL|http://micros0ft-support.com/security-alert?n=871|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+873|URL|https://chase-secure-banking.ml/login?n=872|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+874|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=873|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+875|URL|http://amaz0n-support.xyz/verify-payment?n=874|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+876|URL|http://coinbase-wallet-recovery.top/unlock?n=875|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+877|URL|http://garanti-guvenlik-girisi.com/login?n=876|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+878|URL|http://payday-cash-now.loan/apply?n=877|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+879|URL|https://www.google.com/search?q=phishnet&n=878|google.com|null|0|LOW|[]|null
+880|URL|https://www.paypal.com/signin?n=879|paypal.com|null|0|LOW|[]|null
+881|URL|https://appleid.apple.com/account?n=880|apple.com|null|0|LOW|[]|null
+882|URL|https://www.microsoft.com/en-us/microsoft-365?n=881|microsoft.com|null|0|LOW|[]|null
+883|URL|https://www.amazon.com/gp/css/order-history?n=882|amazon.com|null|0|LOW|[]|null
+884|URL|https://mail.google.com/mail/u/0/#inbox?n=883|google.com|null|0|LOW|[]|null
+885|URL|https://github.com/anthropics?n=884|github.com|null|0|LOW|[]|null
+886|URL|https://www.wikipedia.org/wiki/Phishing?n=885|wikipedia.org|null|0|LOW|[]|null
+887|URL|https://www.dropbox.com/login?n=886|dropbox.com|null|0|LOW|[]|null
+888|URL|https://www.linkedin.com/feed/?n=887|linkedin.com|null|0|LOW|[]|null
+889|URL|https://www.coinbase.com/signin?n=888|coinbase.com|null|0|LOW|[]|null
+890|URL|https://www.turkcell.com.tr/?n=889|turkcell.com.tr|null|0|LOW|[]|null
+891|URL|https://secure.chase.com/web/auth/dashboard?n=890|chase.com|null|0|LOW|[]|null
+892|URL|http://paypa1.com/signin/verify-account?n=891|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+893|URL|http://paypal-secure-login-update.com/webapps?n=892|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+894|URL|http://192.168.1.1/wp-login.php?n=893|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+895|URL|http://free-gift-card.tk/claim?winner=1&n=894|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+896|URL|https://bit.ly/3fakeLink?n=895|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+897|URL|http://amazon-account-verification.info/signin?n=896|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+898|URL|http://apple.secure-id-locked.com/unlock?n=897|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+899|URL|http://micros0ft-support.com/security-alert?n=898|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+900|URL|https://chase-secure-banking.ml/login?n=899|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+901|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=900|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+902|URL|http://amaz0n-support.xyz/verify-payment?n=901|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+903|URL|http://coinbase-wallet-recovery.top/unlock?n=902|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+904|URL|http://garanti-guvenlik-girisi.com/login?n=903|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+905|URL|http://payday-cash-now.loan/apply?n=904|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+906|URL|https://www.google.com/search?q=phishnet&n=905|google.com|null|0|LOW|[]|null
+907|URL|https://www.paypal.com/signin?n=906|paypal.com|null|0|LOW|[]|null
+908|URL|https://appleid.apple.com/account?n=907|apple.com|null|0|LOW|[]|null
+909|URL|https://www.microsoft.com/en-us/microsoft-365?n=908|microsoft.com|null|0|LOW|[]|null
+910|URL|https://www.amazon.com/gp/css/order-history?n=909|amazon.com|null|0|LOW|[]|null
+911|URL|https://mail.google.com/mail/u/0/#inbox?n=910|google.com|null|0|LOW|[]|null
+912|URL|https://github.com/anthropics?n=911|github.com|null|0|LOW|[]|null
+913|URL|https://www.wikipedia.org/wiki/Phishing?n=912|wikipedia.org|null|0|LOW|[]|null
+914|URL|https://www.dropbox.com/login?n=913|dropbox.com|null|0|LOW|[]|null
+915|URL|https://www.linkedin.com/feed/?n=914|linkedin.com|null|0|LOW|[]|null
+916|URL|https://www.coinbase.com/signin?n=915|coinbase.com|null|0|LOW|[]|null
+917|URL|https://www.turkcell.com.tr/?n=916|turkcell.com.tr|null|0|LOW|[]|null
+918|URL|https://secure.chase.com/web/auth/dashboard?n=917|chase.com|null|0|LOW|[]|null
+919|URL|http://paypa1.com/signin/verify-account?n=918|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+920|URL|http://paypal-secure-login-update.com/webapps?n=919|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+921|URL|http://192.168.1.1/wp-login.php?n=920|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+922|URL|http://free-gift-card.tk/claim?winner=1&n=921|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+923|URL|https://bit.ly/3fakeLink?n=922|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+924|URL|http://amazon-account-verification.info/signin?n=923|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+925|URL|http://apple.secure-id-locked.com/unlock?n=924|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+926|URL|http://micros0ft-support.com/security-alert?n=925|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+927|URL|https://chase-secure-banking.ml/login?n=926|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+928|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=927|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+929|URL|http://amaz0n-support.xyz/verify-payment?n=928|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+930|URL|http://coinbase-wallet-recovery.top/unlock?n=929|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+931|URL|http://garanti-guvenlik-girisi.com/login?n=930|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+932|URL|http://payday-cash-now.loan/apply?n=931|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+933|URL|https://www.google.com/search?q=phishnet&n=932|google.com|null|0|LOW|[]|null
+934|URL|https://www.paypal.com/signin?n=933|paypal.com|null|0|LOW|[]|null
+935|URL|https://appleid.apple.com/account?n=934|apple.com|null|0|LOW|[]|null
+936|URL|https://www.microsoft.com/en-us/microsoft-365?n=935|microsoft.com|null|0|LOW|[]|null
+937|URL|https://www.amazon.com/gp/css/order-history?n=936|amazon.com|null|0|LOW|[]|null
+938|URL|https://mail.google.com/mail/u/0/#inbox?n=937|google.com|null|0|LOW|[]|null
+939|URL|https://github.com/anthropics?n=938|github.com|null|0|LOW|[]|null
+940|URL|https://www.wikipedia.org/wiki/Phishing?n=939|wikipedia.org|null|0|LOW|[]|null
+941|URL|https://www.dropbox.com/login?n=940|dropbox.com|null|0|LOW|[]|null
+942|URL|https://www.linkedin.com/feed/?n=941|linkedin.com|null|0|LOW|[]|null
+943|URL|https://www.coinbase.com/signin?n=942|coinbase.com|null|0|LOW|[]|null
+944|URL|https://www.turkcell.com.tr/?n=943|turkcell.com.tr|null|0|LOW|[]|null
+945|URL|https://secure.chase.com/web/auth/dashboard?n=944|chase.com|null|0|LOW|[]|null
+946|URL|http://paypa1.com/signin/verify-account?n=945|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+947|URL|http://paypal-secure-login-update.com/webapps?n=946|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+948|URL|http://192.168.1.1/wp-login.php?n=947|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+949|URL|http://free-gift-card.tk/claim?winner=1&n=948|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+950|URL|https://bit.ly/3fakeLink?n=949|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+951|URL|http://amazon-account-verification.info/signin?n=950|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+952|URL|http://apple.secure-id-locked.com/unlock?n=951|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+953|URL|http://micros0ft-support.com/security-alert?n=952|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+954|URL|https://chase-secure-banking.ml/login?n=953|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+955|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=954|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+956|URL|http://amaz0n-support.xyz/verify-payment?n=955|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+957|URL|http://coinbase-wallet-recovery.top/unlock?n=956|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+958|URL|http://garanti-guvenlik-girisi.com/login?n=957|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+959|URL|http://payday-cash-now.loan/apply?n=958|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+960|URL|https://www.google.com/search?q=phishnet&n=959|google.com|null|0|LOW|[]|null
+961|URL|https://www.paypal.com/signin?n=960|paypal.com|null|0|LOW|[]|null
+962|URL|https://appleid.apple.com/account?n=961|apple.com|null|0|LOW|[]|null
+963|URL|https://www.microsoft.com/en-us/microsoft-365?n=962|microsoft.com|null|0|LOW|[]|null
+964|URL|https://www.amazon.com/gp/css/order-history?n=963|amazon.com|null|0|LOW|[]|null
+965|URL|https://mail.google.com/mail/u/0/#inbox?n=964|google.com|null|0|LOW|[]|null
+966|URL|https://github.com/anthropics?n=965|github.com|null|0|LOW|[]|null
+967|URL|https://www.wikipedia.org/wiki/Phishing?n=966|wikipedia.org|null|0|LOW|[]|null
+968|URL|https://www.dropbox.com/login?n=967|dropbox.com|null|0|LOW|[]|null
+969|URL|https://www.linkedin.com/feed/?n=968|linkedin.com|null|0|LOW|[]|null
+970|URL|https://www.coinbase.com/signin?n=969|coinbase.com|null|0|LOW|[]|null
+971|URL|https://www.turkcell.com.tr/?n=970|turkcell.com.tr|null|0|LOW|[]|null
+972|URL|https://secure.chase.com/web/auth/dashboard?n=971|chase.com|null|0|LOW|[]|null
+973|URL|http://paypa1.com/signin/verify-account?n=972|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+974|URL|http://paypal-secure-login-update.com/webapps?n=973|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+975|URL|http://192.168.1.1/wp-login.php?n=974|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+976|URL|http://free-gift-card.tk/claim?winner=1&n=975|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+977|URL|https://bit.ly/3fakeLink?n=976|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+978|URL|http://amazon-account-verification.info/signin?n=977|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+979|URL|http://apple.secure-id-locked.com/unlock?n=978|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+980|URL|http://micros0ft-support.com/security-alert?n=979|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+981|URL|https://chase-secure-banking.ml/login?n=980|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+982|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=981|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+983|URL|http://amaz0n-support.xyz/verify-payment?n=982|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+984|URL|http://coinbase-wallet-recovery.top/unlock?n=983|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+985|URL|http://garanti-guvenlik-girisi.com/login?n=984|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+986|URL|http://payday-cash-now.loan/apply?n=985|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+987|URL|https://www.google.com/search?q=phishnet&n=986|google.com|null|0|LOW|[]|null
+988|URL|https://www.paypal.com/signin?n=987|paypal.com|null|0|LOW|[]|null
+989|URL|https://appleid.apple.com/account?n=988|apple.com|null|0|LOW|[]|null
+990|URL|https://www.microsoft.com/en-us/microsoft-365?n=989|microsoft.com|null|0|LOW|[]|null
+991|URL|https://www.amazon.com/gp/css/order-history?n=990|amazon.com|null|0|LOW|[]|null
+992|URL|https://mail.google.com/mail/u/0/#inbox?n=991|google.com|null|0|LOW|[]|null
+993|URL|https://github.com/anthropics?n=992|github.com|null|0|LOW|[]|null
+994|URL|https://www.wikipedia.org/wiki/Phishing?n=993|wikipedia.org|null|0|LOW|[]|null
+995|URL|https://www.dropbox.com/login?n=994|dropbox.com|null|0|LOW|[]|null
+996|URL|https://www.linkedin.com/feed/?n=995|linkedin.com|null|0|LOW|[]|null
+997|URL|https://www.coinbase.com/signin?n=996|coinbase.com|null|0|LOW|[]|null
+998|URL|https://www.turkcell.com.tr/?n=997|turkcell.com.tr|null|0|LOW|[]|null
+999|URL|https://secure.chase.com/web/auth/dashboard?n=998|chase.com|null|0|LOW|[]|null
+1000|URL|http://paypa1.com/signin/verify-account?n=999|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1001|URL|http://paypal-secure-login-update.com/webapps?n=1000|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1002|URL|http://192.168.1.1/wp-login.php?n=1001|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1003|URL|http://free-gift-card.tk/claim?winner=1&n=1002|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1004|URL|https://bit.ly/3fakeLink?n=1003|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1005|URL|http://amazon-account-verification.info/signin?n=1004|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1006|URL|http://apple.secure-id-locked.com/unlock?n=1005|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1007|URL|http://micros0ft-support.com/security-alert?n=1006|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1008|URL|https://chase-secure-banking.ml/login?n=1007|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1009|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1008|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1010|URL|http://amaz0n-support.xyz/verify-payment?n=1009|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1011|URL|http://coinbase-wallet-recovery.top/unlock?n=1010|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1012|URL|http://garanti-guvenlik-girisi.com/login?n=1011|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1013|URL|http://payday-cash-now.loan/apply?n=1012|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1014|URL|https://www.google.com/search?q=phishnet&n=1013|google.com|null|0|LOW|[]|null
+1015|URL|https://www.paypal.com/signin?n=1014|paypal.com|null|0|LOW|[]|null
+1016|URL|https://appleid.apple.com/account?n=1015|apple.com|null|0|LOW|[]|null
+1017|URL|https://www.microsoft.com/en-us/microsoft-365?n=1016|microsoft.com|null|0|LOW|[]|null
+1018|URL|https://www.amazon.com/gp/css/order-history?n=1017|amazon.com|null|0|LOW|[]|null
+1019|URL|https://mail.google.com/mail/u/0/#inbox?n=1018|google.com|null|0|LOW|[]|null
+1020|URL|https://github.com/anthropics?n=1019|github.com|null|0|LOW|[]|null
+1021|URL|https://www.wikipedia.org/wiki/Phishing?n=1020|wikipedia.org|null|0|LOW|[]|null
+1022|URL|https://www.dropbox.com/login?n=1021|dropbox.com|null|0|LOW|[]|null
+1023|URL|https://www.linkedin.com/feed/?n=1022|linkedin.com|null|0|LOW|[]|null
+1024|URL|https://www.coinbase.com/signin?n=1023|coinbase.com|null|0|LOW|[]|null
+1025|URL|https://www.turkcell.com.tr/?n=1024|turkcell.com.tr|null|0|LOW|[]|null
+1026|URL|https://secure.chase.com/web/auth/dashboard?n=1025|chase.com|null|0|LOW|[]|null
+1027|URL|http://paypa1.com/signin/verify-account?n=1026|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1028|URL|http://paypal-secure-login-update.com/webapps?n=1027|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1029|URL|http://192.168.1.1/wp-login.php?n=1028|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1030|URL|http://free-gift-card.tk/claim?winner=1&n=1029|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1031|URL|https://bit.ly/3fakeLink?n=1030|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1032|URL|http://amazon-account-verification.info/signin?n=1031|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1033|URL|http://apple.secure-id-locked.com/unlock?n=1032|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1034|URL|http://micros0ft-support.com/security-alert?n=1033|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1035|URL|https://chase-secure-banking.ml/login?n=1034|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1036|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1035|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1037|URL|http://amaz0n-support.xyz/verify-payment?n=1036|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1038|URL|http://coinbase-wallet-recovery.top/unlock?n=1037|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1039|URL|http://garanti-guvenlik-girisi.com/login?n=1038|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1040|URL|http://payday-cash-now.loan/apply?n=1039|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1041|URL|https://www.google.com/search?q=phishnet&n=1040|google.com|null|0|LOW|[]|null
+1042|URL|https://www.paypal.com/signin?n=1041|paypal.com|null|0|LOW|[]|null
+1043|URL|https://appleid.apple.com/account?n=1042|apple.com|null|0|LOW|[]|null
+1044|URL|https://www.microsoft.com/en-us/microsoft-365?n=1043|microsoft.com|null|0|LOW|[]|null
+1045|URL|https://www.amazon.com/gp/css/order-history?n=1044|amazon.com|null|0|LOW|[]|null
+1046|URL|https://mail.google.com/mail/u/0/#inbox?n=1045|google.com|null|0|LOW|[]|null
+1047|URL|https://github.com/anthropics?n=1046|github.com|null|0|LOW|[]|null
+1048|URL|https://www.wikipedia.org/wiki/Phishing?n=1047|wikipedia.org|null|0|LOW|[]|null
+1049|URL|https://www.dropbox.com/login?n=1048|dropbox.com|null|0|LOW|[]|null
+1050|URL|https://www.linkedin.com/feed/?n=1049|linkedin.com|null|0|LOW|[]|null
+1051|URL|https://www.coinbase.com/signin?n=1050|coinbase.com|null|0|LOW|[]|null
+1052|URL|https://www.turkcell.com.tr/?n=1051|turkcell.com.tr|null|0|LOW|[]|null
+1053|URL|https://secure.chase.com/web/auth/dashboard?n=1052|chase.com|null|0|LOW|[]|null
+1054|URL|http://paypa1.com/signin/verify-account?n=1053|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1055|URL|http://paypal-secure-login-update.com/webapps?n=1054|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1056|URL|http://192.168.1.1/wp-login.php?n=1055|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1057|URL|http://free-gift-card.tk/claim?winner=1&n=1056|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1058|URL|https://bit.ly/3fakeLink?n=1057|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1059|URL|http://amazon-account-verification.info/signin?n=1058|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1060|URL|http://apple.secure-id-locked.com/unlock?n=1059|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1061|URL|http://micros0ft-support.com/security-alert?n=1060|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1062|URL|https://chase-secure-banking.ml/login?n=1061|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1063|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1062|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1064|URL|http://amaz0n-support.xyz/verify-payment?n=1063|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1065|URL|http://coinbase-wallet-recovery.top/unlock?n=1064|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1066|URL|http://garanti-guvenlik-girisi.com/login?n=1065|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1067|URL|http://payday-cash-now.loan/apply?n=1066|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1068|URL|https://www.google.com/search?q=phishnet&n=1067|google.com|null|0|LOW|[]|null
+1069|URL|https://www.paypal.com/signin?n=1068|paypal.com|null|0|LOW|[]|null
+1070|URL|https://appleid.apple.com/account?n=1069|apple.com|null|0|LOW|[]|null
+1071|URL|https://www.microsoft.com/en-us/microsoft-365?n=1070|microsoft.com|null|0|LOW|[]|null
+1072|URL|https://www.amazon.com/gp/css/order-history?n=1071|amazon.com|null|0|LOW|[]|null
+1073|URL|https://mail.google.com/mail/u/0/#inbox?n=1072|google.com|null|0|LOW|[]|null
+1074|URL|https://github.com/anthropics?n=1073|github.com|null|0|LOW|[]|null
+1075|URL|https://www.wikipedia.org/wiki/Phishing?n=1074|wikipedia.org|null|0|LOW|[]|null
+1076|URL|https://www.dropbox.com/login?n=1075|dropbox.com|null|0|LOW|[]|null
+1077|URL|https://www.linkedin.com/feed/?n=1076|linkedin.com|null|0|LOW|[]|null
+1078|URL|https://www.coinbase.com/signin?n=1077|coinbase.com|null|0|LOW|[]|null
+1079|URL|https://www.turkcell.com.tr/?n=1078|turkcell.com.tr|null|0|LOW|[]|null
+1080|URL|https://secure.chase.com/web/auth/dashboard?n=1079|chase.com|null|0|LOW|[]|null
+1081|URL|http://paypa1.com/signin/verify-account?n=1080|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1082|URL|http://paypal-secure-login-update.com/webapps?n=1081|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1083|URL|http://192.168.1.1/wp-login.php?n=1082|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1084|URL|http://free-gift-card.tk/claim?winner=1&n=1083|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1085|URL|https://bit.ly/3fakeLink?n=1084|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1086|URL|http://amazon-account-verification.info/signin?n=1085|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1087|URL|http://apple.secure-id-locked.com/unlock?n=1086|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1088|URL|http://micros0ft-support.com/security-alert?n=1087|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1089|URL|https://chase-secure-banking.ml/login?n=1088|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1090|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1089|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1091|URL|http://amaz0n-support.xyz/verify-payment?n=1090|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1092|URL|http://coinbase-wallet-recovery.top/unlock?n=1091|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1093|URL|http://garanti-guvenlik-girisi.com/login?n=1092|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1094|URL|http://payday-cash-now.loan/apply?n=1093|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1095|URL|https://www.google.com/search?q=phishnet&n=1094|google.com|null|0|LOW|[]|null
+1096|URL|https://www.paypal.com/signin?n=1095|paypal.com|null|0|LOW|[]|null
+1097|URL|https://appleid.apple.com/account?n=1096|apple.com|null|0|LOW|[]|null
+1098|URL|https://www.microsoft.com/en-us/microsoft-365?n=1097|microsoft.com|null|0|LOW|[]|null
+1099|URL|https://www.amazon.com/gp/css/order-history?n=1098|amazon.com|null|0|LOW|[]|null
+1100|URL|https://mail.google.com/mail/u/0/#inbox?n=1099|google.com|null|0|LOW|[]|null
+1101|URL|https://github.com/anthropics?n=1100|github.com|null|0|LOW|[]|null
+1102|URL|https://www.wikipedia.org/wiki/Phishing?n=1101|wikipedia.org|null|0|LOW|[]|null
+1103|URL|https://www.dropbox.com/login?n=1102|dropbox.com|null|0|LOW|[]|null
+1104|URL|https://www.linkedin.com/feed/?n=1103|linkedin.com|null|0|LOW|[]|null
+1105|URL|https://www.coinbase.com/signin?n=1104|coinbase.com|null|0|LOW|[]|null
+1106|URL|https://www.turkcell.com.tr/?n=1105|turkcell.com.tr|null|0|LOW|[]|null
+1107|URL|https://secure.chase.com/web/auth/dashboard?n=1106|chase.com|null|0|LOW|[]|null
+1108|URL|http://paypa1.com/signin/verify-account?n=1107|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1109|URL|http://paypal-secure-login-update.com/webapps?n=1108|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1110|URL|http://192.168.1.1/wp-login.php?n=1109|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1111|URL|http://free-gift-card.tk/claim?winner=1&n=1110|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1112|URL|https://bit.ly/3fakeLink?n=1111|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1113|URL|http://amazon-account-verification.info/signin?n=1112|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1114|URL|http://apple.secure-id-locked.com/unlock?n=1113|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1115|URL|http://micros0ft-support.com/security-alert?n=1114|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1116|URL|https://chase-secure-banking.ml/login?n=1115|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1117|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1116|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1118|URL|http://amaz0n-support.xyz/verify-payment?n=1117|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1119|URL|http://coinbase-wallet-recovery.top/unlock?n=1118|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1120|URL|http://garanti-guvenlik-girisi.com/login?n=1119|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1121|URL|http://payday-cash-now.loan/apply?n=1120|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1122|URL|https://www.google.com/search?q=phishnet&n=1121|google.com|null|0|LOW|[]|null
+1123|URL|https://www.paypal.com/signin?n=1122|paypal.com|null|0|LOW|[]|null
+1124|URL|https://appleid.apple.com/account?n=1123|apple.com|null|0|LOW|[]|null
+1125|URL|https://www.microsoft.com/en-us/microsoft-365?n=1124|microsoft.com|null|0|LOW|[]|null
+1126|URL|https://www.amazon.com/gp/css/order-history?n=1125|amazon.com|null|0|LOW|[]|null
+1127|URL|https://mail.google.com/mail/u/0/#inbox?n=1126|google.com|null|0|LOW|[]|null
+1128|URL|https://github.com/anthropics?n=1127|github.com|null|0|LOW|[]|null
+1129|URL|https://www.wikipedia.org/wiki/Phishing?n=1128|wikipedia.org|null|0|LOW|[]|null
+1130|URL|https://www.dropbox.com/login?n=1129|dropbox.com|null|0|LOW|[]|null
+1131|URL|https://www.linkedin.com/feed/?n=1130|linkedin.com|null|0|LOW|[]|null
+1132|URL|https://www.coinbase.com/signin?n=1131|coinbase.com|null|0|LOW|[]|null
+1133|URL|https://www.turkcell.com.tr/?n=1132|turkcell.com.tr|null|0|LOW|[]|null
+1134|URL|https://secure.chase.com/web/auth/dashboard?n=1133|chase.com|null|0|LOW|[]|null
+1135|URL|http://paypa1.com/signin/verify-account?n=1134|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1136|URL|http://paypal-secure-login-update.com/webapps?n=1135|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1137|URL|http://192.168.1.1/wp-login.php?n=1136|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1138|URL|http://free-gift-card.tk/claim?winner=1&n=1137|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1139|URL|https://bit.ly/3fakeLink?n=1138|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1140|URL|http://amazon-account-verification.info/signin?n=1139|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1141|URL|http://apple.secure-id-locked.com/unlock?n=1140|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1142|URL|http://micros0ft-support.com/security-alert?n=1141|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1143|URL|https://chase-secure-banking.ml/login?n=1142|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1144|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1143|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1145|URL|http://amaz0n-support.xyz/verify-payment?n=1144|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1146|URL|http://coinbase-wallet-recovery.top/unlock?n=1145|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1147|URL|http://garanti-guvenlik-girisi.com/login?n=1146|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1148|URL|http://payday-cash-now.loan/apply?n=1147|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1149|URL|https://www.google.com/search?q=phishnet&n=1148|google.com|null|0|LOW|[]|null
+1150|URL|https://www.paypal.com/signin?n=1149|paypal.com|null|0|LOW|[]|null
+1151|URL|https://appleid.apple.com/account?n=1150|apple.com|null|0|LOW|[]|null
+1152|URL|https://www.microsoft.com/en-us/microsoft-365?n=1151|microsoft.com|null|0|LOW|[]|null
+1153|URL|https://www.amazon.com/gp/css/order-history?n=1152|amazon.com|null|0|LOW|[]|null
+1154|URL|https://mail.google.com/mail/u/0/#inbox?n=1153|google.com|null|0|LOW|[]|null
+1155|URL|https://github.com/anthropics?n=1154|github.com|null|0|LOW|[]|null
+1156|URL|https://www.wikipedia.org/wiki/Phishing?n=1155|wikipedia.org|null|0|LOW|[]|null
+1157|URL|https://www.dropbox.com/login?n=1156|dropbox.com|null|0|LOW|[]|null
+1158|URL|https://www.linkedin.com/feed/?n=1157|linkedin.com|null|0|LOW|[]|null
+1159|URL|https://www.coinbase.com/signin?n=1158|coinbase.com|null|0|LOW|[]|null
+1160|URL|https://www.turkcell.com.tr/?n=1159|turkcell.com.tr|null|0|LOW|[]|null
+1161|URL|https://secure.chase.com/web/auth/dashboard?n=1160|chase.com|null|0|LOW|[]|null
+1162|URL|http://paypa1.com/signin/verify-account?n=1161|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1163|URL|http://paypal-secure-login-update.com/webapps?n=1162|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1164|URL|http://192.168.1.1/wp-login.php?n=1163|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1165|URL|http://free-gift-card.tk/claim?winner=1&n=1164|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1166|URL|https://bit.ly/3fakeLink?n=1165|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1167|URL|http://amazon-account-verification.info/signin?n=1166|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1168|URL|http://apple.secure-id-locked.com/unlock?n=1167|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1169|URL|http://micros0ft-support.com/security-alert?n=1168|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1170|URL|https://chase-secure-banking.ml/login?n=1169|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1171|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1170|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1172|URL|http://amaz0n-support.xyz/verify-payment?n=1171|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1173|URL|http://coinbase-wallet-recovery.top/unlock?n=1172|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
+1174|URL|http://garanti-guvenlik-girisi.com/login?n=1173|garanti-guvenlik-girisi.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'garanti' alongside other text]]|null
+1175|URL|http://payday-cash-now.loan/apply?n=1174|payday-cash-now.loan|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'payday' closely resembles brand 'paypal' (edit distance 2)]]|null
+1176|URL|https://www.google.com/search?q=phishnet&n=1175|google.com|null|0|LOW|[]|null
+1177|URL|https://www.paypal.com/signin?n=1176|paypal.com|null|0|LOW|[]|null
+1178|URL|https://appleid.apple.com/account?n=1177|apple.com|null|0|LOW|[]|null
+1179|URL|https://www.microsoft.com/en-us/microsoft-365?n=1178|microsoft.com|null|0|LOW|[]|null
+1180|URL|https://www.amazon.com/gp/css/order-history?n=1179|amazon.com|null|0|LOW|[]|null
+1181|URL|https://mail.google.com/mail/u/0/#inbox?n=1180|google.com|null|0|LOW|[]|null
+1182|URL|https://github.com/anthropics?n=1181|github.com|null|0|LOW|[]|null
+1183|URL|https://www.wikipedia.org/wiki/Phishing?n=1182|wikipedia.org|null|0|LOW|[]|null
+1184|URL|https://www.dropbox.com/login?n=1183|dropbox.com|null|0|LOW|[]|null
+1185|URL|https://www.linkedin.com/feed/?n=1184|linkedin.com|null|0|LOW|[]|null
+1186|URL|https://www.coinbase.com/signin?n=1185|coinbase.com|null|0|LOW|[]|null
+1187|URL|https://www.turkcell.com.tr/?n=1186|turkcell.com.tr|null|0|LOW|[]|null
+1188|URL|https://secure.chase.com/web/auth/dashboard?n=1187|chase.com|null|0|LOW|[]|null
+1189|URL|http://paypa1.com/signin/verify-account?n=1188|paypa1.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain closely resembles brand 'paypal' (edit distance 1)]]|null
+1190|URL|http://paypal-secure-login-update.com/webapps?n=1189|paypal-secure-login-update.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'paypal' alongside other text]]|null
+1191|URL|http://192.168.1.1/wp-login.php?n=1190|192.168.1.1|null|25|LOW|[Reason[id=ipAddressHost, description=URL uses a raw IP address instead of a domain name]]|null
+1192|URL|http://free-gift-card.tk/claim?winner=1&n=1191|free-gift-card.tk|null|20|LOW|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing]]|null
+1193|URL|https://bit.ly/3fakeLink?n=1192|bit.ly|null|15|LOW|[Reason[id=urlShortener, description=URL uses a link-shortening service, which hides the real destination]]|null
+1194|URL|http://amazon-account-verification.info/signin?n=1193|amazon-account-verification.info|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain embeds brand name 'amazon' alongside other text]]|null
+1195|URL|http://apple.secure-id-locked.com/unlock?n=1194|secure-id-locked.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'id' closely resembles brand 'dpd' (edit distance 2)]]|null
+1196|URL|http://micros0ft-support.com/security-alert?n=1195|micros0ft-support.com|null|30|MEDIUM|[Reason[id=typosquatting, description=Domain segment 'micros0ft' closely resembles brand 'microsoft' (edit distance 1)]]|null
+1197|URL|https://chase-secure-banking.ml/login?n=1196|chase-secure-banking.ml|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'chase' alongside other text]]|null
+1198|URL|http://example.com/redirect?url=http://credential-harvest.tk/login&n=1197|example.com|null|20|LOW|[Reason[id=nestedRedirect, description=URL appears to embed another URL in its query string, a common open-redirect phishing pattern]]|null
+1199|URL|http://amaz0n-support.xyz/verify-payment?n=1198|amaz0n-support.xyz|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain segment 'amaz0n' closely resembles brand 'amazon' (edit distance 1)]]|null
+1200|URL|http://coinbase-wallet-recovery.top/unlock?n=1199|coinbase-wallet-recovery.top|null|50|MEDIUM|[Reason[id=suspiciousTld, description=URL uses a TLD commonly abused for phishing], Reason[id=typosquatting, description=Domain embeds brand name 'coinbase' alongside other text]]|null
