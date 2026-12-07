@@ -100,9 +100,15 @@ public final class HistoryDatabase {
     /** ...or once the oldest waiting row is this old, so an interrupted run loses little. */
     static final long BATCH_MAX_DELAY_NANOS = 1_000_000_000L;
 
-    private static final ObjectMapper MAPPER = new ObjectMapper();
-    private static final TypeReference<List<HistoryEntry.Reason>> REASONS_TYPE = new TypeReference<>() {
-    };
+    /**
+     * Created on first use, so a run that never touches the history (--no-history-db)
+     * doesn't load Jackson at all.
+     */
+    private static final class Json {
+        static final ObjectMapper MAPPER = new ObjectMapper();
+        static final TypeReference<List<HistoryEntry.Reason>> REASONS_TYPE = new TypeReference<>() {
+        };
+    }
 
     private final Path file;
     private final boolean writesEnabled;
@@ -569,7 +575,7 @@ public final class HistoryDatabase {
             reasons.add(new HistoryEntry.Reason(signal.id(), signal.description()));
         }
         try {
-            return MAPPER.writeValueAsString(reasons);
+            return Json.MAPPER.writeValueAsString(reasons);
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Failed to serialize signals to JSON", e);
         }
@@ -581,7 +587,7 @@ public final class HistoryDatabase {
             return List.of();
         }
         try {
-            return MAPPER.readValue(json, REASONS_TYPE);
+            return Json.MAPPER.readValue(json, Json.REASONS_TYPE);
         } catch (JsonProcessingException e) {
             return List.of();
         }

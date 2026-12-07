@@ -371,11 +371,12 @@ public final class Main implements Callable<Integer> {
 
         // Loaded before anything is scanned. Never fails and never waits on a download
         // for longer than the configured scan wait: a feed that can't be refreshed in
-        // time is used from cache, or left out if there's no cache yet.
-        ThreatFeedSettings feedSettings = config.threatFeeds().withEnvironment(System.getenv());
-        ThreatFeedIndex feeds = (network.noThreatFeeds
-                ? ThreatFeedService.offline(feedSettings)
-                : threatFeeds.apply(feedSettings)).loadForScan();
+        // time is used from cache, or left out if there's no cache yet. With
+        // --no-threat-feeds the feed service isn't created at all: an empty index matches
+        // nothing, and the verbose report lists no feeds, just as when every feed is off.
+        ThreatFeedIndex feeds = network.noThreatFeeds
+                ? ThreatFeedIndex.empty(List.of())
+                : threatFeeds.apply(config.threatFeeds().withEnvironment(System.getenv())).loadForScan();
 
         OutputLevel level = outputLevel();
         boolean colorEnabled = ColorSupport.isEnabled(output.noColor);

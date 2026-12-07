@@ -20,10 +20,15 @@ import java.util.Map;
  */
 public final class ReportFormatter {
 
-    private final ObjectMapper mapper;
+    /**
+     * Created on first use: only JSON output needs it, and building one loads a few
+     * hundred Jackson classes, which a plain-text scan shouldn't pay for at startup.
+     */
+    private static final class Json {
+        static final ObjectMapper MAPPER = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+    }
 
     public ReportFormatter() {
-        this.mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
     }
 
     public String humanReadable(String label, RiskScore score) {
@@ -94,7 +99,7 @@ public final class ReportFormatter {
 
     private String writeJson(Object value) {
         try {
-            return mapper.writeValueAsString(value);
+            return Json.MAPPER.writeValueAsString(value);
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Failed to serialize report to JSON", e);
         }
