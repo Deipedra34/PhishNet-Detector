@@ -92,6 +92,14 @@ public final class HistoryDatabase {
     /** How long a connection waits for another process's write lock before giving up. */
     private static final int BUSY_TIMEOUT_MILLIS = 5_000;
 
+    private static final String INSERT_SQL = "INSERT INTO scans (timestamp, type, target, domain, subject, "
+            + "risk_score, risk_level, signals, domain_age_days) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    /** A {@link Batch} commits once this many rows are waiting... */
+    static final int BATCH_ROWS = 500;
+    /** ...or once the oldest waiting row is this old, so an interrupted run loses little. */
+    static final long BATCH_MAX_DELAY_NANOS = 1_000_000_000L;
+
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final TypeReference<List<HistoryEntry.Reason>> REASONS_TYPE = new TypeReference<>() {
     };
@@ -162,35 +170,189 @@ public final class HistoryDatabase {
         if (!writesEnabled) {
             return;
         }
-        String sql = "INSERT INTO scans (timestamp, type, target, domain, subject, risk_score, risk_level, "
-                + "signals, domain_age_days) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
-            Path parent = file.toAbsolutePath().getParent();
-            if (parent != null) {
-                Files.createDirectories(parent);
-            }
-            try (Connection conn = connect();
-                 PreparedStatement insert = conn.prepareStatement(sql)) {
-                insert.setString(1, TIMESTAMP_FORMAT.format(clock.instant()));
-                insert.setString(2, type.name());
-                insert.setString(3, target == null ? "" : target);
-                insert.setString(4, domain);
-                insert.setString(5, subject);
-                insert.setInt(6, score.score());
-                insert.setString(7, score.level().name());
-                insert.setString(8, reasonsJson(score.signals()));
-                if (domainAge != null && domainAge.isKnown()) {
-                    insert.setLong(9, domainAge.ageDays());
-                } else {
-                    insert.setNull(9, Types.INTEGER);
-                }
-                insert.executeUpdate();
-            }
+            insertNow(row(type, target, domain, subject, score, domainAge));
         } catch (SQLException | IOException | RuntimeException e) {
-            if (!warned) {
-                err.println(Messages.text("history.db.writeFailed", file, e.getMessage()));
-                warned = true;
+            warnOnce(e);
+        }
+    }
+
+    /**
+     * A writer for many rows in a row, as a {@code --batch} scan produces. Its rows are
+     * exactly those {@link #recordUrl} would write, in the same order, but they share one
+     * connection and are committed together - every {@value #BATCH_ROWS} rows, or once
+     * the oldest waiting row is a second old - instead of paying for a connection and a
+     * transaction (with its disk sync) per row. {@link Batch#close()} commits the rest.
+     *
+     * <p>Writes nothing when writes are disabled. If a commit fails, its rows are written
+     * one at a time instead, with the same warning a failed single write gives.
+     */
+    public Batch openBatch() {
+        return new Batch();
+    }
+
+    /** See {@link #openBatch()}. Safe to use from several threads. */
+    public final class Batch implements AutoCloseable {
+
+        private final List<Row> pending = new ArrayList<>();
+        private long oldestPendingNanos;
+        private Connection connection;
+        private PreparedStatement insert;
+        private boolean closed;
+
+        private Batch() {
+        }
+
+        /** Same as {@link HistoryDatabase#recordUrl}, committed with the batch. */
+        public void recordUrl(String url, UrlComponents components, RiskScore score, DomainAgeResult domainAge) {
+            if (!writesEnabled) {
+                return;
             }
+            Row row;
+            try {
+                // Built (and timestamped) now, exactly as a single write would be.
+                row = row(TargetType.URL, url, domainOf(components), null, score, domainAge);
+            } catch (RuntimeException e) {
+                warnOnce(e);
+                return;
+            }
+            add(row);
+        }
+
+        private synchronized void add(Row row) {
+            if (closed) {
+                writeNow(row);
+                return;
+            }
+            if (pending.isEmpty()) {
+                oldestPendingNanos = System.nanoTime();
+            }
+            pending.add(row);
+            if (pending.size() >= BATCH_ROWS || System.nanoTime() - oldestPendingNanos >= BATCH_MAX_DELAY_NANOS) {
+                flush();
+            }
+        }
+
+        /** Commits the waiting rows now. */
+        public synchronized void flush() {
+            if (pending.isEmpty()) {
+                return;
+            }
+            try {
+                if (connection == null) {
+                    createParentDirectories();
+                    connection = connect();
+                    connection.setAutoCommit(false);
+                    insert = connection.prepareStatement(INSERT_SQL);
+                }
+                for (Row row : pending) {
+                    bind(insert, row);
+                    insert.addBatch();
+                }
+                insert.executeBatch();
+                connection.commit();
+                pending.clear();
+            } catch (SQLException | IOException | RuntimeException e) {
+                // Nothing of this batch was committed: write its rows one by one instead,
+                // which reports a failure exactly as an unbatched write does.
+                closeConnection(true);
+                List<Row> rows = List.copyOf(pending);
+                pending.clear();
+                rows.forEach(this::writeNow);
+            }
+        }
+
+        /** Commits the waiting rows and closes the connection. Later rows are written one at a time. */
+        @Override
+        public synchronized void close() {
+            flush();
+            closeConnection(false);
+            closed = true;
+        }
+
+        private void writeNow(Row row) {
+            try {
+                insertNow(row);
+            } catch (SQLException | IOException | RuntimeException e) {
+                warnOnce(e);
+            }
+        }
+
+        private void closeConnection(boolean rollback) {
+            if (connection == null) {
+                return;
+            }
+            try {
+                if (rollback) {
+                    connection.rollback();
+                }
+            } catch (SQLException ignored) {
+                // closing below discards the transaction anyway
+            }
+            try {
+                insert.close();
+            } catch (SQLException ignored) {
+                // the connection is closed next regardless
+            }
+            try {
+                connection.close();
+            } catch (SQLException ignored) {
+                // nothing left to release
+            }
+            insert = null;
+            connection = null;
+        }
+    }
+
+    /** One row as recorded: everything except the id SQLite assigns. */
+    private record Row(String timestamp, TargetType type, String target, String domain, String subject,
+                       int riskScore, String riskLevel, String signals, Long domainAgeDays) {
+    }
+
+    private Row row(TargetType type, String target, String domain, String subject, RiskScore score,
+                    DomainAgeResult domainAge) {
+        return new Row(TIMESTAMP_FORMAT.format(clock.instant()), type, target == null ? "" : target, domain,
+                subject, score.score(), score.level().name(), reasonsJson(score.signals()),
+                domainAge != null && domainAge.isKnown() ? domainAge.ageDays() : null);
+    }
+
+    /** One row in its own connection and transaction. */
+    private synchronized void insertNow(Row row) throws SQLException, IOException {
+        createParentDirectories();
+        try (Connection conn = connect();
+             PreparedStatement insert = conn.prepareStatement(INSERT_SQL)) {
+            bind(insert, row);
+            insert.executeUpdate();
+        }
+    }
+
+    private static void bind(PreparedStatement insert, Row row) throws SQLException {
+        insert.setString(1, row.timestamp());
+        insert.setString(2, row.type().name());
+        insert.setString(3, row.target());
+        insert.setString(4, row.domain());
+        insert.setString(5, row.subject());
+        insert.setInt(6, row.riskScore());
+        insert.setString(7, row.riskLevel());
+        insert.setString(8, row.signals());
+        if (row.domainAgeDays() != null) {
+            insert.setLong(9, row.domainAgeDays());
+        } else {
+            insert.setNull(9, Types.INTEGER);
+        }
+    }
+
+    private void createParentDirectories() throws IOException {
+        Path parent = file.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+    }
+
+    private synchronized void warnOnce(Exception e) {
+        if (!warned) {
+            err.println(Messages.text("history.db.writeFailed", file, e.getMessage()));
+            warned = true;
         }
     }
 

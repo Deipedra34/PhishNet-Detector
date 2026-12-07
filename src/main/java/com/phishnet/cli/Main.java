@@ -513,6 +513,11 @@ public final class Main implements Callable<Integer> {
         // domain that appears many times is looked up once.
         UrlScanner urlScanner =
                 new UrlScanner(urlAnalyzer, result -> domainAgeFor(result, domainAgeChecker), scorer, feeds);
+        // Database rows are committed in groups rather than one transaction each; the
+        // shutdown hook commits what's waiting if the run is interrupted (Ctrl+C).
+        HistoryDatabase.Batch historyBatch = historyDb.openBatch();
+        Thread commitOnExit = new Thread(historyBatch::close, "phishnet-history-commit");
+        Runtime.getRuntime().addShutdownHook(commitOnExit);
         try {
             new ParallelScanner(threads).run(urls,
                     url -> {
@@ -523,7 +528,8 @@ public final class Main implements Callable<Integer> {
                         // Written per item as results come in, so an interrupted batch still leaves partial history.
                         UrlScanner.Result scan = item.scan();
                         historyWriter.record(scan.url(), HistoryWriter.TargetType.URL, scan.score(), scan.domainAge());
-                        historyDb.recordUrl(scan.url(), scan.analysis().components(), scan.score(), scan.domainAge());
+                        historyBatch.recordUrl(scan.url(), scan.analysis().components(), scan.score(),
+                                scan.domainAge());
                         entries.add(new AnalysisEntry(scan.url(), scan.score(), HistoryWriter.TargetType.URL,
                                 scan.domainAge()));
                         mlPredictions.add(item.ml());
@@ -532,6 +538,13 @@ public final class Main implements Callable<Integer> {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IOException(Messages.text("cli.batchInterrupted"), e);
+        } finally {
+            historyBatch.close();
+            try {
+                Runtime.getRuntime().removeShutdownHook(commitOnExit);
+            } catch (IllegalStateException alreadyShuttingDown) {
+                // the hook is committing right now
+            }
         }
         if (total > 0) {
             progress.onComplete();

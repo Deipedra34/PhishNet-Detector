@@ -57,6 +57,87 @@ class HistoryDatabaseTest {
         db = new HistoryDatabase(file, true, new PrintStream(errBytes, true, StandardCharsets.UTF_8), clock);
     }
 
+    // --- batched writes -----------------------------------------------------------
+
+    @Test
+    void batchWritesExactlyTheRowsSingleWritesWould() throws Exception {
+        MutableClock singleClock = new MutableClock(START);
+        MutableClock batchClock = new MutableClock(START);
+        HistoryDatabase single = new HistoryDatabase(tempDir.resolve("single.db"), true, System.err, singleClock);
+        HistoryDatabase batched = new HistoryDatabase(tempDir.resolve("batched.db"), true, System.err, batchClock);
+        RiskLevel[] levels = RiskLevel.values();
+        // More than two batches, the last one partial.
+        int rows = HistoryDatabase.BATCH_ROWS * 2 + 37;
+        try (HistoryDatabase.Batch batch = batched.openBatch()) {
+            for (int i = 0; i < rows; i++) {
+                String url = "https://shop-" + i + ".example.com/login?id=" + i;
+                RiskScore score = score(i % 100, levels[i % levels.length], "suspiciousTld", "typosquatting");
+                DomainAgeResult age = i % 3 == 0
+                        ? DomainAgeResult.known("shop-" + i + ".example.com", LocalDate.of(2020, 1, 1), i, "whois.test")
+                        : DomainAgeResult.skipped();
+                single.recordUrl(url, components(url), score, age);
+                batch.recordUrl(url, components(url), score, age);
+                singleClock.advance(Duration.ofMillis(1));
+                batchClock.advance(Duration.ofMillis(1));
+            }
+        }
+        List<HistoryEntry> expected = single.search(HistoryFilter.recent(0));
+        assertEquals(rows, expected.size());
+        assertEquals(expected, batched.search(HistoryFilter.recent(0)));
+    }
+
+    @Test
+    void batchCommitsEveryBatchOfRowsAndTheRestOnClose() throws Exception {
+        HistoryDatabase.Batch batch = db.openBatch();
+        for (int i = 0; i < HistoryDatabase.BATCH_ROWS - 1; i++) {
+            batch.recordUrl("https://a" + i + ".example.com", components("https://a.example.com"),
+                    score(5, RiskLevel.LOW), DomainAgeResult.skipped());
+        }
+        assertEquals(0, all().size(), "nothing is committed before a batch is full");
+
+        batch.recordUrl("https://last.example.com", components("https://last.example.com"),
+                score(5, RiskLevel.LOW), DomainAgeResult.skipped());
+        assertEquals(HistoryDatabase.BATCH_ROWS, all().size());
+
+        for (int i = 0; i < 3; i++) {
+            batch.recordUrl("https://b" + i + ".example.com", components("https://b.example.com"),
+                    score(5, RiskLevel.LOW), DomainAgeResult.skipped());
+        }
+        batch.close();
+        assertEquals(HistoryDatabase.BATCH_ROWS + 3, all().size());
+
+        // Rows recorded after close are still written, one at a time.
+        batch.recordUrl("https://after.example.com", components("https://after.example.com"),
+                score(5, RiskLevel.LOW), DomainAgeResult.skipped());
+        assertEquals(HistoryDatabase.BATCH_ROWS + 4, all().size());
+    }
+
+    @Test
+    void batchWritesNothingWhenWritesAreDisabled() throws Exception {
+        HistoryDatabase readOnly = new HistoryDatabase(file, false, System.err, clock);
+        try (HistoryDatabase.Batch batch = readOnly.openBatch()) {
+            batch.recordUrl("https://example.com", components("https://example.com"),
+                    score(5, RiskLevel.LOW), DomainAgeResult.skipped());
+        }
+        assertFalse(Files.exists(file));
+    }
+
+    @Test
+    void batchWriteFailureWarnsOnceAndNeverThrows() throws Exception {
+        Path directory = tempDir.resolve("not-a-db");
+        Files.createDirectory(directory);
+        HistoryDatabase broken = new HistoryDatabase(directory, true,
+                new PrintStream(errBytes, true, StandardCharsets.UTF_8), clock);
+        try (HistoryDatabase.Batch batch = broken.openBatch()) {
+            for (int i = 0; i < HistoryDatabase.BATCH_ROWS + 10; i++) {
+                batch.recordUrl("https://example.com/" + i, components("https://example.com"),
+                        score(5, RiskLevel.LOW), DomainAgeResult.skipped());
+            }
+        }
+        String err = errBytes.toString(StandardCharsets.UTF_8);
+        assertEquals(1, err.split("could not write scan history database", -1).length - 1, err);
+    }
+
     // --- helpers ----------------------------------------------------------------
 
     private static RiskScore score(int value, RiskLevel level, String... signalIds) {
