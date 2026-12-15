@@ -65,6 +65,7 @@ menu. See [Languages](#languages).
 - [Testing](#testing)
 - [Security](#security)
 - [Project layout](#project-layout)
+- [Changelog](#changelog)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -2505,7 +2506,17 @@ browser-extension/           Chrome/Edge/Firefox extension (see Browser extensio
 .github/dependabot.yml       weekly dependency update pull requests (see Security)
 SECURITY.md                  how to report a vulnerability
 PERFORMANCE.md               benchmark harness, baseline and current performance numbers
+CHANGELOG.md                 every release's changes (generated from commit messages from 3.3.0 on)
+CONTRIBUTING.md              commit message convention, checks, and release steps
+cliff.toml                   git-cliff configuration for the changelog and release notes
 ```
+
+## Changelog
+
+Every release and what changed in it is listed in [CHANGELOG.md](CHANGELOG.md), newest first.
+From 3.3.0 on, the release workflow generates each version's section from the commit
+messages when the version is tagged, and uses the same text for the release notes on the
+[Releases page](https://github.com/Deipedra34/PhishNet-Detector/releases).
 
 ## Contributing
 
