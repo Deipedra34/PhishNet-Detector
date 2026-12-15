@@ -67,3 +67,45 @@ jobs:
         with:
           body_path: ${{ runner.temp }}/release-notes.md
           files: target/phishnet.jar
+
+      # Adds this version's section to CHANGELOG.md on main - below the header, above the
+      # previous version - and pushes it as a commit of its own. Its "docs(changelog)" type
+      # keeps it out of future changelogs (cliff.toml), and a re-run of this workflow finds
+      # the section already there and changes nothing.
+      - name: Add this version to CHANGELOG.md on main
+        env:
+          CHANGELOG: ${{ steps.changelog.outputs.changelog }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          git fetch origin main
+          git checkout -B changelog-update origin/main
+          if grep -qF "## [${VERSION#v}]" CHANGELOG.md 2>/dev/null; then
+            echo "CHANGELOG.md already lists ${VERSION}; nothing to do."
+            exit 0
+          fi
+          touch CHANGELOG.md
+          awk -v section="$CHANGELOG" '
+            BEGIN {
+              n = 0
+              while ((getline line < section) > 0) lines[++n] = line
+              while (n > 0 && lines[n] ~ /^[ \t]*$/) n--
+            }
+            function emit(  i) { for (i = 1; i <= n; i++) print lines[i] }
+            !done && /^## \[/ { emit(); print ""; done = 1 }
+            { print }
+            END { if (!done) emit() }
+          ' CHANGELOG.md > "$RUNNER_TEMP/CHANGELOG.md"
+          mv "$RUNNER_TEMP/CHANGELOG.md" CHANGELOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): add ${VERSION}"
+          # main may have moved since the tag was pushed: rebase onto it and try again.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+            git pull --rebase origin main
+          done
+          exit 1
