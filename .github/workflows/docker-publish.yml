@@ -24,7 +24,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # ghcr.io image names must be lowercase, but the repository owner may not be.
       # Secrets can't be used in step-level if: conditions, so check them here.
