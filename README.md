@@ -2509,6 +2509,11 @@ PERFORMANCE.md               benchmark harness, baseline and current performance
 
 ## Contributing
 
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
+(`feat: ...`, `fix: ...`, `docs: ...`), since the changelog and release notes are generated
+from them. [CONTRIBUTING.md](CONTRIBUTING.md) describes the convention, how to check a
+change, and how a release is made.
+
 The CLI's argument parsing lives entirely in
 [`Main`](src/main/java/com/phishnet/cli/Main.java) as
 [picocli](https://picocli.info) `@Command`/`@Option`/`@ArgGroup` annotations -
