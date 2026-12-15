@@ -7,6 +7,23 @@ From 3.3.0 on, each version's section is generated from its commit messages when
 release is tagged (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Earlier
 sections were written from the release notes published on GitHub.
 
+## [3.3.0] - 2026-12-15
+
+### Documentation
+
+- Add CHANGELOG.md with the full release history ([0b43a64](https://github.com/Deipedra34/PhishNet-Detector/commit/0b43a643c9203812ce9da6ed1bfb4f1b96df2dbf))
+- Add CONTRIBUTING.md with the commit message convention ([9143b6f](https://github.com/Deipedra34/PhishNet-Detector/commit/9143b6fe40728685ceee794f294d49d123ed4815))
+- Add a Changelog section to the README ([1c60e6d](https://github.com/Deipedra34/PhishNet-Detector/commit/1c60e6d9552f8e9ce510b0f772c53a41b6ca4c5c))
+
+### Build & CI
+
+- Add git-cliff configuration for changelog generation ([e2de905](https://github.com/Deipedra34/PhishNet-Detector/commit/e2de9053489da66794af6d31d034af1a1f813add))
+- Generate this version's changelog with git-cliff in the release workflow ([cd333de](https://github.com/Deipedra34/PhishNet-Detector/commit/cd333de2383b10dded4fc3f66c305929cb948ecd))
+- Use the generated changelog as the GitHub Release body ([693de1c](https://github.com/Deipedra34/PhishNet-Detector/commit/693de1ce4999ba07048e4e9d5c3950fe54ab699c))
+- Commit the new changelog section back to main after each release ([0d61d50](https://github.com/Deipedra34/PhishNet-Detector/commit/0d61d5046b0757863561ddb821c8ade34d8624ec))
+
+**Full Changelog**: https://github.com/Deipedra34/PhishNet-Detector/compare/v3.2.0...v3.3.0
+
 ## [3.2.0] - 2026-12-07
 
 ### Performance
