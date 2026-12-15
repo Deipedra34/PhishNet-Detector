@@ -15,8 +15,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # The full history and every tag: the changelog step lists the commits since the
+      # previous version tag.
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 26
         uses: actions/setup-java@v4
@@ -29,6 +33,18 @@ jobs:
       # Produces the runnable fat jar at target/phishnet.jar (finalName in pom.xml).
       - name: Build runnable jar
         run: mvn -B clean package
+
+      # This version's changelog section: the Conventional Commits since the previous
+      # version tag, grouped by type as configured in cliff.toml.
+      - name: Generate changelog for this release
+        id: changelog
+        uses: orhun/git-cliff-action@v4
+        with:
+          version: v2.14.2
+          config: cliff.toml
+          args: --latest --strip header
+        env:
+          OUTPUT: ${{ runner.temp }}/release-changelog.md
 
       # Create the release for the pushed tag, auto-generate notes from commits/PRs,
       # and attach the jar. Authenticates with the built-in GITHUB_TOKEN.
