@@ -18,7 +18,7 @@ jobs:
       # The project targets Java 26 (see maven.compiler.* in pom.xml).
       # setup-java's built-in cache keys off the pom.xml hashes.
       - name: Set up JDK 26
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '26'
           distribution: 'temurin'
