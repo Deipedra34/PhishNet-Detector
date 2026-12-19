@@ -126,3 +126,23 @@ A rejection email says which policy was hit; fix it, rebuild, and resubmit.
    extension hasn't been tested there, and the manifest sets no Android minimum version.
 5. **Source code**: answer **No**. The package is the unminified source, with no
    build step, so AMO doesn't need separate sources.
+
+### 3. Describe the add-on
+
+From [store-listing.md](store-listing.md):
+
+- **Name**: PhishNet Detector (pre-filled from the package).
+- **Add-on URL**: AMO suggests one from the name; `phishnet-detector` is fine.
+- **Summary**: the *AMO summary* (250 characters at most).
+- **Description**: the *Full description* block.
+- **Categories**: Privacy & Security.
+- **Support email / website**: https://github.com/Deipedra34/PhishNet-Detector/issues
+- **License**: MIT License (the repository's license).
+- **Privacy policy**: tick *This add-on has a privacy policy* and paste the
+  contents of PRIVACY.md.
+- **Notes to reviewer**: the *Test instructions for reviewers* block.
+
+AMO lists the data collection the manifest declares (`browsingActivity`) on its own;
+there's nothing to fill in for it. After submitting, add the screenshots from
+`store-assets/screenshots/` on the listing's **Images** page (the icon comes from the
+package), and a Turkish translation from the *Turkish listing* section if you like.
