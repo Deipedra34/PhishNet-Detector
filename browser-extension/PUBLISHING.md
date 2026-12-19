@@ -162,3 +162,18 @@ The same zip works for Edge. Registering in [Partner Center](https://partner.mic
 is free. Create a new extension, upload the zip, and fill in the listing from
 store-listing.md (Edge's category for this is also *Privacy & Security*). Edge
 reviews usually take a few business days, up to about a week.
+
+## Publishing an update
+
+1. Release a new version as usual (the version in `manifest.json` is bumped together
+   with the rest of the project), and tag it.
+2. Check out the tag and run `browser-extension/build.sh`.
+3. **Chrome**: open the item in the dashboard → **Package** → **Upload new package** →
+   **Submit for review**.
+4. **AMO**: open the add-on in the Developer Hub → **Upload New Version**, then add
+   release notes (the version's section of CHANGELOG.md works well).
+5. If a release changes what data is sent or where, update PRIVACY.md and the store
+   privacy answers **before** submitting it.
+
+Each store refuses a version number it has already seen, so every upload needs a
+new version.
