@@ -63,3 +63,12 @@ each scan in its local scan history database on the machine it runs on; start it
 details. Depending on its configuration, the server may also look up the checked
 domain, for example with WHOIS or threat feeds; those lookups are made by your server,
 not by the extension.
+
+## Permissions
+
+| Permission | What it's used for |
+| --- | --- |
+| `activeTab` | Read the address of the current tab, only after you click the icon |
+| `storage` | Keep the settings listed above on your device |
+| Host access to `localhost` and `127.0.0.1` | Reach a PhishNet server on your own computer |
+| Optional host access | Asked for one host at a time, only when you save a server address on another host |
