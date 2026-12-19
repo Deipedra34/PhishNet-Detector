@@ -26,6 +26,11 @@ if [ -z "$VERSION" ]; then
   echo "build.sh: no \"version\" in manifest.json" >&2
   exit 1
 fi
+# The stores accept 1-4 dot-separated numbers; releases use plain MAJOR.MINOR.PATCH.
+if ! printf '%s\n' "$VERSION" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+  echo "build.sh: manifest version \"$VERSION\" is not MAJOR.MINOR.PATCH" >&2
+  exit 1
+fi
 
 OUT_DIR=dist
 ZIP="$OUT_DIR/phishnet-extension-v$VERSION.zip"
