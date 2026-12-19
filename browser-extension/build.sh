@@ -92,7 +92,18 @@ ZIP="$OUT_DIR/phishnet-extension-v$VERSION.zip"
 
 mkdir -p "$OUT_DIR"
 rm -f "$ZIP"
+
+# Reproducible: the files are copied to a staging folder with a fixed timestamp and
+# zipped in a fixed order, so the same source always gives a byte-identical zip.
+STAGE=$(mktemp -d)
+trap 'rm -rf "$STAGE"' EXIT
+for file in $FILES; do
+  mkdir -p "$STAGE/$(dirname "$file")"
+  cp "$file" "$STAGE/$file"
+  TZ=UTC touch -t 202001010000 "$STAGE/$file"
+done
+ABS_ZIP="$(pwd)/$ZIP"
 # shellcheck disable=SC2086 # FILES is a whitespace-separated list on purpose
-zip -q -X "$ZIP" $FILES
+(cd "$STAGE" && TZ=UTC zip -q -X -D "$ABS_ZIP" $FILES)
 
 echo "Built $ZIP"
