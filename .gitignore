@@ -35,3 +35,6 @@ phishnet-history.csv
 dashboard/node_modules/
 dashboard/dist/
 dashboard/coverage/
+
+# Browser extension (browser-extension/): packaged store zips from build.sh
+browser-extension/dist/
