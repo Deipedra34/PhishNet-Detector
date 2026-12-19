@@ -1663,6 +1663,11 @@ Docker image: load the folder unpacked into your browser. See
 [browser-extension/README.md](browser-extension/README.md) for setup,
 settings, permissions, and troubleshooting.
 
+Everything needed to publish it to the Chrome Web Store and Firefox Add-ons is
+in the same folder: a packaging script (`build.sh`), the store listing text,
+screenshots and promotional images, a [privacy policy](browser-extension/PRIVACY.md),
+and a step-by-step [publishing guide](browser-extension/PUBLISHING.md).
+
 ## Real-Time Email Monitoring
 
 `phishnet monitor` connects to a mailbox over IMAP (or POP3) and scans each new
