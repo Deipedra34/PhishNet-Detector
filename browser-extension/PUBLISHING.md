@@ -73,3 +73,14 @@ From [store-listing.md](store-listing.md):
   `large-promo-920x680.png` is there too in case your dashboard still has that field.
 - **Official URL / homepage**: https://github.com/Deipedra34/PhishNet-Detector
 - **Support URL**: https://github.com/Deipedra34/PhishNet-Detector/issues
+
+### 4. Privacy tab
+
+From the *Chrome Web Store: Privacy practices tab* section of store-listing.md:
+
+- the **single purpose** statement
+- a **justification for each permission** (`activeTab`, `storage`, host permissions)
+- **Remote code**: "No, I am not using remote code"
+- **Data usage**: tick *Web history* and *Authentication information*, leave the
+  rest unticked, and certify the three statements
+- **Privacy policy URL**: the PRIVACY.md link above
