@@ -81,3 +81,9 @@ The extension makes no other network requests. It has no analytics, crash report
 or telemetry, and it sends nothing to the developer or any third party. It keeps only
 its settings in the browser's local extension storage. The full policy is in
 PRIVACY.md.
+
+## Chrome Web Store: Privacy practices tab
+
+**Single purpose**
+
+> Checks the web page in the current tab for phishing by sending its address to the user's own PhishNet Detector server, and shows the risk score it returns.
