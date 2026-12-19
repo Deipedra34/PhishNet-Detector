@@ -91,7 +91,7 @@ The extension isn't published to the browser stores; load it from this folder.
 It stays installed across restarts. After pulling changes, click the reload
 icon on its card.
 
-### Firefox (128 or newer)
+### Firefox (140 or newer)
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `browser-extension/manifest.json`.
@@ -151,12 +151,19 @@ placeholders, then list the code in `lib/i18n.js` (`LANGUAGES` and
 
 ## Permissions and cross-origin requests
 
-| Permission | Why |
-| --- | --- |
-| `activeTab` | Read the current tab's address, only when you click the icon |
-| `storage` | Remember the API address, API key, and language |
-| host access to `localhost` and `127.0.0.1` | Call a local `phishnet serve` (any port) |
-| optional host access (`http://*/*`, `https://*/*`) | Asked for one host at a time, only when you save an API address on another host |
+The manifest asks for as little as the extension needs, and each entry is used:
+
+| Manifest entry | Why it's needed | Used in |
+| --- | --- | --- |
+| `permissions`: `activeTab` | Read the current tab's address, only when you click the icon. No `tabs` permission and no access to other tabs or to page content. | `popup.js` (`tabs.query`) |
+| `permissions`: `storage` | Remember the API address, API key, and language in the browser's local extension storage. | `lib/api.js`, `lib/i18n.js` |
+| `host_permissions`: `http://localhost/*`, `http://127.0.0.1/*` | Call a local `phishnet serve` (any port) - the default setup - without a permission prompt. | `lib/api.js` (`fetch`) |
+| `optional_host_permissions`: `http://*/*`, `https://*/*` | Not granted at install. When you save an API address on another host, the browser asks for access to **that one host** only. The pattern has to be broad because the extension can't know your server's address in advance. | `lib/api.js` (`requestHostPermission`) |
+| `browser_specific_settings.gecko.data_collection_permissions`: `browsingActivity` (Firefox) | Firefox's data-collection disclosure: the address of the page you check leaves the browser, sent to the PhishNet server you configured. Firefox shows this at install. | - |
+
+There is no `<all_urls>`, no `tabs`, `scripting`, `webRequest`, `cookies`, or
+`history` permission, no content script, and no background script.
+
 
 The popup calls the API from its own extension origin
 (`chrome-extension://…` or `moz-extension://…`), which makes it a cross-origin
@@ -181,8 +188,10 @@ One manifest works in both. The browser-specific bits:
   version) is Firefox-only. Chrome ignores it but lists an
   *"Unrecognized manifest key 'browser_specific_settings'"* warning on the
   extension's card - that's harmless.
-- `optional_host_permissions` needs Firefox 128 or newer, hence the minimum
-  version.
+- `optional_host_permissions` needs Firefox 128 or newer, and
+  `data_collection_permissions` (the built-in data-collection disclosure that
+  addons.mozilla.org requires of new add-ons) needs Firefox 140 or newer, hence
+  the minimum version of 140.
 - Firefox can show host access to `localhost` as something to allow on the
   extension's **Permissions** tab in `about:addons`. If it isn't allowed, the
   extension still works with PhishNet 2.4.0+ through CORS.
