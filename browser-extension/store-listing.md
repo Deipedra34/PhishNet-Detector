@@ -120,3 +120,24 @@ The manifest declares `browsingActivity` under
 shows it at install, and AMO lists it on the add-on page. Nothing needs to be typed in
 for it. If AMO asks whether the add-on uses remote code or needs its source code
 reviewed: it does neither. The package is the unminified source, with no build step.
+
+## Test instructions for reviewers
+
+Both stores have a field for notes to the reviewer. The extension needs a running
+PhishNet server, so give them one way to get it:
+
+```text
+This extension needs a PhishNet Detector server, which is open source:
+https://github.com/Deipedra34/PhishNet-Detector
+
+1. Start one with Docker:
+   docker run --rm -p 8080:8080 ghcr.io/deipedra34/phishnet-detector serve --port 8080
+   It prints an API key on first start.
+2. Open the extension's options, paste the key into "API key", click "Test connection",
+   then "Save". The default address, http://localhost:8080, is already filled in.
+3. Open any web page and click the PhishNet toolbar icon. The popup shows the risk
+   level, score, and reasons.
+
+Without a server, the popup shows "Can't reach PhishNet API at http://localhost:8080",
+which is the expected message.
+```
