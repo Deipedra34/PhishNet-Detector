@@ -34,3 +34,19 @@ the developer accounts, uploading, filling in the forms, and submitting for revi
    (it has to be live on `main` before you submit).
 4. Keep [store-listing.md](store-listing.md) open: the dashboards ask for its
    sections one by one.
+
+## Chrome Web Store
+
+### 1. Register as a developer (once)
+
+1. Go to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
+   and sign in with the Google account that will own the extension. Consider a
+   dedicated account: the owner can't easily be changed later.
+2. Accept the developer agreement and pay the **one-time US$5 registration fee**.
+3. Fill in the account: publisher name (shown on the listing), and a contact email,
+   which must be verified before you can publish.
+4. Declare whether you are a **trader** under EU rules. For a free, non-commercial
+   open-source project this is usually "non-trader"; traders have to publish contact
+   and address details.
+5. Make sure the Google account has **2-Step Verification** turned on; publishing
+   requires it.
