@@ -32,6 +32,15 @@ if ! printf '%s\n' "$VERSION" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|
   exit 1
 fi
 
+fail() {
+  echo "build.sh: $*" >&2
+  exit 1
+}
+
+for file in $FILES; do
+  [ -f "$file" ] || fail "missing $file"
+done
+
 OUT_DIR=dist
 ZIP="$OUT_DIR/phishnet-extension-v$VERSION.zip"
 
