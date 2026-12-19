@@ -50,3 +50,11 @@ the developer accounts, uploading, filling in the forms, and submitting for revi
    and address details.
 5. Make sure the Google account has **2-Step Verification** turned on; publishing
    requires it.
+
+### 2. Upload the package
+
+1. In the dashboard, click **New item** and upload
+   `phishnet-extension-v<version>.zip`.
+2. The dashboard reads the name, summary (the manifest `description`), version, and
+   icons from the zip. If it reports a manifest error, fix it, rebuild, and upload
+   again.
