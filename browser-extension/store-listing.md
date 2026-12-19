@@ -25,3 +25,30 @@ the listing.
 > One-click phishing check for the page you're on, scored by your own self-hosted PhishNet Detector server. Shows the risk level, a 0-100 score, and the reasons. No tracking: the page address goes only to the server you configure.
 
 (228 characters.)
+
+## Full description
+
+For both stores. Plain text, so it can be pasted as is (AMO also accepts it).
+
+```text
+PhishNet Detector checks the page you're on for signs of phishing, using your own PhishNet Detector server, and shows the result in a toolbar popup.
+
+Click the PhishNet icon on any web page to see:
+• the risk level (LOW, MEDIUM, or HIGH) and a 0-100 score
+• a short recommendation on what to do
+• the domain's age, when your server looked it up
+• the signals behind the score, such as look-alike brand names, open-redirect links, raw IP addresses, missing or invalid TLS certificates, and newly registered domains
+
+HOW IT WORKS
+The extension is the browser front end for PhishNet Detector, an open-source phishing detection tool you run yourself (https://github.com/Deipedra34/PhishNet-Detector). Start its REST API with "phishnet serve" or the Docker image, paste the API key it prints into the extension's settings, and you're ready. By default the extension talks to http://localhost:8080. You can point it at any other address, such as a server on your network or behind a reverse proxy.
+
+YOUR DATA STAYS WITH YOU
+• Pages are checked only when you click the icon. Nothing runs in the background, and the extension doesn't watch your browsing.
+• When you click, the address of that one page is sent to the PhishNet server you configured, and nowhere else.
+• No analytics, no tracking, no ads, and no data sent to the developer or any third party.
+• The extension stores only its settings (server address, API key, language) in your browser. Any scan history is kept by your own PhishNet server, which you control.
+
+Requires a running PhishNet Detector server (version 2.9.0 or newer recommended). English and Turkish.
+
+Privacy policy: https://github.com/Deipedra34/PhishNet-Detector/blob/main/browser-extension/PRIVACY.md
+```
