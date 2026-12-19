@@ -1,7 +1,7 @@
 # Store listing copy
 
 Text and answers to paste into the Chrome Web Store and addons.mozilla.org (AMO)
-dashboards. PUBLISHING.md says where each part goes.
+dashboards. [PUBLISHING.md](PUBLISHING.md) says where each part goes.
 
 ## Name
 

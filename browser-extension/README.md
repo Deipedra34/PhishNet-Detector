@@ -81,7 +81,9 @@ You'll paste it into the extension's settings in step 3. Missed it? It's in
 
 ## 2. Load the extension
 
-The extension isn't published to the browser stores; load it from this folder.
+The extension isn't in the browser stores yet; load it from this folder.
+([PUBLISHING.md](PUBLISHING.md) describes how to publish it to the Chrome
+Web Store and Firefox Add-ons.)
 
 ### Chrome, Edge, and other Chromium browsers
 
@@ -237,7 +239,7 @@ zipping it checks that:
 
 The zip is reproducible: the same source always gives the same bytes, so the
 SHA-256 it prints identifies a build. Needs only `sh` and `zip`. `dist/` is
-ignored by git.
+ignored by git. [PUBLISHING.md](PUBLISHING.md) covers what to do with the zip.
 
 ## Files
 
@@ -252,4 +254,7 @@ styles.css         shared dark theme
 icons/             icon.svg (source) and its 16/32/48/64/96/128 px PNG renders
 store-assets/      store listing images (not part of the packaged extension)
 build.sh           packages the extension for the stores
+store-listing.md   store listing text and privacy answers
+PRIVACY.md         privacy policy, as published in the stores
+PUBLISHING.md      how to publish to the Chrome Web Store and Firefox Add-ons
 ```
