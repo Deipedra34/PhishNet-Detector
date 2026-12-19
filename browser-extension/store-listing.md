@@ -96,3 +96,19 @@ PRIVACY.md.
 | `storage` | Saves the extension's settings (the PhishNet server address, its API key, and the interface language) in local extension storage. |
 | Host permissions | `http://localhost/*` and `http://127.0.0.1/*` let the extension call a PhishNet server running on the user's own computer, the default setup. The optional `http://*/*` and `https://*/*` are not granted at install: when the user saves a server address on another host, the browser asks for access to that single host. The pattern can't be narrower because the address of each user's server isn't known in advance. |
 | Remote code | No, I am not using remote code. All JavaScript is in the package. |
+
+**Data usage**
+
+- Tick **Web history**: the address of the page the user checks is sent to the
+  user's own PhishNet server.
+- Tick **Authentication information**: the user's API key for their own server is
+  stored locally and sent to that server with each check. It's not collected by the
+  developer, but ticking it is the transparent choice because it leaves the device.
+- Leave the other categories unticked.
+- Certify all three statements: data isn't sold to third parties, isn't used or
+  transferred for purposes unrelated to the single purpose, and isn't used to
+  determine creditworthiness or for lending.
+
+**Privacy policy URL**
+
+https://github.com/Deipedra34/PhishNet-Detector/blob/main/browser-extension/PRIVACY.md
