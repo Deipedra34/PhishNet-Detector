@@ -141,3 +141,11 @@ https://github.com/Deipedra34/PhishNet-Detector
 Without a server, the popup shows "Can't reach PhishNet API at http://localhost:8080",
 which is the expected message.
 ```
+
+## Screenshots
+
+In `store-assets/screenshots/`, 1280x800, in this order:
+
+1. `1-popup-high-risk-1280x800.png`: "A HIGH risk result, with the reasons behind the score"
+2. `2-popup-low-risk-1280x800.png`: "A LOW risk result for a long-established domain"
+3. `3-settings-1280x800.png`: "Point the extension at your own PhishNet server and test the connection"
