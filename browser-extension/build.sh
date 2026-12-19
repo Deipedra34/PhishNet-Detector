@@ -45,6 +45,18 @@ for ref in $(grep -oE '"[A-Za-z0-9_./-]+\.(html|png|js|css)"' manifest.json | tr
   esac
 done
 
+# A JSON syntax error only shows up when the store (or the browser) loads the package.
+if command -v python3 >/dev/null 2>&1; then
+  for file in $FILES; do
+    case "$file" in
+      *.json) python3 -c 'import json, sys; json.load(open(sys.argv[1], encoding="utf-8"))' "$file" 2>/dev/null \
+                || fail "$file is not valid JSON" ;;
+    esac
+  done
+else
+  echo "build.sh: python3 not found, skipping the JSON checks" >&2
+fi
+
 OUT_DIR=dist
 ZIP="$OUT_DIR/phishnet-extension-v$VERSION.zip"
 
