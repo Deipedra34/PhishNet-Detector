@@ -146,3 +146,12 @@ AMO lists the data collection the manifest declares (`browsingActivity`) on its 
 there's nothing to fill in for it. After submitting, add the screenshots from
 `store-assets/screenshots/` on the listing's **Images** page (the icon comes from the
 package), and a Turkish translation from the *Turkish listing* section if you like.
+
+### 4. Review
+
+Every listed add-on gets an automated review when it's uploaded. It's usually
+published within hours to a day, and can also be picked for a manual review before
+or after publication. New add-ons, especially ones that send data off the device,
+can take a few days and sometimes longer. Reviewers may ask questions by email:
+reply in the Developer Hub. An AMO rejection says which policy was hit; upload a
+fixed version to the same listing.
