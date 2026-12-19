@@ -53,6 +53,22 @@ if command -v python3 >/dev/null 2>&1; then
                 || fail "$file is not valid JSON" ;;
     esac
   done
+  # Every language needs every message, or the stores show a raw key such as __MSG_extName__.
+  python3 - _locales/*/messages.json <<'PY' || fail "the _locales messages.json files don't have the same keys"
+import json, sys
+paths = sys.argv[1:]
+keys = {path: set(json.load(open(path, encoding="utf-8"))) for path in paths}
+reference = keys[paths[0]]
+ok = True
+for path in paths[1:]:
+    for key in sorted(reference - keys[path]):
+        print(f"build.sh: {path} is missing {key}", file=sys.stderr)
+        ok = False
+    for key in sorted(keys[path] - reference):
+        print(f"build.sh: {path} has {key}, which {paths[0]} lacks", file=sys.stderr)
+        ok = False
+sys.exit(0 if ok else 1)
+PY
 else
   echo "build.sh: python3 not found, skipping the JSON checks" >&2
 fi
