@@ -177,3 +177,10 @@ reviews usually take a few business days, up to about a week.
 
 Each store refuses a version number it has already seen, so every upload needs a
 new version.
+
+## After the first approval
+
+- Add the store links to `browser-extension/README.md` (*Load the extension*) and
+  to the main README's *Browser extension* section, so users can install from the
+  stores instead of loading the folder by hand.
+- Optionally add the store badges to the main README.
