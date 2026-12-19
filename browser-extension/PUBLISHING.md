@@ -58,3 +58,18 @@ the developer accounts, uploading, filling in the forms, and submitting for revi
 2. The dashboard reads the name, summary (the manifest `description`), version, and
    icons from the zip. If it reports a manifest error, fix it, rebuild, and upload
    again.
+
+### 3. Store listing tab
+
+From [store-listing.md](store-listing.md):
+
+- **Description**: the *Full description* block.
+- **Category**: Privacy & Security. **Language**: English. To add Turkish, use the
+  *Turkish listing* section (the Turkish summary comes from the package).
+- **Store icon**: `store-assets/chrome/store-icon-128.png`.
+- **Screenshots**: the three files in `store-assets/screenshots/`, in order.
+- **Small promo tile**: `store-assets/chrome/small-promo-440x280.png`.
+- **Marquee promo tile**: `store-assets/chrome/marquee-1400x560.png`.
+  `large-promo-920x680.png` is there too in case your dashboard still has that field.
+- **Official URL / homepage**: https://github.com/Deipedra34/PhishNet-Detector
+- **Support URL**: https://github.com/Deipedra34/PhishNet-Detector/issues
