@@ -115,3 +115,14 @@ A rejection email says which policy was hit; fix it, rebuild, and resubmit.
    asked, and fill in your developer profile (display name, optional homepage).
 3. Turn on two-step authentication for the Mozilla account. AMO requires it for
    submitting add-ons.
+
+### 2. Upload the package
+
+1. Click **Submit a New Add-on**.
+2. Choose **On this site** (a listed add-on, published on addons.mozilla.org).
+3. Upload the same `phishnet-extension-v<version>.zip`. AMO validates it right away.
+   Warnings are fine to read through; errors have to be fixed first.
+4. **Compatible platforms**: Firefox for desktop. Leave Android unticked: the
+   extension hasn't been tested there, and the manifest sets no Android minimum version.
+5. **Source code**: answer **No**. The package is the unminified source, with no
+   build step, so AMO doesn't need separate sources.
