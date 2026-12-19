@@ -87,3 +87,12 @@ PRIVACY.md.
 **Single purpose**
 
 > Checks the web page in the current tab for phishing by sending its address to the user's own PhishNet Detector server, and shows the risk score it returns.
+
+**Permission justifications**
+
+| Field | Justification |
+| --- | --- |
+| `activeTab` | Reads the address of the current tab when the user clicks the toolbar icon, so that page can be checked. Gives no access to other tabs or to page content. |
+| `storage` | Saves the extension's settings (the PhishNet server address, its API key, and the interface language) in local extension storage. |
+| Host permissions | `http://localhost/*` and `http://127.0.0.1/*` let the extension call a PhishNet server running on the user's own computer, the default setup. The optional `http://*/*` and `https://*/*` are not granted at install: when the user saves a server address on another host, the browser asks for access to that single host. The pattern can't be narrower because the address of each user's server isn't known in advance. |
+| Remote code | No, I am not using remote code. All JavaScript is in the package. |
