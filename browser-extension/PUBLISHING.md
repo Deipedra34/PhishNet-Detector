@@ -104,3 +104,14 @@ From the *Chrome Web Store: Privacy practices tab* section of store-listing.md:
 up to a few weeks. If it's still pending after three weeks, contact Chrome Web Store
 developer support. Promotional images are reviewed separately, usually within a week.
 A rejection email says which policy was hit; fix it, rebuild, and resubmit.
+
+## Firefox Add-ons (AMO)
+
+### 1. Create a developer account (once, free)
+
+1. Go to the [Add-on Developer Hub](https://addons.mozilla.org/developers/) and sign
+   in with a Mozilla account (create one if needed; it's free).
+2. Accept the **Firefox Add-on Distribution Agreement** and the review policies when
+   asked, and fill in your developer profile (display name, optional homepage).
+3. Turn on two-step authentication for the Mozilla account. AMO requires it for
+   submitting add-ons.
