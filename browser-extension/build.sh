@@ -1,14 +1,46 @@
 #!/bin/sh
-# Packages the extension into a store-ready zip: dist/phishnet-extension-v<version>.zip,
+# Packages the extension into a store-ready zip, phishnet-extension-v<version>.zip,
 # with manifest.json at the root of the archive, as both the Chrome Web Store and
 # addons.mozilla.org expect. The same zip is uploaded to both stores.
 #
-# Usage: ./build.sh    (from any directory)
+# Usage: ./build.sh [--out DIR]
+#
+#   --out DIR   where to write the zip (default: dist/ next to this script). A relative
+#               DIR is taken from the directory you run the script in.
 #
 # Only the files the extension needs at runtime are packaged; docs, store assets,
 # icon sources, and this script are left out.
 
 set -eu
+
+usage() {
+  sed -n 's/^# \{0,1\}//; 2,12p' "$0"
+}
+
+OUT_DIR=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --out)
+      [ $# -ge 2 ] || { echo "build.sh: --out needs a directory" >&2; exit 2; }
+      OUT_DIR=$2
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "build.sh: unknown option $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
+case "$OUT_DIR" in
+  "") ;;
+  /*) ;;
+  *) OUT_DIR="$(pwd)/$OUT_DIR" ;;
+esac
 
 cd "$(dirname "$0")"
 
@@ -87,7 +119,7 @@ else
   echo "build.sh: python3 not found, skipping the JSON checks" >&2
 fi
 
-OUT_DIR=dist
+[ -n "$OUT_DIR" ] || OUT_DIR=dist
 ZIP="$OUT_DIR/phishnet-extension-v$VERSION.zip"
 
 mkdir -p "$OUT_DIR"
@@ -102,7 +134,10 @@ for file in $FILES; do
   cp "$file" "$STAGE/$file"
   TZ=UTC touch -t 202001010000 "$STAGE/$file"
 done
-ABS_ZIP="$(pwd)/$ZIP"
+case "$ZIP" in
+  /*) ABS_ZIP=$ZIP ;;
+  *) ABS_ZIP="$(pwd)/$ZIP" ;;
+esac
 # shellcheck disable=SC2086 # FILES is a whitespace-separated list on purpose
 (cd "$STAGE" && TZ=UTC zip -q -X -D "$ABS_ZIP" $FILES)
 
