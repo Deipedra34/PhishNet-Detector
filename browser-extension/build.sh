@@ -69,6 +69,20 @@ for path in paths[1:]:
         ok = False
 sys.exit(0 if ok else 1)
 PY
+  # The Chrome Web Store rejects a name over 75 characters or a description over 132.
+  python3 - _locales/*/messages.json <<'PY' || fail "a localized name or description is too long for the stores"
+import json, sys
+limits = {"extName": 75, "extDescription": 132}
+ok = True
+for path in sys.argv[1:]:
+    messages = json.load(open(path, encoding="utf-8"))
+    for key, limit in limits.items():
+        text = messages.get(key, {}).get("message", "")
+        if len(text) > limit:
+            print(f"build.sh: {key} in {path} is {len(text)} characters, over {limit}", file=sys.stderr)
+            ok = False
+sys.exit(0 if ok else 1)
+PY
 else
   echo "build.sh: python3 not found, skipping the JSON checks" >&2
 fi
