@@ -149,3 +149,14 @@ In `store-assets/screenshots/`, 1280x800, in this order:
 1. `1-popup-high-risk-1280x800.png`: "A HIGH risk result, with the reasons behind the score"
 2. `2-popup-low-risk-1280x800.png`: "A LOW risk result for a long-established domain"
 3. `3-settings-1280x800.png`: "Point the extension at your own PhishNet server and test the connection"
+
+## Promotional images (Chrome Web Store)
+
+In `store-assets/chrome/`:
+
+| File | Size | Dashboard field |
+| --- | --- | --- |
+| `store-icon-128.png` | 128x128 | Store icon |
+| `small-promo-440x280.png` | 440x280 | Small promo tile |
+| `marquee-1400x560.png` | 1400x560 | Marquee promo tile |
+| `large-promo-920x680.png` | 920x680 | Large promo tile, if your dashboard still offers it |
