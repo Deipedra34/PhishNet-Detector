@@ -147,7 +147,11 @@ class QueueWorkerResourceTest {
         // No worker or helper threads outlive the run.
         Set<String> leftover = liveThreadNames();
         leftover.removeAll(threadsBefore);
-        leftover.removeIf(name -> name.startsWith("Common-Cleaner") || name.startsWith("Attach"));
+        // JDK-wide helper threads that aren't the worker's. "process reaper" is started the
+        // first time the JVM runs a child process; loading the SQLite driver can do that, so
+        // it appears here when this is the first test class to touch the history database.
+        leftover.removeIf(name -> name.startsWith("Common-Cleaner") || name.startsWith("Attach")
+                || name.equals("process reaper"));
         assertTrue(leftover.isEmpty(), "threads left running: " + leftover);
 
         // File handles (Linux/macOS; the JDK can't count them on Windows) and retained heap
