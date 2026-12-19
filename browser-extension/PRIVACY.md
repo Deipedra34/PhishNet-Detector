@@ -43,3 +43,12 @@ The extension makes no other network requests. Specifically:
 - no analytics, telemetry, crash reporting, or usage statistics
 - no advertising or tracking of any kind
 - no requests to the developer, to the browser stores, or to any third-party service
+
+## What the extension stores
+
+Only its settings: the API address, the API key, and the language choice. They are kept
+in the browser's local extension storage (`storage.local`) on your device and are not
+synced to other devices or sent anywhere except as described above.
+
+The extension keeps **no scan history and no record of the pages you check**. Each
+result is shown in the popup and discarded when the popup closes.
