@@ -171,6 +171,31 @@ too, so it's worth adding. The Chrome Web Store summary comes from
 
 > Bulunduğunuz sayfayı tek tıkla, kendi kurduğunuz PhishNet Detector sunucusuyla oltalama (phishing) açısından kontrol eder. Risk seviyesini, 0-100 puanı ve nedenlerini gösterir. İzleme yok: sayfa adresi yalnızca ayarladığınız sunucuya gider.
 
+**Full description**
+
+```text
+PhishNet Detector, bulunduğunuz sayfayı kendi PhishNet Detector sunucunuzla oltalama (phishing) belirtilerine karşı kontrol eder ve sonucu araç çubuğundaki pencerede gösterir.
+
+Herhangi bir web sayfasında PhishNet simgesine tıklayın ve şunları görün:
+• risk seviyesi (DÜŞÜK, ORTA veya YÜKSEK) ve 0-100 arası puan
+• ne yapmanız gerektiğine dair kısa bir öneri
+• sunucunuz sorguladıysa alan adının yaşı
+• puanın nedenleri: marka adlarını taklit eden alan adları, açık yönlendirme bağlantıları, ham IP adresleri, eksik veya geçersiz TLS sertifikaları, yeni kaydedilmiş alan adları gibi
+
+NASIL ÇALIŞIR
+Eklenti, kendi çalıştırdığınız açık kaynaklı oltalama tespit aracı PhishNet Detector'ın tarayıcı arayüzüdür (https://github.com/Deipedra34/PhishNet-Detector). REST API'sini "phishnet serve" komutuyla ya da Docker imajıyla başlatın, yazdırdığı API anahtarını eklentinin ayarlarına yapıştırın; hepsi bu. Eklenti varsayılan olarak http://localhost:8080 adresine bağlanır. Ağınızdaki bir sunucu ya da ters vekil (reverse proxy) arkasındaki bir adres gibi başka bir adres de girebilirsiniz.
+
+VERİLERİNİZ SİZDE KALIR
+• Sayfalar yalnızca simgeye tıkladığınızda kontrol edilir. Arka planda hiçbir şey çalışmaz, eklenti gezintinizi izlemez.
+• Tıkladığınızda yalnızca o sayfanın adresi, ayarladığınız PhishNet sunucusuna gönderilir; başka hiçbir yere gitmez.
+• Analitik, izleme ve reklam yoktur; geliştiriciye ya da üçüncü taraflara veri gönderilmez.
+• Eklenti tarayıcınızda yalnızca ayarlarını (sunucu adresi, API anahtarı, dil) saklar. Tarama geçmişi varsa, sizin kontrol ettiğiniz PhishNet sunucusunda tutulur.
+
+Çalışan bir PhishNet Detector sunucusu gerektirir (2.9.0 veya daha yeni bir sürüm önerilir). Türkçe ve İngilizce.
+
+Gizlilik politikası: https://github.com/Deipedra34/PhishNet-Detector/blob/main/browser-extension/PRIVACY.md
+```
+
 ## Links
 
 - Homepage / website: https://github.com/Deipedra34/PhishNet-Detector
