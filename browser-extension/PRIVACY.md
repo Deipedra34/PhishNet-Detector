@@ -87,3 +87,20 @@ purpose other than the phishing check you ask for.
   **Save**. **Reset to default** puts the API address back to `http://localhost:8080`.
 - Scan history kept by your PhishNet server is deleted on that server (for example by
   removing its history database file).
+
+## Children
+
+The extension is a security tool for general audiences. It collects no personal
+information from anyone, including children.
+
+## Changes to this policy
+
+Changes are made in this file, and its history is public in the repository. The
+effective date above is updated when the policy changes. A change that affects what
+data is sent or where would come with a new extension version and be described in the
+[changelog](https://github.com/Deipedra34/PhishNet-Detector/blob/main/CHANGELOG.md).
+
+## Contact
+
+Questions about this policy: open an issue at
+https://github.com/Deipedra34/PhishNet-Detector/issues.
