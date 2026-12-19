@@ -112,3 +112,11 @@ PRIVACY.md.
 **Privacy policy URL**
 
 https://github.com/Deipedra34/PhishNet-Detector/blob/main/browser-extension/PRIVACY.md
+
+## AMO: data collection
+
+The manifest declares `browsingActivity` under
+`browser_specific_settings.gecko.data_collection_permissions` as required: Firefox
+shows it at install, and AMO lists it on the add-on page. Nothing needs to be typed in
+for it. If AMO asks whether the add-on uses remote code or needs its source code
+reviewed: it does neither. The package is the unminified source, with no build step.
