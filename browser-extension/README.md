@@ -43,6 +43,9 @@ the PhishNet server records each scan in its
 [scan history database](../README.md#scan-history) like any other API scan;
 start it with `--no-history-db` if you don't want that.
 
+The full privacy policy, as published in the browser stores, is in
+[PRIVACY.md](PRIVACY.md).
+
 ## 1. Start the PhishNet API
 
 From the project root (see the main README's

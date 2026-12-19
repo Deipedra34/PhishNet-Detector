@@ -80,7 +80,7 @@ that server yourself, and by default it's `http://localhost:8080` on your own co
 The extension makes no other network requests. It has no analytics, crash reporting,
 or telemetry, and it sends nothing to the developer or any third party. It keeps only
 its settings in the browser's local extension storage. The full policy is in
-PRIVACY.md.
+[PRIVACY.md](PRIVACY.md).
 
 ## Chrome Web Store: Privacy practices tab
 
