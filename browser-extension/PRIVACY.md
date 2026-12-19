@@ -78,3 +78,12 @@ not by the extension.
 The developer collects no data from the extension, so there is nothing to share, sell,
 or transfer. Data is never used for advertising, profiling, creditworthiness, or any
 purpose other than the phishing check you ask for.
+
+## Removing your data
+
+- To delete all stored settings, remove the extension: the browser deletes its storage
+  on uninstall.
+- To delete just the API key, clear the **API key** box in the options and click
+  **Save**. **Reset to default** puts the API address back to `http://localhost:8080`.
+- Scan history kept by your PhishNet server is deleted on that server (for example by
+  removing its history database file).
