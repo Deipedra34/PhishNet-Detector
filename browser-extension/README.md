@@ -221,5 +221,6 @@ options.html/.css/.js settings page: API address, API key, language, test connec
 lib/api.js         shared: browser/chrome shim, settings storage, API calls and error messages
 lib/i18n.js        shared: picks the language and translates the pages
 styles.css         shared dark theme
-icons/             icon.svg (source) and its 16/32/48/128 px PNG renders
+icons/             icon.svg (source) and its 16/32/48/64/96/128 px PNG renders
+store-assets/      store listing images (not part of the packaged extension)
 ```
