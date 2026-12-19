@@ -84,3 +84,23 @@ From the *Chrome Web Store: Privacy practices tab* section of store-listing.md:
 - **Data usage**: tick *Web history* and *Authentication information*, leave the
   rest unticked, and certify the three statements
 - **Privacy policy URL**: the PRIVACY.md link above
+
+### 5. Distribution tab
+
+- **Payments**: free.
+- **Visibility**: *Public*. Choose *Unlisted* for a soft launch: installable by
+  link, but not shown in search.
+- **Regions**: all regions.
+
+### 6. Submit
+
+1. Click **Submit for review**. Paste the *Test instructions for reviewers* block
+   into the test instructions field if the dashboard asks for it (it's on the
+   Privacy tab or shown at submission, depending on the dashboard version).
+2. You can choose to publish automatically once approved, or to publish by hand
+   afterwards.
+
+**Review time:** most extensions are reviewed within a few days, but it can take
+up to a few weeks. If it's still pending after three weeks, contact Chrome Web Store
+developer support. Promotional images are reviewed separately, usually within a week.
+A rejection email says which policy was hit; fix it, rebuild, and resubmit.
