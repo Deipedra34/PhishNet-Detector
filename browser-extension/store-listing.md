@@ -52,3 +52,13 @@ Requires a running PhishNet Detector server (version 2.9.0 or newer recommended)
 
 Privacy policy: https://github.com/Deipedra34/PhishNet-Detector/blob/main/browser-extension/PRIVACY.md
 ```
+
+## Features
+
+- One-click check of the current page, scored 0-100 with a LOW / MEDIUM / HIGH level
+- Explains the score: the matched signals with their evidence, and the domain's age
+- Works with your own self-hosted PhishNet Detector API, local or remote
+- API key support, with a built-in connection test
+- No background activity, no tracking, no third-party services
+- English and Turkish, following the browser's language or picked in settings
+- One code base for Chrome, Edge, and Firefox (Manifest V3)
