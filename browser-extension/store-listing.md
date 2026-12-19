@@ -62,3 +62,9 @@ Privacy policy: https://github.com/Deipedra34/PhishNet-Detector/blob/main/browse
 - No background activity, no tracking, no third-party services
 - English and Turkish, following the browser's language or picked in settings
 - One code base for Chrome, Edge, and Firefox (Manifest V3)
+
+## Category
+
+- Chrome Web Store: **Privacy & Security** (the store's category for phishing
+  protection). Second choice: Tools.
+- AMO: **Privacy & Security**.
