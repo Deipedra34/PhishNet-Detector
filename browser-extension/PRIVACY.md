@@ -25,3 +25,21 @@ The extension does **not** read page content, form fields, passwords, cookies, y
 browsing history, bookmarks, or other tabs. It has no content script and no background
 script, so it does nothing while you browse; it only runs while its popup or options
 page is open.
+
+## Where the data goes
+
+When you click the icon, the extension sends one request to the **PhishNet Detector API
+address set in its options**: a `POST /api/scan/url` with the page address, your API key
+in the `X-API-Key` header, and your language in the `Accept-Language` header. **Test
+connection** in the options calls `GET /api/health` and `GET /api/auth/check` on the
+same address. No cookies or other browser credentials are sent with these requests.
+
+That server is software you run yourself: by default `http://localhost:8080` on your
+own computer, or any other address you enter. It is not operated by the developer of
+the extension, and the developer has no access to it or to anything sent to it.
+
+The extension makes no other network requests. Specifically:
+
+- no analytics, telemetry, crash reporting, or usage statistics
+- no advertising or tracking of any kind
+- no requests to the developer, to the browser stores, or to any third-party service
