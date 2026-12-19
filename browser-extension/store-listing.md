@@ -161,6 +161,16 @@ In `store-assets/chrome/`:
 | `marquee-1400x560.png` | 1400x560 | Marquee promo tile |
 | `large-promo-920x680.png` | 920x680 | Large promo tile, if your dashboard still offers it |
 
+## Turkish listing (Türkçe)
+
+Both stores let you add a translated listing. The extension's interface is in Turkish
+too, so it's worth adding. The Chrome Web Store summary comes from
+`_locales/tr/messages.json`; the rest goes into the Turkish listing fields.
+
+**AMO summary** (at most 250 characters)
+
+> Bulunduğunuz sayfayı tek tıkla, kendi kurduğunuz PhishNet Detector sunucusuyla oltalama (phishing) açısından kontrol eder. Risk seviyesini, 0-100 puanı ve nedenlerini gösterir. İzleme yok: sayfa adresi yalnızca ayarladığınız sunucuya gider.
+
 ## Links
 
 - Homepage / website: https://github.com/Deipedra34/PhishNet-Detector
