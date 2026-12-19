@@ -68,3 +68,16 @@ Privacy policy: https://github.com/Deipedra34/PhishNet-Detector/blob/main/browse
 - Chrome Web Store: **Privacy & Security** (the store's category for phishing
   protection). Second choice: Tools.
 - AMO: **Privacy & Security**.
+
+## Data flow disclosure
+
+Use this wherever a store asks what the extension does with data.
+
+The extension processes one piece of browsing data: the address (URL) of the tab you
+click the PhishNet icon on. It sends that address, with your API key in the
+`X-API-Key` header, to the PhishNet Detector API address set in its options. You run
+that server yourself, and by default it's `http://localhost:8080` on your own computer.
+The extension makes no other network requests. It has no analytics, crash reporting,
+or telemetry, and it sends nothing to the developer or any third party. It keeps only
+its settings in the browser's local extension storage. The full policy is in
+PRIVACY.md.
