@@ -155,3 +155,10 @@ or after publication. New add-ons, especially ones that send data off the device
 can take a few days and sometimes longer. Reviewers may ask questions by email:
 reply in the Developer Hub. An AMO rejection says which policy was hit; upload a
 fixed version to the same listing.
+
+## Microsoft Edge Add-ons (optional)
+
+The same zip works for Edge. Registering in [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/)
+is free. Create a new extension, upload the zip, and fill in the listing from
+store-listing.md (Edge's category for this is also *Privacy & Security*). Edge
+reviews usually take a few business days, up to about a week.
