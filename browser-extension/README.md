@@ -214,6 +214,31 @@ One manifest works in both. The browser-specific bits:
 
 **Settings → Test connection** is the quickest way to check the address and the key.
 
+## Packaging for the browser stores
+
+`build.sh` makes the zip that's uploaded to the Chrome Web Store and to
+addons.mozilla.org - the same file for both:
+
+```bash
+browser-extension/build.sh                 # -> browser-extension/dist/phishnet-extension-v<version>.zip
+browser-extension/build.sh --out /tmp/pkg  # somewhere else
+```
+
+It packages only what the browser loads (the manifest, pages, scripts, styles,
+locales, and PNG icons), with `manifest.json` at the root of the zip. Docs,
+store assets, `icons/icon.svg`, and the script itself are left out. Before
+zipping it checks that:
+
+- the manifest `version` is `MAJOR.MINOR.PATCH`
+- every packaged file exists, and every file the manifest names is packaged
+- the manifest and `_locales` files are valid JSON, every language has the same
+  messages, and the name and description fit the store limits (75 and 132
+  characters) - these checks need `python3` and are skipped without it
+
+The zip is reproducible: the same source always gives the same bytes, so the
+SHA-256 it prints identifies a build. Needs only `sh` and `zip`. `dist/` is
+ignored by git.
+
 ## Files
 
 ```
@@ -226,4 +251,5 @@ lib/i18n.js        shared: picks the language and translates the pages
 styles.css         shared dark theme
 icons/             icon.svg (source) and its 16/32/48/64/96/128 px PNG renders
 store-assets/      store listing images (not part of the packaged extension)
+build.sh           packages the extension for the stores
 ```
