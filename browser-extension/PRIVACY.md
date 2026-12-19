@@ -72,3 +72,9 @@ not by the extension.
 | `storage` | Keep the settings listed above on your device |
 | Host access to `localhost` and `127.0.0.1` | Reach a PhishNet server on your own computer |
 | Optional host access | Asked for one host at a time, only when you save a server address on another host |
+
+## Sharing and sale of data
+
+The developer collects no data from the extension, so there is nothing to share, sell,
+or transfer. Data is never used for advertising, profiling, creditworthiness, or any
+purpose other than the phishing check you ask for.
