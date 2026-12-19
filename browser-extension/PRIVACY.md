@@ -52,3 +52,14 @@ synced to other devices or sent anywhere except as described above.
 
 The extension keeps **no scan history and no record of the pages you check**. Each
 result is shown in the popup and discarded when the popup closes.
+
+## Your PhishNet server
+
+What happens to a page address after it reaches your server depends on how you run
+PhishNet Detector, which is under your control. By default, `phishnet serve` records
+each scan in its local scan history database on the machine it runs on; start it with
+`--no-history-db` to turn that off. See the
+[project README](https://github.com/Deipedra34/PhishNet-Detector#scan-history) for
+details. Depending on its configuration, the server may also look up the checked
+domain, for example with WHOIS or threat feeds; those lookups are made by your server,
+not by the extension.
