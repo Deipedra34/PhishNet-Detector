@@ -160,3 +160,9 @@ In `store-assets/chrome/`:
 | `small-promo-440x280.png` | 440x280 | Small promo tile |
 | `marquee-1400x560.png` | 1400x560 | Marquee promo tile |
 | `large-promo-920x680.png` | 920x680 | Large promo tile, if your dashboard still offers it |
+
+## Links
+
+- Homepage / website: https://github.com/Deipedra34/PhishNet-Detector
+- Support: https://github.com/Deipedra34/PhishNet-Detector/issues
+- Privacy policy: https://github.com/Deipedra34/PhishNet-Detector/blob/main/browser-extension/PRIVACY.md
