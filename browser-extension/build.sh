@@ -106,4 +106,14 @@ ABS_ZIP="$(pwd)/$ZIP"
 # shellcheck disable=SC2086 # FILES is a whitespace-separated list on purpose
 (cd "$STAGE" && TZ=UTC zip -q -X -D "$ABS_ZIP" $FILES)
 
+COUNT=$(echo $FILES | wc -w | tr -d ' ')
+SIZE=$(wc -c < "$ZIP" | tr -d ' ')
+if command -v sha256sum >/dev/null 2>&1; then
+  SHA=$(sha256sum "$ZIP" | cut -d ' ' -f 1)
+else
+  SHA=$(shasum -a 256 "$ZIP" | cut -d ' ' -f 1)
+fi
+
 echo "Built $ZIP"
+echo "  version $VERSION, $COUNT files, $SIZE bytes"
+echo "  sha256  $SHA"
