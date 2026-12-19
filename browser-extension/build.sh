@@ -21,24 +21,28 @@ lib/api.js lib/i18n.js
 _locales/en/messages.json _locales/tr/messages.json
 icons/icon-16.png icons/icon-32.png icons/icon-48.png icons/icon-64.png icons/icon-96.png icons/icon-128.png"
 
-VERSION=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' manifest.json | head -n 1)
-if [ -z "$VERSION" ]; then
-  echo "build.sh: no \"version\" in manifest.json" >&2
-  exit 1
-fi
-# The stores accept 1-4 dot-separated numbers; releases use plain MAJOR.MINOR.PATCH.
-if ! printf '%s\n' "$VERSION" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
-  echo "build.sh: manifest version \"$VERSION\" is not MAJOR.MINOR.PATCH" >&2
-  exit 1
-fi
-
 fail() {
   echo "build.sh: $*" >&2
   exit 1
 }
 
+VERSION=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' manifest.json | head -n 1)
+[ -n "$VERSION" ] || fail "no \"version\" in manifest.json"
+# The stores accept 1-4 dot-separated numbers; releases use plain MAJOR.MINOR.PATCH.
+if ! printf '%s\n' "$VERSION" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+  fail "manifest version \"$VERSION\" is not MAJOR.MINOR.PATCH"
+fi
+
 for file in $FILES; do
   [ -f "$file" ] || fail "missing $file"
+done
+
+# Every page and icon the manifest names has to be in the package, or the store rejects it.
+for ref in $(grep -oE '"[A-Za-z0-9_./-]+\.(html|png|js|css)"' manifest.json | tr -d '"' | sort -u); do
+  case " $(echo $FILES) " in
+    *" $ref "*) ;;
+    *) fail "manifest.json refers to $ref, which isn't in FILES" ;;
+  esac
 done
 
 OUT_DIR=dist
