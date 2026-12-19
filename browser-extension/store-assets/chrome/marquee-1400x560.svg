@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560">
+  <!-- Chrome Web Store marquee promo tile, 1400x560. Source of the PNG of the same name. -->
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#232a3d"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="560" fill="#0b0e17"/>
+  <rect width="1400" height="560" fill="url(#dots)"/>
+<g transform="translate(110,78) scale(1.17188)">
+    <rect width="128" height="128" rx="28" fill="#0b0e17" stroke="#262d40" stroke-width="2"/>
+    <g fill="none" stroke="#fb7185" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="18" width="84" height="58" rx="9"/>
+      <path d="M22,26 L64,56 L106,26"/>
+      <path d="M64,76 L64,96 C64,116 92,116 92,98"/>
+      <path d="M92,98 L83,106"/>
+    </g>
+  </g>  <text x="104" y="345" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" fill="#f2f4f8">Phish<tspan fill="#fb7185">Net</tspan></text>
+  <text x="112" y="398" text-anchor="start" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#8b93a7">Check any page for phishing with your own PhishNet server</text>
+  <rect x="112" y="434" width="230" height="54" rx="14" fill="none" stroke="#7a2e3a" stroke-width="2"/>
+  <text x="227" y="469.64" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#e7e9ee">One-click check</text>
+  <rect x="360" y="434" width="220" height="54" rx="14" fill="none" stroke="#7a2e3a" stroke-width="2"/>
+  <text x="470" y="469.64" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#e7e9ee">Self-hosted API</text>
+  <rect x="598" y="434" width="200" height="54" rx="14" fill="none" stroke="#7a2e3a" stroke-width="2"/>
+  <text x="698" y="469.64" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#e7e9ee">No tracking</text>
+  <g transform="translate(970,130) scale(1)">
+    <rect width="330" height="300" rx="18" fill="#141927" stroke="#262d40" stroke-width="2"/>
+    <rect x="28" y="30" width="150" height="40" rx="20" fill="#f87171"/>
+    <text x="103" y="57" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#10131c" letter-spacing="1">HIGH RISK</text>
+    <text x="302" y="62" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#f2f4f8">85<tspan font-size="20" font-weight="400" fill="#8b93a7"> / 100</tspan></text>
+    <rect x="28" y="92" width="274" height="10" rx="5" fill="#0b0e17"/>
+    <rect x="28" y="92" width="232.9" height="10" rx="5" fill="#f87171"/>
+    <rect x="28" y="140" width="12" height="12" rx="6" fill="#fb7185"/>
+    <rect x="54" y="140" width="203.36" height="12" rx="6" fill="#2b3348"/>
+    <rect x="54" y="160" width="91.512" height="8" rx="4" fill="#1f2536"/>
+    <rect x="28" y="190" width="12" height="12" rx="6" fill="#fb7185"/>
+    <rect x="54" y="190" width="163.68" height="12" rx="6" fill="#2b3348"/>
+    <rect x="54" y="210" width="73.656" height="8" rx="4" fill="#1f2536"/>
+    <rect x="28" y="240" width="12" height="12" rx="6" fill="#fb7185"/>
+    <rect x="54" y="240" width="183.52" height="12" rx="6" fill="#2b3348"/>
+    <rect x="54" y="260" width="82.584" height="8" rx="4" fill="#1f2536"/>
+  </g>
+</svg>

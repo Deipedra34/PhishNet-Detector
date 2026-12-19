@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" width="920" height="680">
+  <!-- Chrome Web Store large promo tile, 920x680. Source of the PNG of the same name. -->
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#232a3d"/>
+    </pattern>
+  </defs>
+  <rect width="920" height="680" fill="#0b0e17"/>
+  <rect width="920" height="680" fill="url(#dots)"/>
+<g transform="translate(396,70) scale(1)">
+    <rect width="128" height="128" rx="28" fill="#0b0e17" stroke="#262d40" stroke-width="2"/>
+    <g fill="none" stroke="#fb7185" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="22" y="18" width="84" height="58" rx="9"/>
+      <path d="M22,26 L64,56 L106,26"/>
+      <path d="M64,76 L64,96 C64,116 92,116 92,98"/>
+      <path d="M92,98 L83,106"/>
+    </g>
+  </g>  <text x="460" y="300" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="800" fill="#f2f4f8">Phish<tspan fill="#fb7185">Net</tspan></text>
+  <text x="460" y="352" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="400" fill="#8b93a7">Check any page for phishing with your own PhishNet server</text>
+  <g transform="translate(255,396) scale(0.82)">
+    <rect width="500" height="300" rx="18" fill="#141927" stroke="#262d40" stroke-width="2"/>
+    <rect x="28" y="30" width="150" height="40" rx="20" fill="#f87171"/>
+    <text x="103" y="57" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="800" fill="#10131c" letter-spacing="1">HIGH RISK</text>
+    <text x="472" y="62" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#f2f4f8">85<tspan font-size="20" font-weight="400" fill="#8b93a7"> / 100</tspan></text>
+    <rect x="28" y="92" width="444" height="10" rx="5" fill="#0b0e17"/>
+    <rect x="28" y="92" width="377.4" height="10" rx="5" fill="#f87171"/>
+    <rect x="28" y="140" width="12" height="12" rx="6" fill="#fb7185"/>
+    <rect x="54" y="140" width="342.76" height="12" rx="6" fill="#2b3348"/>
+    <rect x="54" y="160" width="154.242" height="8" rx="4" fill="#1f2536"/>
+    <rect x="28" y="190" width="12" height="12" rx="6" fill="#fb7185"/>
+    <rect x="54" y="190" width="275.88" height="12" rx="6" fill="#2b3348"/>
+    <rect x="54" y="210" width="124.146" height="8" rx="4" fill="#1f2536"/>
+    <rect x="28" y="240" width="12" height="12" rx="6" fill="#fb7185"/>
+    <rect x="54" y="240" width="309.32" height="12" rx="6" fill="#2b3348"/>
+    <rect x="54" y="260" width="139.194" height="8" rx="4" fill="#1f2536"/>
+  </g>
+</svg>
