@@ -272,4 +272,79 @@ class RiskScorerTest {
 
         assertEquals(20, result.score());
     }
+
+    // --- signals with their own weight (scoring plugins) ---------------------------
+
+    @Test
+    void aWeightedSignalAddsExactlyItsOwnWeight() {
+        RiskScorer scorer = new RiskScorer(configWithWeights(Map.of("plugin:Rule", 50, "suspiciousTld", 20), 30, 60));
+        RiskScore result = scorer.score(List.of(
+                new Signal("suspiciousTld", SignalCategory.URL, "tld"),
+                Signal.weighted("plugin:Rule", SignalCategory.PLUGIN, "custom", "", 7)));
+
+        assertEquals(27, result.score());
+        assertEquals(RiskLevel.LOW, result.level());
+    }
+
+    @Test
+    void aNegativeWeightedSignalLowersTheScoreButNotBelowZero() {
+        RiskScorer scorer = new RiskScorer(configWithWeights(Map.of("suspiciousTld", 20), 30, 60));
+        Signal tld = new Signal("suspiciousTld", SignalCategory.URL, "tld");
+
+        assertEquals(12, scorer.score(List.of(tld,
+                Signal.weighted("plugin:Allow", SignalCategory.PLUGIN, "trusted", "", -8))).score());
+        assertEquals(0, scorer.score(List.of(tld,
+                Signal.weighted("plugin:Allow", SignalCategory.PLUGIN, "trusted", "", -100))).score());
+    }
+
+    @Test
+    void extraSignalsAreListedAndCountedAfterTheDomainAgeSignal() {
+        RiskScorer scorer = new RiskScorer(configWithWeights(AGE_WEIGHTS, 30, 60));
+        DomainAgeResult age = DomainAgeResult.known("example.com", LocalDate.of(2026, 9, 1), 5, "whois.test");
+        Signal extra = Signal.weighted("plugin:Rule", SignalCategory.PLUGIN, "custom", "", 10);
+
+        RiskScore result = scorer.score(List.of(new Signal("suspiciousTld", SignalCategory.URL, "tld")), age,
+                List.of(extra));
+
+        assertEquals(60, result.score());
+        assertEquals(RiskLevel.HIGH, result.level());
+        assertEquals(List.of("suspiciousTld", "domainAgeNew", "plugin:Rule"), ids(result));
+    }
+
+    @Test
+    void extraSignalsStillGetTheEstablishedDomainAdjustment() {
+        RiskScorer scorer = new RiskScorer(configWithWeights(AGE_WEIGHTS, 30, 60));
+        DomainAgeResult age = DomainAgeResult.known("example.com", LocalDate.of(2000, 1, 1), 9000, "whois.test");
+
+        RiskScore result = scorer.score(List.of(), age,
+                List.of(Signal.weighted("plugin:Rule", SignalCategory.PLUGIN, "custom", "", 10)));
+
+        assertEquals(5, result.score());
+        assertEquals(List.of("plugin:Rule"), ids(result));
+    }
+
+    @Test
+    void withNoExtraSignalsTheResultMatchesTheTwoArgumentScore() {
+        RiskScorer scorer = new RiskScorer(configWithWeights(AGE_WEIGHTS, 30, 60));
+        List<Signal> signals = List.of(new Signal("suspiciousTld", SignalCategory.URL, "tld"));
+        for (long days : new long[] {5, 100, 9000}) {
+            DomainAgeResult age = DomainAgeResult.known("example.com", LocalDate.of(2000, 1, 1), days, "s");
+            RiskScore two = scorer.score(signals, age);
+            RiskScore three = scorer.score(signals, age, List.of());
+            assertEquals(two.score(), three.score());
+            assertEquals(two.signals(), three.signals());
+        }
+    }
+
+    @Test
+    void weightedSignalsAreNotEqualToUnweightedOnes() {
+        Signal plain = new Signal("plugin:Rule", SignalCategory.PLUGIN, "custom", "");
+        Signal weighted = Signal.weighted("plugin:Rule", SignalCategory.PLUGIN, "custom", "", 5);
+
+        assertFalse(plain.weight().isPresent());
+        assertEquals(5, weighted.weight().getAsInt());
+        assertFalse(plain.equals(weighted));
+        assertEquals(weighted, Signal.weighted("plugin:Rule", SignalCategory.PLUGIN, "custom", "", 5));
+        assertEquals(weighted.hashCode(), Signal.weighted("plugin:Rule", SignalCategory.PLUGIN, "custom", "", 5).hashCode());
+    }
 }
