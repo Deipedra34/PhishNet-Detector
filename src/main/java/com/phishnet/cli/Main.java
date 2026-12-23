@@ -44,6 +44,7 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -193,6 +194,26 @@ public final class Main implements Callable<Integer> {
         private String modelFile;
     }
 
+    // --- plugin options ---------------------------------------------------------
+
+    @ArgGroup(exclusive = false, multiplicity = "0..1", headingKey = "phishnet.group.no-plugins")
+    private PluginOptions pluginOptions = new PluginOptions();
+
+    private static final class PluginOptions {
+        @Option(names = "--no-plugins")
+        private boolean disabled;
+
+        @Option(names = "--plugins-dir", paramLabel = "<path>")
+        private String directory;
+
+        @Option(names = "--plugin-timeout", paramLabel = "<ms>")
+        private Integer timeoutMillis;
+    }
+
+    /** The range --plugin-timeout accepts, in milliseconds. */
+    static final int MIN_PLUGIN_TIMEOUT_MILLIS = 10;
+    static final int MAX_PLUGIN_TIMEOUT_MILLIS = 60_000;
+
     // -h/--help and -V/--version are handled automatically via mixinStandardHelpOptions.
 
     @Spec
@@ -273,6 +294,10 @@ public final class Main implements Callable<Integer> {
             return execute(FeedsCommand.commandLine(out, err, threatFeeds),
                     Arrays.copyOfRange(args, 1, args.length), out, err);
         }
+        // ...and for "plugins", which lists the installed scoring plugins.
+        if (args.length > 0 && args[0].equals(PLUGINS_COMMAND)) {
+            return execute(PluginsCommand.commandLine(out), Arrays.copyOfRange(args, 1, args.length), out, err);
+        }
         // ...and for "monitor", which watches a mailbox instead of scanning given input.
         if (args.length > 0 && args[0].equals(MONITOR_COMMAND)) {
             String[] monitorArgs = Arrays.copyOfRange(args, 1, args.length);
@@ -309,6 +334,9 @@ public final class Main implements Callable<Integer> {
 
     /** First argument that switches from a one-off scan to managing the threat intelligence feeds. */
     static final String FEEDS_COMMAND = "feeds";
+
+    /** First argument that switches from a one-off scan to listing the installed scoring plugins. */
+    static final String PLUGINS_COMMAND = "plugins";
 
     /** First argument that switches from a one-off scan to watching a mailbox for new mail. */
     static final String MONITOR_COMMAND = "monitor";
@@ -357,6 +385,14 @@ public final class Main implements Callable<Integer> {
                     batch.threads, 1, ParallelScanner.MAX_THREADS));
         }
         int threads = batch.threads != null ? batch.threads : ParallelScanner.defaultThreads();
+        if (pluginOptions.timeoutMillis != null && (pluginOptions.timeoutMillis < MIN_PLUGIN_TIMEOUT_MILLIS
+                || pluginOptions.timeoutMillis > MAX_PLUGIN_TIMEOUT_MILLIS)) {
+            throw new ParameterException(spec.commandLine(), Messages.text("cli.invalid.range", "--plugin-timeout",
+                    pluginOptions.timeoutMillis, MIN_PLUGIN_TIMEOUT_MILLIS, MAX_PLUGIN_TIMEOUT_MILLIS));
+        }
+        Duration pluginTimeout = pluginOptions.timeoutMillis != null
+                ? Duration.ofMillis(pluginOptions.timeoutMillis)
+                : PluginRunner.DEFAULT_TIMEOUT;
 
         PhishNetConfig config;
         try {
@@ -410,11 +446,12 @@ public final class Main implements Callable<Integer> {
                 : MlScorer.disabled();
 
         // Scoring plugins from the plugins directory. A plugin that can't be loaded is
-        // reported and left out; the scan itself goes ahead either way.
-        PluginSet pluginSet = PluginLoader.load(PluginLoader.defaultDirectory());
+        // reported and left out; the scan itself goes ahead either way. With --no-plugins
+        // the directory isn't looked at at all.
+        PluginSet pluginSet = loadPlugins();
         pluginSet.warnAboutFailures(err);
 
-        try (pluginSet; PluginRunner plugins = new PluginRunner(pluginSet, PluginRunner.DEFAULT_TIMEOUT, err)) {
+        try (pluginSet; PluginRunner plugins = new PluginRunner(pluginSet, pluginTimeout, err)) {
             if (mode.url != null) {
                 return runUrl(mode.url, urlAnalyzer, domainAgeChecker, feeds, scorer, plugins, mlScorer, formatter,
                         reporter, historyWriter, historyDb, htmlReportWriter, output.json, out);
@@ -432,6 +469,16 @@ public final class Main implements Callable<Integer> {
             err.println(Messages.text("cli.error", e.getMessage()));
             return 1;
         }
+    }
+
+    /** The plugins to run: none for --no-plugins, else those in --plugins-dir or the default directory. */
+    private PluginSet loadPlugins() {
+        if (pluginOptions.disabled) {
+            return PluginSet.none();
+        }
+        return PluginLoader.load(pluginOptions.directory != null
+                ? Path.of(pluginOptions.directory)
+                : PluginLoader.defaultDirectory());
     }
 
     /** QUIET if --quiet, VERBOSE if --verbose, NORMAL otherwise. */
