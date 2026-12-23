@@ -6,6 +6,8 @@ import com.phishnet.model.DomainAgeResult;
 import com.phishnet.model.RiskScore;
 import com.phishnet.model.Signal;
 import com.phishnet.model.UrlAnalysisResult;
+import com.phishnet.plugin.PluginRunner;
+import com.phishnet.plugin.PluginScoring;
 import com.phishnet.scoring.RiskScorer;
 
 import java.util.ArrayList;
@@ -14,7 +16,8 @@ import java.util.Objects;
 
 /**
  * The URL scan pipeline shared by {@code --batch} and {@code phishnet queue worker}:
- * analyze the URL, look up its domain age, check the threat feeds, score the result.
+ * analyze the URL, look up its domain age, check the threat feeds, run any scoring
+ * plugins, score the result.
  * Safe to call from many threads at once - the analyzer and scorer hold only read-only
  * configuration, the feed index is immutable, and the domain-age lookup is supplied by
  * the caller (who decides how it is cached).
@@ -35,7 +38,7 @@ public final class UrlScanner {
 
     private final UrlAnalyzer analyzer;
     private final DomainAgeLookup domainAge;
-    private final RiskScorer scorer;
+    private final PluginScoring scorer;
     private final ThreatFeedIndex threatFeeds;
 
     /** A scanner that doesn't consult any threat feeds. */
@@ -46,16 +49,23 @@ public final class UrlScanner {
     /** @param threatFeeds known-phishing feeds whose matches are scored next to the analyzer's signals */
     public UrlScanner(UrlAnalyzer analyzer, DomainAgeLookup domainAge, RiskScorer scorer,
                       ThreatFeedIndex threatFeeds) {
+        this(analyzer, domainAge, scorer, threatFeeds, PluginRunner.none());
+    }
+
+    /** @param plugins scoring plugins, run on each URL after the built-in checks */
+    public UrlScanner(UrlAnalyzer analyzer, DomainAgeLookup domainAge, RiskScorer scorer,
+                      ThreatFeedIndex threatFeeds, PluginRunner plugins) {
         this.analyzer = Objects.requireNonNull(analyzer);
         this.domainAge = Objects.requireNonNull(domainAge);
-        this.scorer = Objects.requireNonNull(scorer);
+        this.scorer = new PluginScoring(Objects.requireNonNull(scorer), Objects.requireNonNull(plugins));
         this.threatFeeds = Objects.requireNonNull(threatFeeds);
     }
 
     public Result scan(String url) {
         UrlAnalysisResult analysis = analyzer.analyze(url);
         DomainAgeResult age = domainAge.lookup(analysis);
-        return new Result(url, analysis, age, scorer.score(withFeedSignals(analysis.signals(), url), age));
+        return new Result(url, analysis, age,
+                scorer.scoreUrl(url, analysis, withFeedSignals(analysis.signals(), url), age));
     }
 
     /** {@code signals} plus any threat feed signal for {@code url}. */

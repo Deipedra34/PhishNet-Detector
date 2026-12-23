@@ -230,6 +230,10 @@
                 <configuration>
                     <!-- With no language option the CLI follows the system language; tests expect English. -->
                     <argLine>@{argLine} -Duser.language=en -Duser.country=US</argLine>
+                    <systemPropertyVariables>
+                        <!-- Tests never pick up plugins installed in the home directory. -->
+                        <phishnet.plugins.dir>${project.build.directory}/no-plugins</phishnet.plugins.dir>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
 

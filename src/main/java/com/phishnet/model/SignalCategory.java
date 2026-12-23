@@ -7,5 +7,7 @@ public enum SignalCategory {
     URL,
     SSL,
     EMAIL,
-    DOMAIN
+    DOMAIN,
+    /** Raised by a scoring plugin (see {@code com.phishnet.plugin.api.ScoringPlugin}). */
+    PLUGIN
 }

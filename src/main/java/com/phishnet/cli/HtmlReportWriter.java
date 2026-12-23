@@ -187,8 +187,8 @@ public final class HtmlReportWriter {
         }
         StringBuilder sb = new StringBuilder("<ul class=\"signals\">");
         for (Signal signal : signals) {
-            sb.append("<li><strong>").append(escapeHtml(signal.id())).append("</strong>: ")
-                    .append(escapeHtml(signal.description(msg))).append("</li>");
+            sb.append("<li><strong>").append(escapeHtml(SignalText.tag(signal, msg))).append("</strong>: ")
+                    .append(escapeHtml(SignalText.description(signal, msg))).append("</li>");
         }
         sb.append("</ul>");
         return sb.toString();

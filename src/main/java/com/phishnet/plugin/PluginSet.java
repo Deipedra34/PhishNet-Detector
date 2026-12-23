@@ -1,6 +1,9 @@
 package com.phishnet.plugin;
 
+import com.phishnet.i18n.Messages;
+
 import java.io.IOException;
+import java.io.PrintStream;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.List;
@@ -50,6 +53,19 @@ public final class PluginSet implements AutoCloseable {
 
     public boolean isEmpty() {
         return plugins.isEmpty();
+    }
+
+    /** Prints a warning to {@code err} for each plugin that failed to load, saying why. */
+    public void warnAboutFailures(PrintStream err) {
+        for (LoadedPlugin plugin : failed()) {
+            err.println(Messages.text("plugin.warn.loadFailed", label(plugin), plugin.error()));
+        }
+    }
+
+    /** The plugin's name, with its JAR file's name when that says something more. */
+    static String label(LoadedPlugin plugin) {
+        String file = plugin.source() == null ? "" : plugin.source().getFileName().toString();
+        return file.isEmpty() || file.equals(plugin.name()) ? plugin.name() : plugin.name() + " (" + file + ")";
     }
 
     @Override

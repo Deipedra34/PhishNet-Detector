@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.phishnet.i18n.Messages;
 import com.phishnet.model.RiskScore;
 import com.phishnet.model.Signal;
+import com.phishnet.plugin.PluginScoring;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -41,7 +42,8 @@ public final class ReportFormatter {
         } else {
             sb.append(msg.get("report.signals")).append('\n');
             for (Signal signal : score.signals()) {
-                sb.append("  - [").append(signal.id()).append("] ").append(signal.description(msg));
+                sb.append("  - [").append(SignalText.tag(signal, msg)).append("] ")
+                        .append(SignalText.description(signal, msg));
                 if (!signal.evidence().isEmpty()) {
                     sb.append(" (").append(signal.evidence()).append(")");
                 }
@@ -91,6 +93,11 @@ public final class ReportFormatter {
             signalMap.put("category", signal.category().name());
             signalMap.put("description", signal.description(messages));
             signalMap.put("evidence", signal.evidence());
+            if (PluginScoring.isPluginSignal(signal)) {
+                // Only on plugin signals, so the output for built-in signals is unchanged.
+                signalMap.put("plugin", PluginScoring.pluginName(signal));
+                signalMap.put("points", signal.weight().orElse(0));
+            }
             signals.add(signalMap);
         }
         root.put("signals", signals);

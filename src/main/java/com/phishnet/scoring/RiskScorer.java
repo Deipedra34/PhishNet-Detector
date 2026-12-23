@@ -73,27 +73,34 @@ public final class RiskScorer {
      * An UNKNOWN or SKIPPED age contributes nothing at all.
      */
     public RiskScore score(List<Signal> signals, DomainAgeResult domainAge) {
-        if (domainAge == null || !domainAge.isKnown()) {
-            return score(signals);
-        }
-        var scoring = config.scoring();
-        long age = domainAge.ageDays();
-        String evidence = domainAge.domain() + " created " + domainAge.creationDate();
+        return score(signals, domainAge, List.of());
+    }
 
+    /**
+     * Like {@link #score(List, DomainAgeResult)}, with {@code extra} signals (the scoring
+     * plugins') listed and counted after everything else, the domain age signal included.
+     */
+    public RiskScore score(List<Signal> signals, DomainAgeResult domainAge, List<Signal> extra) {
         List<Signal> combined = new ArrayList<>(signals);
-        if (age < scoring.domainAgeNewDays()) {
-            combined.add(new Signal(DOMAIN_AGE_NEW, SignalCategory.DOMAIN,
-                    Text.of("signal.domainAgeNew", domainAge.age()), evidence));
-            return score(combined, 0);
+        int adjustment = 0;
+        if (domainAge != null && domainAge.isKnown()) {
+            var scoring = config.scoring();
+            long age = domainAge.ageDays();
+            String evidence = domainAge.domain() + " created " + domainAge.creationDate();
+            if (age < scoring.domainAgeNewDays()) {
+                combined.add(new Signal(DOMAIN_AGE_NEW, SignalCategory.DOMAIN,
+                        Text.of("signal.domainAgeNew", domainAge.age()), evidence));
+            } else if (age <= scoring.domainAgeRecentDays()) {
+                combined.add(new Signal(DOMAIN_AGE_RECENT, SignalCategory.DOMAIN,
+                        Text.of("signal.domainAgeRecent", domainAge.age()), evidence));
+            } else {
+                // Fallback 0, not the usual 10: a config written before this signal existed
+                // must not start penalizing every well-established domain.
+                adjustment = scoring.weightOf(DOMAIN_AGE_ESTABLISHED, 0);
+            }
         }
-        if (age <= scoring.domainAgeRecentDays()) {
-            combined.add(new Signal(DOMAIN_AGE_RECENT, SignalCategory.DOMAIN,
-                    Text.of("signal.domainAgeRecent", domainAge.age()), evidence));
-            return score(combined, 0);
-        }
-        // Fallback 0, not the usual 10: a config written before this signal existed
-        // must not start penalizing every well-established domain.
-        return score(combined, scoring.weightOf(DOMAIN_AGE_ESTABLISHED, 0));
+        combined.addAll(extra);
+        return score(combined, adjustment);
     }
 
     private RiskScore score(List<Signal> signals, int adjustment) {
@@ -101,7 +108,10 @@ public final class RiskScorer {
 
         int total = adjustment;
         for (Signal signal : signals) {
-            total += scoring.weightOf(signal.id(), FALLBACK_WEIGHTS.getOrDefault(signal.id(), 10));
+            // A signal with its own weight (a plugin's) adds exactly that; the rest are looked up.
+            total += signal.weight().isPresent()
+                    ? signal.weight().getAsInt()
+                    : scoring.weightOf(signal.id(), FALLBACK_WEIGHTS.getOrDefault(signal.id(), 10));
         }
         int clamped = Math.max(0, Math.min(100, total));
 

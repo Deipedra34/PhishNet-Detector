@@ -142,7 +142,8 @@ public final class Reporter {
             for (Signal signal : score.signals()) {
                 StringBuilder line = new StringBuilder("  ")
                         .append(AnsiColor.apply(symbol, colorEnabled, color))
-                        .append(" [").append(signal.id()).append("] ").append(signal.description(msg));
+                        .append(" [").append(SignalText.tag(signal, msg)).append("] ")
+                        .append(SignalText.description(signal, msg));
                 if (level == OutputLevel.VERBOSE && !signal.evidence().isEmpty()) {
                     line.append(" (").append(signal.evidence()).append(")");
                 }

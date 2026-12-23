@@ -21,6 +21,10 @@ import com.phishnet.model.RiskLevel;
 import com.phishnet.model.RiskScore;
 import com.phishnet.model.Signal;
 import com.phishnet.model.UrlAnalysisResult;
+import com.phishnet.plugin.PluginLoader;
+import com.phishnet.plugin.PluginRunner;
+import com.phishnet.plugin.PluginScoring;
+import com.phishnet.plugin.PluginSet;
 import com.phishnet.scoring.RiskScorer;
 import com.phishnet.util.ColorSupport;
 import com.phishnet.util.ConfigLoader;
@@ -405,18 +409,24 @@ public final class Main implements Callable<Integer> {
                 ? MlScorer.open(ml.modelFile != null ? Path.of(ml.modelFile) : MlScorer.defaultPath(), config, err)
                 : MlScorer.disabled();
 
-        try {
+        // Scoring plugins from the plugins directory. A plugin that can't be loaded is
+        // reported and left out; the scan itself goes ahead either way.
+        PluginSet pluginSet = PluginLoader.load(PluginLoader.defaultDirectory());
+        pluginSet.warnAboutFailures(err);
+
+        try (pluginSet; PluginRunner plugins = new PluginRunner(pluginSet, PluginRunner.DEFAULT_TIMEOUT, err)) {
             if (mode.url != null) {
-                return runUrl(mode.url, urlAnalyzer, domainAgeChecker, feeds, scorer, mlScorer, formatter, reporter,
-                        historyWriter, historyDb, htmlReportWriter, output.json, out);
+                return runUrl(mode.url, urlAnalyzer, domainAgeChecker, feeds, scorer, plugins, mlScorer, formatter,
+                        reporter, historyWriter, historyDb, htmlReportWriter, output.json, out);
             } else if (mode.emailPath != null) {
-                return runEmail(mode.emailPath, emailAnalyzer, feeds, scorer, formatter, reporter, historyWriter,
-                        historyDb, htmlReportWriter, output.json, out);
+                return runEmail(mode.emailPath, emailAnalyzer, feeds, scorer, plugins, formatter, reporter,
+                        historyWriter, historyDb, htmlReportWriter, output.json, out);
             } else {
                 ProgressListener progress = ProgressReporter.forBatch(
                         level, output.json, ColorSupport.isTty(), out, err, colorEnabled);
-                return runBatch(mode.batchPath, urlAnalyzer, domainAgeChecker, feeds, scorer, mlScorer, formatter,
-                        reporter, historyWriter, historyDb, htmlReportWriter, output.json, out, progress, threads);
+                return runBatch(mode.batchPath, urlAnalyzer, domainAgeChecker, feeds, scorer, plugins, mlScorer,
+                        formatter, reporter, historyWriter, historyDb, htmlReportWriter, output.json, out, progress,
+                        threads);
             }
         } catch (IOException e) {
             err.println(Messages.text("cli.error", e.getMessage()));
@@ -433,12 +443,14 @@ public final class Main implements Callable<Integer> {
     }
 
     private static int runUrl(String url, UrlAnalyzer urlAnalyzer, DomainAgeChecker domainAgeChecker,
-                               ThreatFeedIndex feeds, RiskScorer scorer, MlScorer mlScorer, ReportFormatter formatter,
-                               Reporter reporter, HistoryWriter historyWriter, HistoryDatabase historyDb,
-                               HtmlReportWriter htmlReportWriter, boolean json, PrintStream out) {
+                               ThreatFeedIndex feeds, RiskScorer scorer, PluginRunner plugins, MlScorer mlScorer,
+                               ReportFormatter formatter, Reporter reporter, HistoryWriter historyWriter,
+                               HistoryDatabase historyDb, HtmlReportWriter htmlReportWriter, boolean json,
+                               PrintStream out) {
         UrlAnalysisResult result = urlAnalyzer.analyze(url);
         DomainAgeResult domainAge = domainAgeFor(result, domainAgeChecker);
-        RiskScore score = scorer.score(withSignals(result.signals(), feeds.signalsFor(url)), domainAge);
+        RiskScore score = new PluginScoring(scorer, plugins)
+                .scoreUrl(url, result, withSignals(result.signals(), feeds.signalsFor(url)), domainAge);
         historyWriter.record(url, HistoryWriter.TargetType.URL, score, domainAge);
         historyDb.recordUrl(url, result.components(), score, domainAge);
         htmlReportWriter.write(List.of(new AnalysisEntry(url, score, HistoryWriter.TargetType.URL, domainAge)));
@@ -466,14 +478,15 @@ public final class Main implements Callable<Integer> {
     }
 
     private static int runEmail(String emailPath, EmailAnalyzer emailAnalyzer, ThreatFeedIndex feeds,
-                                 RiskScorer scorer, ReportFormatter formatter, Reporter reporter,
+                                 RiskScorer scorer, PluginRunner plugins, ReportFormatter formatter, Reporter reporter,
                                  HistoryWriter historyWriter, HistoryDatabase historyDb,
                                  HtmlReportWriter htmlReportWriter, boolean json, PrintStream out) throws IOException {
         try (InputStream in = Files.newInputStream(Path.of(emailPath))) {
             EmailAnalysisResult result = emailAnalyzer.analyze(in);
             // Every link in the email is checked against the feeds; at most one feed signal in total.
             List<String> links = result.linkResults().stream().map(link -> link.components().rawUrl()).toList();
-            RiskScore score = scorer.score(withSignals(result.allSignals(), feeds.signalsForAny(links)));
+            RiskScore score = new PluginScoring(scorer, plugins)
+                    .scoreEmail(emailPath, result, withSignals(result.allSignals(), feeds.signalsForAny(links)));
             historyWriter.record(emailPath, HistoryWriter.TargetType.EMAIL, score);
             historyDb.recordEmail(emailPath, result.senderAddress(), result.subject(), score);
             htmlReportWriter.write(List.of(new AnalysisEntry(emailPath, score, HistoryWriter.TargetType.EMAIL)));
@@ -489,7 +502,7 @@ public final class Main implements Callable<Integer> {
     }
 
     private static int runBatch(String batchPath, UrlAnalyzer urlAnalyzer, DomainAgeChecker domainAgeChecker,
-                                 ThreatFeedIndex feeds, RiskScorer scorer, MlScorer mlScorer,
+                                 ThreatFeedIndex feeds, RiskScorer scorer, PluginRunner plugins, MlScorer mlScorer,
                                  ReportFormatter formatter, Reporter reporter,
                                  HistoryWriter historyWriter, HistoryDatabase historyDb,
                                  HtmlReportWriter htmlReportWriter, boolean json, PrintStream out,
@@ -513,7 +526,7 @@ public final class Main implements Callable<Integer> {
         // One DomainAgeChecker for the whole batch: it's thread-safe, and its cache means a
         // domain that appears many times is looked up once.
         UrlScanner urlScanner =
-                new UrlScanner(urlAnalyzer, result -> domainAgeFor(result, domainAgeChecker), scorer, feeds);
+                new UrlScanner(urlAnalyzer, result -> domainAgeFor(result, domainAgeChecker), scorer, feeds, plugins);
         // Database rows are committed in groups rather than one transaction each; the
         // shutdown hook commits what's waiting if the run is interrupted (Ctrl+C).
         HistoryDatabase.Batch historyBatch = historyDb.openBatch();
