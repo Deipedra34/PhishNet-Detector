@@ -40,6 +40,10 @@ locally and refreshed hourly; a listed URL is flagged as a high-confidence
 signal on top of everything else. See
 [Threat Intelligence Feeds](#threat-intelligence-feeds).
 
+Custom scoring rules can be added without changing PhishNet itself: a plugin is a
+JAR file dropped into `~/.phishnet/plugins/` that looks at every scan and can add
+its own points and findings to the score. See [Plugin Architecture](#plugin-architecture).
+
 The CLI, the REST API, the web dashboard, and the browser extension are available
 in English and Turkish: `--lang tr`, an `Accept-Language: tr` header, or a language
 menu. See [Languages](#languages).
@@ -59,6 +63,7 @@ menu. See [Languages](#languages).
 - [Browser extension](#browser-extension)
 - [Real-Time Email Monitoring](#real-time-email-monitoring)
 - [Parallel & Distributed Scanning](#parallel--distributed-scanning)
+- [Plugin Architecture](#plugin-architecture)
 - [Languages](#languages)
 - [Docker](#docker)
 - [Configuration](#configuration)
@@ -191,6 +196,13 @@ front of it: `FeatureExtractor` reads a numeric feature vector off the
 score. Nothing in the rule-based path reads it - see
 [Machine Learning Layer (experimental)](#machine-learning-layer-experimental).
 
+Scoring plugins (`com.phishnet.plugin`) run last, on CLI scans: `PluginLoader`
+loads each JAR in the plugins directory through its own class loader,
+`PluginRunner` calls every plugin with a read-only `ScanContext` (the target,
+its parts, the domain age, and the signals so far) under a time limit, and
+`PluginScoring` hands their findings to `RiskScorer` as extra signals that carry
+their own weight - see [Plugin Architecture](#plugin-architecture).
+
 ## How scoring works
 
 1. Every analyzer run produces a `List<Signal>`, each with a stable id such
@@ -218,6 +230,11 @@ Threat feed matches arrive in step 1 as one more signal: `knownPhishingUrl`
 `knownPhishingDomain` (40) when other URLs on its host are. They add to the
 other signals and the domain age like any other weight; a config that predates
 them still scores them at those defaults rather than the generic 10.
+
+Scoring plugins come after all of that: each finding a plugin reports becomes one
+more signal (`plugin:<name>`), listed after the built-in ones and worth exactly the
+points the plugin gave it (-100 to 100) instead of a weight from the config. With no
+plugins installed, or none flagging the scan, the score is exactly the built-in one.
 
 Nothing about step 2-4 is hardcoded in Java - every weight and threshold
 comes from `phishnet-config.yaml` (or a `--config` override), so retuning the
@@ -253,6 +270,7 @@ phishnet [-hV] [--config=<path>] [--lang=<lang>] (--url=<url> | --email=<file.
          [[--history-file=<path>] [--no-history] [--history-db=<path>]
          [--no-history-db]] [[--html-report=<path>]] [[--no-whois]
          [--no-threat-feeds]] [[--threads=<n>]] [[--no-ml] [--model=<path>]]
+         [[--no-plugins] [--plugins-dir=<path>] [--plugin-timeout=<ms>]]
 
 Analyzes URLs, TLS certificates, and .eml email files for phishing indicators,
 and combines whatever it finds into a single 0-100 risk score with a
@@ -322,6 +340,18 @@ Machine learning options (experimental):
                                phishnet/phishnet-model.json; see: phishnet
                                model --help)
 
+Plugin options:
+      --no-plugins           Don't load any scoring plugins: the plugins
+                               directory isn't even looked at
+      --plugins-dir=<path>   Load scoring plugins from this directory (default:
+                               $PHISHNET_PLUGINS_DIR, else ~/.phishnet/plugins;
+                               see: phishnet plugins list)
+      --plugin-timeout=<ms>  Give each plugin at most this many milliseconds
+                               per scanned target (default: 1000, range
+                               10-60000); a plugin that runs over is skipped
+                               for that target, and turned off after 3 timeouts
+                               in a row
+
 Examples:
   phishnet --url https://example.com
   phishnet --email suspicious.eml --verbose
@@ -333,6 +363,7 @@ Examples:
   phishnet queue --help        (distributed scanning with Redis workers)
   phishnet feeds status        (threat intelligence feeds; see: phishnet feeds
 --help)
+  phishnet plugins list        (installed scoring plugins and their status)
 
 See the project README for the full option reference and sample output.
 ```
@@ -418,6 +449,10 @@ java -jar target/phishnet.jar feeds status
 # Retrain the ML model, or show what the current one was trained on
 java -jar target/phishnet.jar model train
 java -jar target/phishnet.jar model info
+
+# List the installed scoring plugins, or scan without any (see Plugin Architecture)
+java -jar target/phishnet.jar plugins list
+java -jar target/phishnet.jar --url "https://example.com" --no-plugins
 
 # Watch a mailbox and scan new mail as it arrives (see Real-Time Email Monitoring)
 java -jar target/phishnet.jar monitor --host imap.gmail.com --username you@gmail.com --ssl
@@ -1975,6 +2010,164 @@ docker run -d --name phishnet-worker-1 --network phishnet -v phishnet-history:/h
   ghcr.io/deipedra34/phishnet-detector queue worker --redis-host phishnet-redis --retry
 ```
 
+## Plugin Architecture
+
+Plugins add custom scoring rules - an in-house list of lookalike domains, a check
+against your own allow list, a keyword your users keep falling for - without changing
+or rebuilding PhishNet. A plugin is a JAR file in the plugins directory. Every CLI scan
+(`--url`, `--email`, and each URL of a `--batch`) runs it after PhishNet's own checks:
+it sees what was scanned and what PhishNet found, and can add points (or take some
+away) with a reason that's listed next to the built-in signals:
+
+```
+$ phishnet --url "https://secure-wallet.example.com/verify?next=account-update" --verbose
+Target: https://secure-wallet.example.com/verify?next=account-update
+Risk Score: 30/100 (MEDIUM)
+Signals:
+  ⚠ [Plugin: KeywordRule] Contains 3 watched keywords (+30) (matched: verify, wallet, account-update)
+...
+```
+
+> **Security: plugins are not sandboxed.** A plugin runs inside the PhishNet process
+> with the same permissions as PhishNet itself: it can read and write your files, use
+> the network, and see every URL and email you scan. Install only plugins whose source
+> you have read or whose author you trust, and keep the plugins directory writable only
+> by you.
+
+### Writing a plugin
+
+A plugin implements one interface from the `com.phishnet.plugin.api` package,
+[`ScoringPlugin`](src/main/java/com/phishnet/plugin/api/ScoringPlugin.java):
+
+```java
+public final class MyRule implements ScoringPlugin {
+
+    @Override
+    public PluginMetadata metadata() {
+        // The name labels this plugin's findings ("[Plugin: MyRule] ..."), so no spaces.
+        return new PluginMetadata("MyRule", "1.0.0", "Flags our internal lookalike domains");
+    }
+
+    @Override
+    public PluginResult evaluate(ScanContext context) {
+        if (context.host().endsWith(".acme-login.example")) {
+            return PluginResult.flag(40, "Lookalike of the Acme sign-in page", "host: " + context.host());
+        }
+        return PluginResult.none();
+    }
+}
+```
+
+- `ScanContext` is a read-only snapshot of the scan: the target and whether it's a URL
+  or an email; for a URL its host, registrable domain, TLD, path, query, and WHOIS
+  domain age in days (when known); for an email its sender, display name, Reply-To,
+  subject, and links; and the signals PhishNet raised so far (`signals()`,
+  `hasSignal("typosquatting")`). Nothing a plugin does to it can change the scan.
+- `PluginResult.flag(points, label[, detail])` reports a finding: `points` from -100 to
+  100 (negative lowers the score), a `label` shown in every report, and an optional
+  `detail` shown with `--verbose`. `PluginResult.none()` means there's nothing to report.
+- The class needs a public no-argument constructor, and its fully qualified name goes
+  in the JAR's `META-INF/services/com.phishnet.plugin.api.ScoringPlugin` file, one per
+  line (a JAR may register several plugins). PhishNet finds plugins with
+  `java.util.ServiceLoader`.
+- `--batch` calls `evaluate` from several threads at once, so keep a plugin's state
+  immutable (or synchronize it).
+- A plugin can use the JDK, the classes in its own JAR, and `com.phishnet.plugin.api`.
+  Each JAR gets its own class loader, which hides PhishNet's other classes, its
+  libraries, and other plugins; bundle any library you need into your JAR.
+
+`ScoringPlugin`, `ScanContext`, `PluginResult`, and `PluginMetadata` are documented in
+detail in their Javadoc. A complete, commented example - a keyword watch-list plugin
+with its Maven build - is in [examples/example-plugin/](examples/example-plugin/).
+
+### Building and installing
+
+Plugins compile against the PhishNet JAR. Install it into your local Maven repository
+once, then build the plugin project; the example's
+[`pom.xml`](examples/example-plugin/pom.xml) has the dependency setup to copy:
+
+```bash
+mvn -q install -DskipTests              # from the PhishNet repository root
+cd examples/example-plugin
+mvn -q package                          # builds target/keyword-rule-plugin.jar
+```
+
+To install a plugin, copy its JAR into the plugins directory; to uninstall it, delete
+the JAR. The plugins directory is, in order of precedence:
+
+1. `--plugins-dir <path>` on the command line,
+2. the `PHISHNET_PLUGINS_DIR` environment variable,
+3. `~/.phishnet/plugins/`.
+
+```bash
+mkdir -p ~/.phishnet/plugins
+cp target/keyword-rule-plugin.jar ~/.phishnet/plugins/
+```
+
+Only `*.jar` files directly in that directory are loaded, in file name order, once per
+run.
+
+### `phishnet plugins list`
+
+Shows every plugin in the plugins directory, whether it loaded, and if not, why. It
+loads the plugins to read their details, but doesn't run them:
+
+```
+$ phishnet plugins list
+Plugins directory: /home/you/.phishnet/plugins
+
+  NAME          VERSION  STATUS  DESCRIPTION
+  KeywordRule   1.0.0    loaded  Flags URLs and emails that contain watched keywords (7 words) (keyword-rule-plugin.jar)
+  old-rule.jar  -        failed  not a readable JAR file: ZipException: zip END header not found
+
+1 loaded, 1 failed. Plugins are not sandboxed: install only plugins you trust.
+```
+
+`--plugins-dir <path>` lists another directory.
+
+### Timeouts and failures
+
+A plugin can't break a scan:
+
+- **Time limit.** Each plugin gets at most **1 second** per scanned URL or email
+  (`--plugin-timeout <ms>`, 10 to 60000). A call that runs over is abandoned (its
+  thread is interrupted) and adds nothing for that target, with a warning. A plugin
+  that times out **3 times in a row** is turned off for the rest of the run, so a hung
+  plugin can't slow down a long batch.
+- **Exceptions.** A plugin that throws, or returns `null`, adds nothing for that
+  target, with a warning naming the plugin and the error. After 3 warnings about the
+  same plugin, further ones are not shown.
+- **Loading.** A file that isn't a valid JAR, a JAR that registers no plugin or names a
+  class that doesn't exist, a plugin that can't be instantiated, and a plugin using a
+  name another plugin already has are skipped with a warning (and shown as `failed` in
+  `phishnet plugins list`); the other plugins still load.
+
+Warnings go to stderr, so `--json` and `--quiet` output stays parseable:
+
+```
+Warning: plugin SlowRule took longer than 1000 ms on https://example.com/login and was skipped
+Warning: plugin SlowRule timed out 3 times in a row and is turned off for the rest of this run
+```
+
+### Turning plugins off
+
+`--no-plugins` turns plugins off for one run: the plugins directory isn't even looked
+at, so no plugin code is loaded and the result is exactly what PhishNet scores on its
+own.
+
+### Where plugin findings appear
+
+- **Text report** (normal and `--verbose`): `[Plugin: <name>] <label> (+points)`, plus
+  the detail with `--verbose`. In Turkish it reads `[Eklenti: <name>]`.
+- **`--quiet`**: the score and level include the plugins' points.
+- **`--json`**: a signal with `"id": "plugin:<name>"` and `"category": "PLUGIN"`, and
+  two extra fields, `"plugin"` (the plugin's name) and `"points"`.
+- **HTML report and scan history** (CSV and database): stored like any other signal,
+  under the `plugin:<name>` id.
+
+Plugins run on CLI scans only. The REST API (`phishnet serve`), queue workers, and the
+mailbox monitor don't load them.
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
@@ -2405,10 +2598,28 @@ it. `QueueWorkerResourceTest` runs a queue worker through 1,500 jobs with a conn
 that keeps dropping and checks that queue connections, threads, file handles (on
 Linux and macOS), and retained heap don't pile up.
 
+Scoring plugins are tested with real plugin JARs, built during the test run from small
+fixture classes (`com.phishnet.plugin.testplugins`) and loaded exactly like installed
+plugins: `PluginLoaderTest` covers discovery, file name order, several plugins in one
+JAR, broken and empty JARs, a missing provider class, failing constructors and
+metadata, duplicate names, the class loader isolation (a plugin can see the plugin API
+and the JDK, but not PhishNet's other classes or its libraries), and that closing a
+plugin set releases the JAR files; `PluginRunnerTest` covers the time limit (a call that
+runs over is interrupted and skipped, three timeouts in a row turn a plugin off, a call
+in time resets the count), throwing plugins, `null` results, muted warnings, and use
+from many threads; `PluginScoringTest` and `RiskScorerTest` check that plugin points are
+added after the built-in signals, can be negative, and leave the score untouched when
+nothing is flagged, and what a plugin sees in its `ScanContext`; and `PluginCliTest`
+drives scans with plugins end to end (text, verbose, Turkish, JSON, HTML, email, and
+batch output, broken and slow plugins, `--plugin-timeout`), `phishnet plugins list`,
+and `--no-plugins`, checking that it doesn't even open the plugins directory. The test
+JVM points `phishnet.plugins.dir` at an empty directory under `target/`, so the suite
+never loads plugins installed in your home directory.
+
 `mvn test` runs [JaCoCo](https://www.jacoco.org/jacoco/) automatically and
 generates an HTML report at `target/site/jacoco/index.html` - open that file
 in a browser for a line-by-line, package-by-package breakdown. The suite
-(791 tests as of this writing) maintains roughly **90% line / 80% branch**
+(868 tests as of this writing) maintains roughly **90% line / 80% branch**
 coverage overall; the biggest remaining gaps are `SslChecker`'s real-socket
 TLS handshake path and `SocketWhoisClient`'s port-43 I/O, which by design
 aren't exercised without a live network connection (the certificate-decision
@@ -2477,6 +2688,11 @@ mvn org.owasp:dependency-check-maven:check
 cd dashboard && npm install --package-lock-only && npm audit
 ```
 
+**Scoring plugins are not sandboxed.** A plugin JAR in the plugins directory runs inside
+the PhishNet process with your permissions, on every scan. Install only plugins you
+trust, keep `~/.phishnet/plugins/` writable only by you, and use `--no-plugins` to scan
+without them - see [Plugin Architecture](#plugin-architecture).
+
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Project layout
@@ -2486,7 +2702,7 @@ src/main/java/com/phishnet/
   analyzer/   UrlAnalyzer, SslChecker, EmailAnalyzer, DomainAgeChecker, WhoisClient, SocketWhoisClient
   model/      Signal, RiskScore, UrlComponents, PhishNetConfig, ...
   scoring/    RiskScorer
-  cli/        Main (picocli @Command), LanguageOption (--lang), ServeCommand, HistoryCommand, ModelCommand, MonitorCommand, QueueCommand, FeedsCommand, ReportFormatter, Reporter, HistoryReporter, MonitorReporter, QueueWorkerReporter, OutputLevel, HistoryWriter, HtmlReportWriter
+  cli/        Main (picocli @Command), LanguageOption (--lang), ServeCommand, HistoryCommand, ModelCommand, MonitorCommand, QueueCommand, FeedsCommand, PluginsCommand, ReportFormatter, Reporter, SignalText, HistoryReporter, MonitorReporter, QueueWorkerReporter, OutputLevel, HistoryWriter, HtmlReportWriter
   history/    HistoryDatabase (SQLite scan history), HistoryEntry, HistoryFilter, HistoryStats
   batch/      ParallelScanner (thread pool + bounded job queue), UrlScanner (shared URL scan pipeline)
   queue/      QueueWorker, JobQueue, RedisJobQueue, RedisSettings, ScanJob (Redis-based distributed mode)
@@ -2494,6 +2710,8 @@ src/main/java/com/phishnet/
   feeds/      ThreatFeedService, ThreatFeedIndex, FeedCache, FeedParser, FeedUrls, HttpFeedFetcher, ThreatFeedSettings (threat intelligence feeds)
   mail/       MailMonitorService, MailSource, ImapMailSource, Pop3MailSource, MessageConverter, MonitorActions, Backoff, MailServerSettings (mailbox monitoring)
   api/        ApiServer (Javalin routes, validation, JSON errors, API key check, dashboard static files), ApiLanguage (Accept-Language), ScanService (analyzer/scorer wrapper), HistoryApi and FeedsApi (read-only dashboard endpoints), ApiKeyStore (API key file), RateLimiter (per-client token bucket)
+  plugin/     PluginLoader (plugins directory, ServiceLoader), PluginApiClassLoader (isolation), PluginSet, LoadedPlugin, PluginRunner (time limit, failure handling), PluginScoring (plugin signals in the score)
+  plugin/api/ ScoringPlugin, ScanContext, PluginResult, PluginMetadata (the API plugins are written against)
   i18n/       Messages (resource bundle lookup, --lang and Accept-Language languages), Text, Localized
   util/       LevenshteinDistance, HomoglyphUtil, ConfigLoader, AnsiColor, ColorSupport
 src/main/resources/i18n/     messages.properties (English: help, output, scan results, API errors), messages_tr.properties (Turkish)
@@ -2507,6 +2725,7 @@ src/test/resources/emails/   .eml fixtures (phishing and legitimate)
 Dockerfile, .dockerignore    container image (see Docker)
 dashboard/                   React + Vite web dashboard (see Web Dashboard)
 browser-extension/           Chrome/Edge/Firefox extension (see Browser extension)
+examples/example-plugin/     example scoring plugin with its own Maven build (see Plugin Architecture)
 .github/workflows/           ci.yml, release.yml, docker-publish.yml, security-scan.yml (see Security)
 .github/dependabot.yml       weekly dependency update pull requests (see Security)
 SECURITY.md                  how to report a vulnerability
