@@ -4,14 +4,11 @@ import com.phishnet.plugin.api.PluginMetadata;
 import com.phishnet.plugin.api.ScoringPlugin;
 
 import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.CodeSource;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -20,10 +17,15 @@ import java.util.Map;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import java.util.Set;
+import java.util.jar.JarFile;
 
 /**
  * Finds and loads scoring plugins: every {@code *.jar} in the plugins directory, with
  * {@link ServiceLoader} looking for {@code META-INF/services/com.phishnet.plugin.api.ScoringPlugin}.
+ *
+ * <p>Each JAR gets a class loader of its own, whose parent makes only the JDK and the
+ * plugin API visible ({@link PluginApiClassLoader}): plugins can't see PhishNet's internals,
+ * its libraries, or each other.
  *
  * <p>Loading never throws. A JAR that can't be read, a provider class that is missing or
  * can't be instantiated, a plugin whose {@link ScoringPlugin#metadata()} fails, and a
@@ -74,25 +76,34 @@ public final class PluginLoader {
             return new PluginSet(directory, List.of(), List.of());
         }
         List<LoadedPlugin> plugins = new ArrayList<>();
-        List<URL> urls = new ArrayList<>();
+        List<URLClassLoader> loaders = new ArrayList<>();
+        ClassLoader parent = new PluginApiClassLoader(PluginLoader.class.getClassLoader());
+        Set<String> names = new HashSet<>();
         for (Path jar : jars) {
-            try {
-                urls.add(jar.toUri().toURL());
-            } catch (MalformedURLException e) {
+            URL url;
+            try (JarFile ignored = new JarFile(jar.toFile())) {
+                url = jar.toUri().toURL();
+            } catch (IOException e) {
+                plugins.add(LoadedPlugin.failed(jar, jar.getFileName().toString(), "not a readable JAR file: "
+                        + describe(e)));
+                continue;
+            } catch (RuntimeException e) {
                 plugins.add(LoadedPlugin.failed(jar, jar.getFileName().toString(), describe(e)));
+                continue;
+            }
+            URLClassLoader loader = new URLClassLoader("phishnet-plugin:" + jar.getFileName(), new URL[] {url}, parent);
+            loaders.add(loader);
+            int before = plugins.size();
+            loadProviders(loader, jar, names, plugins);
+            if (plugins.size() == before) {
+                plugins.add(LoadedPlugin.failed(jar, jar.getFileName().toString(),
+                        "no plugin registered in META-INF/services/" + ScoringPlugin.class.getName()));
             }
         }
-        URLClassLoader loader = new URLClassLoader("phishnet-plugins", urls.toArray(URL[]::new),
-                PluginLoader.class.getClassLoader());
-        Set<String> names = new HashSet<>();
-        loadProviders(loader, null, names, plugins);
-        return new PluginSet(directory, plugins, List.of(loader));
+        return new PluginSet(directory, plugins, loaders);
     }
 
-    /**
-     * Instantiates every provider {@code loader} can see. {@code jar} is where they come
-     * from, or {@code null} to look it up per provider class.
-     */
+    /** Instantiates every provider registered in {@code jar}, which {@code loader} loads. */
     static void loadProviders(ClassLoader loader, Path jar, Set<String> names, List<LoadedPlugin> plugins) {
         Iterator<ScoringPlugin> providers = ServiceLoader.load(ScoringPlugin.class, loader).iterator();
         for (int i = 0; i < MAX_PROVIDERS; i++) {
@@ -103,10 +114,10 @@ public final class PluginLoader {
                 }
                 plugin = providers.next();
             } catch (ServiceConfigurationError | LinkageError e) {
-                plugins.add(LoadedPlugin.failed(jar, jar == null ? "?" : jar.getFileName().toString(), describe(e)));
+                plugins.add(LoadedPlugin.failed(jar, jar.getFileName().toString(), describe(e)));
                 continue;
             }
-            Path source = jar != null ? jar : sourceOf(plugin.getClass());
+            Path source = jar;
             String className = plugin.getClass().getName();
             PluginMetadata metadata;
             try {
@@ -145,18 +156,6 @@ public final class PluginLoader {
         }
         jars.sort((a, b) -> a.getFileName().toString().compareTo(b.getFileName().toString()));
         return jars;
-    }
-
-    private static Path sourceOf(Class<?> type) {
-        CodeSource source = type.getProtectionDomain().getCodeSource();
-        if (source == null || source.getLocation() == null) {
-            return null;
-        }
-        try {
-            return Path.of(source.getLocation().toURI());
-        } catch (URISyntaxException | IllegalArgumentException e) {
-            return null;
-        }
     }
 
     /** An error's message, readable even when the throwable has none. */
