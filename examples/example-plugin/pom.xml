@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Example PhishNet scoring plugin: builds keyword-rule-plugin.jar.
+
+  This is a separate Maven project, not part of the main build, and its JAR is not
+  bundled with PhishNet. Build it with (see README.md in this directory):
+
+      mvn -q install -DskipTests            (from the repository root, once)
+      mvn -q package                        (from this directory)
+
+  then copy target/keyword-rule-plugin.jar into ~/.phishnet/plugins/.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example.phishnet</groupId>
+    <artifactId>keyword-rule-plugin</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>KeywordRule - example PhishNet scoring plugin</name>
+
+    <properties>
+        <!-- The PhishNet version the plugin is compiled against. -->
+        <phishnet.version>3.5.0</phishnet.version>
+        <!-- Same Java release as PhishNet itself. -->
+        <maven.compiler.release>26</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!--
+          The plugin API (com.phishnet.plugin.api) comes from PhishNet. "provided": the
+          plugin is compiled against it, but it isn't copied into the plugin JAR, because
+          PhishNet supplies those classes when it loads the plugin.
+          Nothing else from PhishNet is visible to a plugin at runtime, so the exclusion
+          keeps PhishNet's own libraries off the compile classpath as well.
+        -->
+        <dependency>
+            <groupId>com.phishnet</groupId>
+            <artifactId>phishnet-detector</artifactId>
+            <version>${phishnet.version}</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- target/keyword-rule-plugin.jar -->
+        <finalName>keyword-rule-plugin</finalName>
+    </build>
+</project>

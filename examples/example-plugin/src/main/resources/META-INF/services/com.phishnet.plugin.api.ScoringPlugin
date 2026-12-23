@@ -1,0 +1,3 @@
+# Registers this JAR's scoring plugin with PhishNet (java.util.ServiceLoader).
+# One fully qualified class name per line; the class needs a public no-argument constructor.
+com.example.phishnet.KeywordRulePlugin
