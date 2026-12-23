@@ -7,6 +7,29 @@ From 3.3.0 on, each version's section is generated from its commit messages when
 release is tagged (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Earlier
 sections were written from the release notes published on GitHub.
 
+## [3.5.0] - 2026-12-23
+
+### Features
+
+- Define ScoringPlugin interface and ScanContext/PluginResult types ([58278c4](https://github.com/Deipedra34/PhishNet-Detector/commit/58278c4bc2153b6863d719874f24f5f501a4654b))
+- Add plugin discovery and loading via ServiceLoader ([df12f93](https://github.com/Deipedra34/PhishNet-Detector/commit/df12f93272ed9d254e914caa454b2a7a715f495e))
+- Add per-plugin classloader isolation ([857125b](https://github.com/Deipedra34/PhishNet-Detector/commit/857125b41a8e32b6039185991d32dbf3b1aadb6e))
+- Add plugin evaluation timeout and graceful failure handling ([a24ae1e](https://github.com/Deipedra34/PhishNet-Detector/commit/a24ae1e6b5e6116db8ddbbf4f6bfae6cc3161f6b))
+- Integrate plugin score contributions into scoring engine output ([4222fee](https://github.com/Deipedra34/PhishNet-Detector/commit/4222fee35fcf3e6559b3b34f0251c6105d35b4d1))
+- Add --no-plugins flag and phishnet plugins list subcommand ([bb69067](https://github.com/Deipedra34/PhishNet-Detector/commit/bb69067cfc242f13aa5ff7298a9d56aa741d389b))
+
+### Documentation
+
+- Add example plugin with build/install instructions ([a9d161a](https://github.com/Deipedra34/PhishNet-Detector/commit/a9d161a2cc2b4caf9c5d7d596fdd7cb516233614))
+- Add Plugin Architecture section to README ([827d04c](https://github.com/Deipedra34/PhishNet-Detector/commit/827d04c2e2b1b9806e3ab4c89dbb5546ef79634b))
+
+### Tests
+
+- Ignore the JDK process reaper thread in the queue worker resource check ([ffdd588](https://github.com/Deipedra34/PhishNet-Detector/commit/ffdd58801e59af4befd95f22d768f7373ee7528e))
+- Add plugin loading, timeout, and failure-handling tests ([040cb27](https://github.com/Deipedra34/PhishNet-Detector/commit/040cb27e496fc03187dd210e98911113492e8a2c))
+
+**Full Changelog**: https://github.com/Deipedra34/PhishNet-Detector/compare/v3.4.0...v3.5.0
+
 ## [3.3.0] - 2026-12-15
 
 ### Documentation
