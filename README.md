@@ -2201,6 +2201,19 @@ Every scan type and level, and both feeds, are exported from the start at zero, 
 queries return a value before the first scan. The metrics hold counts and timings
 only: no URL, email address, or scan result ever appears in them.
 
+### Prometheus scrape config
+
+Add a job for `phishnet serve` to `prometheus.yml`:
+
+```yaml
+scrape_configs:
+  - job_name: phishnet
+    scrape_interval: 15s
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["phishnet.internal:8080"]   # host:port of phishnet serve
+```
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
