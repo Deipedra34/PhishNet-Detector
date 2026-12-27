@@ -196,6 +196,7 @@ final class ServeCommand implements Callable<Integer> {
         out.println("  GET  /api/history/stats");
         out.println("  GET  /api/feeds/status");
         out.println("  GET  /api/auth/check");
+        out.println("  GET  " + ApiServer.METRICS_PATH);
         if (history != null) {
             out.println(Messages.text("serve.recording", history.file()));
         }
