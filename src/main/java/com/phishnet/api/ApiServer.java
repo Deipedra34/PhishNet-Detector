@@ -47,6 +47,7 @@ import java.util.regex.Pattern;
  *   <li>{@code GET  /api/history/stats} - the aggregate figures of {@code phishnet history stats}</li>
  *   <li>{@code GET  /api/feeds/status} - threat feed cache state, as {@code phishnet feeds status}</li>
  *   <li>{@code GET  /api/auth/check} - {@code {"status":"ok"}} when the request's API key is accepted</li>
+ *   <li>{@code GET  /metrics}        - Prometheus metrics, in the text exposition format</li>
  * </ul>
  *
  * <p>With an API key set ({@link #withApiKey}), every endpoint except {@code GET /api/health}
@@ -90,6 +91,9 @@ public final class ApiServer {
 
     /** The only endpoint open without an API key, for uptime checks. */
     static final String HEALTH_PATH = "/api/health";
+
+    /** Prometheus scrape endpoint. Outside {@code /api/}, as Prometheus expects it at this path. */
+    public static final String METRICS_PATH = "/metrics";
 
     /** The 401 message - identical for a missing and a wrong key. */
     static final Text UNAUTHORIZED_TEXT = Text.of("api.error.unauthorized", API_KEY_HEADER);
@@ -283,6 +287,7 @@ public final class ApiServer {
         config.routes.get("/api/feeds/status", ctx -> respond(ctx, HttpStatus.OK, feeds().status()));
         // Reaching this handler means the key (if one is required) was accepted.
         config.routes.get("/api/auth/check", ctx -> respond(ctx, HttpStatus.OK, Map.of("status", "ok")));
+        config.routes.get(METRICS_PATH, this::metrics);
         // Per endpoint rather than "/api/*", so an unknown path still answers 404, not 405.
         for (String path : API_PATHS) {
             config.routes.options(path, this::preflight);
@@ -359,6 +364,12 @@ public final class ApiServer {
         respond(ctx, HttpStatus.OK,
                 scanner.scanEmail("raw email", new ByteArrayInputStream(raw.getBytes(StandardCharsets.UTF_8)),
                         messages(ctx)));
+    }
+
+    private void metrics(Context ctx) {
+        // Every scrape must see current values, never a cached copy.
+        ctx.header("Cache-Control", "no-store");
+        ctx.status(HttpStatus.OK).contentType(metrics.contentType()).result(metrics.scrape());
     }
 
     private HistoryApi history() {
