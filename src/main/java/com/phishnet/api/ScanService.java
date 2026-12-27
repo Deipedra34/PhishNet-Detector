@@ -16,6 +16,7 @@ import com.phishnet.model.UrlAnalysisResult;
 import com.phishnet.scoring.RiskScorer;
 
 import java.io.InputStream;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -77,6 +78,7 @@ public final class ScanService {
      * age) in {@code messages}' language. Keys and machine-readable values stay English.
      */
     public Map<String, Object> scanUrl(String url, Messages messages) {
+        long start = System.nanoTime();
         UrlAnalysisResult result = urlAnalyzer.analyze(url);
         // A fresh checker per request: DomainAgeChecker's per-run caches (results, and
         // servers that failed once) aren't thread-safe and would otherwise live, and go
@@ -85,6 +87,7 @@ public final class ScanService {
                 ? DomainAgeResult.skipped()
                 : new DomainAgeChecker(whoisClient).check(result.components());
         RiskScore score = scorer.score(result.signals(), domainAge);
+        record(PhishNetMetrics.ScanType.URL, score, start);
         if (history != null) {
             history.recordUrl(url, result.components(), score, domainAge);
         }
@@ -121,6 +124,12 @@ public final class ScanService {
         Map<String, Object> root = withType(ReportFormatter.toMap(label, score, messages), "EMAIL");
         root.put("email", email);
         return root;
+    }
+
+    /** Counts a finished scan and how long it took since {@code startNanos}. */
+    private void record(PhishNetMetrics.ScanType type, RiskScore score, long startNanos) {
+        metrics.scanDuration(type, Duration.ofNanos(System.nanoTime() - startNanos));
+        metrics.scanned(type, score.level());
     }
 
     /** Re-inserts "type" right after "target" so it reads naturally at the top of the response. */
