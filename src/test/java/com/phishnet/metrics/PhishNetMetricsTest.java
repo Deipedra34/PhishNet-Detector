@@ -97,4 +97,14 @@ class PhishNetMetricsTest {
         assertEquals(2, value(scrape, "phishnet_plugin_evaluations_total{plugin=\"brand-check\"}"));
         assertEquals(1, value(scrape, "phishnet_plugin_failures_total{plugin=\"brand-check\"}"));
     }
+
+    @Test
+    void rateLimitRejectionsAreCountedAndStartAtZero() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        assertTrue(metrics.scrape().contains("phishnet_rate_limit_rejections_total 0.0"), metrics.scrape());
+
+        metrics.rateLimitRejection();
+        metrics.rateLimitRejection();
+        assertEquals(2, value(metrics.scrape(), "phishnet_rate_limit_rejections_total"));
+    }
 }
