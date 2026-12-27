@@ -52,6 +52,7 @@ public final class PhishNetMetrics {
     private final PrometheusTextFormatWriter writer = PrometheusTextFormatWriter.create();
     private final Counter scans;
     private final Histogram scanDuration;
+    private final Counter apiRequests;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
@@ -67,6 +68,11 @@ public final class PhishNetMetrics {
                 .labelNames("type")
                 .classicOnly()
                 .classicUpperBounds(SCAN_DURATION_BUCKETS)
+                .register(registry);
+        this.apiRequests = Counter.builder()
+                .name("phishnet_api_requests_total")
+                .help("REST API requests answered, by endpoint and HTTP status code")
+                .labelNames("endpoint", "status")
                 .register(registry);
     }
 
@@ -93,6 +99,16 @@ public final class PhishNetMetrics {
     /** Records how long one scan took. */
     public void scanDuration(ScanType type, Duration duration) {
         scanDuration.labelValues(type.label()).observe(duration.toNanos() / 1e9);
+    }
+
+    /**
+     * Counts one answered API request.
+     *
+     * @param endpoint the endpoint's path; callers keep the set of values small (one per
+     *                 endpoint, not one per URL requested), as every value is a new series
+     */
+    public void apiRequest(String endpoint, int status) {
+        apiRequests.labelValues(endpoint, Integer.toString(status)).inc();
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
