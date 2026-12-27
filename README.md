@@ -2185,6 +2185,22 @@ phishnet_scans_total{level="MEDIUM",type="url"} 41.0
 ...
 ```
 
+### Metrics
+
+| Metric | Type | Labels | What it counts |
+| --- | --- | --- | --- |
+| `phishnet_scans_total` | counter | `type` (`url`, `email`), `level` (`LOW`, `MEDIUM`, `HIGH`) | Scans performed through the API |
+| `phishnet_scan_duration_seconds` | histogram | `type` | Time per scan, from receiving the target to its score (WHOIS lookup included; buckets from 5 ms to 30 s) |
+| `phishnet_api_requests_total` | counter | `endpoint`, `status` | API requests answered, by endpoint path and HTTP status code; unknown paths under `/api/` share `endpoint="other"` |
+| `phishnet_rate_limit_rejections_total` | counter | - | Scan requests refused with 429 by the [rate limiter](#authentication-and-rate-limiting) |
+| `phishnet_threat_feed_matches_total` | counter | `feed` (`openphish`, `phishtank`) | Scans in which a [threat feed](#threat-intelligence-feeds) listed the target, once per listing feed |
+| `phishnet_plugin_evaluations_total` | counter | `plugin` | Calls made to a [scoring plugin](#plugin-architecture) |
+| `phishnet_plugin_failures_total` | counter | `plugin` | Plugin calls that threw, returned nothing, or ran over the time limit |
+
+Every scan type and level, and both feeds, are exported from the start at zero, so
+queries return a value before the first scan. The metrics hold counts and timings
+only: no URL, email address, or scan result ever appears in them.
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
