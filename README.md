@@ -2255,6 +2255,20 @@ histogram_quantile(0.95, sum by (le, type) (rate(phishnet_scan_duration_seconds_
 sum(rate(phishnet_api_requests_total{status=~"5.."}[5m]))
 ```
 
+### What each process reports
+
+Metrics live in the process that records them, and only `phishnet serve` has an
+HTTP endpoint to expose them. In 3.6.0 the API's scans don't consult the threat
+feeds or run plugins (those are part of CLI, `--batch`, and `queue worker` scans), so
+on a `serve` instance `phishnet_threat_feed_matches_total` and the plugin counters
+stay at zero. They're recorded at the same points as everywhere else, ready for when
+API scans use feeds and plugins.
+
+There is no count of active distributed workers: `queue worker` processes run
+separately from `serve`, often on other machines, and have no metrics endpoint, so
+the API process can't see them without a new mechanism such as worker heartbeats in
+Redis. The queue length is visible in Redis itself (`LLEN`).
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
