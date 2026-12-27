@@ -129,4 +129,20 @@ class MetricsEndpointTest {
 
         assertEquals(0, value(scrape(null).body(), "phishnet_scan_duration_seconds_count{type=\"url\"}"));
     }
+
+    @Test
+    void apiRequestsAreCountedByEndpointAndStatus() throws Exception {
+        server = newServer().withApiKey(KEY).start(0);
+        send("GET", "/api/health", null, null);
+        send("GET", "/api/auth/check", KEY, null);
+        send("GET", "/api/auth/check", null, null);
+        send("GET", "/api/auth/check", "wrong-key", null);
+
+        String body = scrape(null).body();
+        assertEquals(1, value(body, "phishnet_api_requests_total{endpoint=\"/api/health\",status=\"200\"}"));
+        assertEquals(1, value(body, "phishnet_api_requests_total{endpoint=\"/api/auth/check\",status=\"200\"}"));
+        assertEquals(2, value(body, "phishnet_api_requests_total{endpoint=\"/api/auth/check\",status=\"401\"}"));
+        // The scrape itself is counted once it has been answered.
+        assertEquals(1, value(scrape(null).body(), "phishnet_api_requests_total{endpoint=\"/metrics\",status=\"200\"}"));
+    }
 }
