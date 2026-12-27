@@ -2239,6 +2239,22 @@ it is (`Metrics: GET /metrics is open without an API key` or `... requires the A
 key`). The flag can't be combined with `--no-auth`, which has no key to require.
 Refused scrapes still show up as `phishnet_api_requests_total{endpoint="/metrics",status="401"}`.
 
+### Example queries
+
+```promql
+# Scans per minute, by risk level
+sum by (level) (rate(phishnet_scans_total[5m])) * 60
+
+# Share of scans rated HIGH over the last hour
+sum(increase(phishnet_scans_total{level="HIGH"}[1h])) / sum(increase(phishnet_scans_total[1h]))
+
+# 95th percentile scan latency, by type
+histogram_quantile(0.95, sum by (le, type) (rate(phishnet_scan_duration_seconds_bucket[5m])))
+
+# API error rate (5xx responses per second)
+sum(rate(phishnet_api_requests_total{status=~"5.."}[5m]))
+```
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
