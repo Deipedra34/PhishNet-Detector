@@ -391,11 +391,20 @@ public final class ApiServer {
 
     // --- metrics ----------------------------------------------------------------------
 
-    /** Counts an API request under its endpoint's path. Other paths (the dashboard's files) aren't API requests. */
+    /** The {@code endpoint} label for requests to a path under /api/ that isn't an endpoint. */
+    static final String OTHER_ENDPOINT = "other";
+
+    /**
+     * Counts an API request under its endpoint's path. Unknown paths under /api/ share one
+     * label, so requests for made-up URLs can't create new series without limit. Other paths
+     * (the dashboard's files) aren't API requests.
+     */
     private void countRequest(Context ctx) {
         String path = ctx.path();
         if (API_PATHS.contains(path) || path.equals(METRICS_PATH)) {
             metrics.apiRequest(path, ctx.statusCode());
+        } else if (path.equals("/api") || path.startsWith("/api/")) {
+            metrics.apiRequest(OTHER_ENDPOINT, ctx.statusCode());
         }
     }
 
