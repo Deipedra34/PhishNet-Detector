@@ -122,6 +122,10 @@ final class ServeCommand implements Callable<Integer> {
             throw new ParameterException(spec.commandLine(),
                     Messages.text("cli.invalid.nonNegative", "--rate-limit", rateLimit));
         }
+        if (noAuth && metricsRequireAuth) {
+            throw new ParameterException(spec.commandLine(),
+                    Messages.text("serve.error.metricsAuthNoAuth"));
+        }
         if (noAuth && regenerateKey) {
             throw new ParameterException(spec.commandLine(),
                     Messages.text("serve.error.regenerateNoAuth"));
