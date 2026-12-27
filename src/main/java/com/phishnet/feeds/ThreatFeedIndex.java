@@ -113,15 +113,22 @@ public final class ThreatFeedIndex {
         }
         List<FeedMatch> urlMatches = matches.stream().filter(m -> m.kind() == FeedMatch.Kind.URL).toList();
         if (!urlMatches.isEmpty()) {
+            countMatches(urlMatches);
             return List.of(new Signal(RiskScorer.KNOWN_PHISHING_URL, SignalCategory.URL,
                     Text.of("signal.knownPhishingUrl", sources(urlMatches)), evidence(urlMatches)));
         }
         if (!matches.isEmpty()) {
+            countMatches(matches);
             return List.of(new Signal(RiskScorer.KNOWN_PHISHING_DOMAIN, SignalCategory.DOMAIN,
                     Text.of("signal.knownPhishingDomain", sources(matches)),
                     evidence(matches)));
         }
         return List.of();
+    }
+
+    /** Counts the scan once for each feed behind its feed signal. */
+    private void countMatches(List<FeedMatch> matches) {
+        matches.stream().map(FeedMatch::source).distinct().forEach(metrics::threatFeedMatch);
     }
 
     private static String sources(List<FeedMatch> matches) {
