@@ -93,4 +93,20 @@ class MetricsEndpointTest {
         assertEquals(2, value(body, "phishnet_scans_total{level=\"LOW\",type=\"url\"}"));
         assertEquals(0, value(body, "phishnet_scans_total{level=\"LOW\",type=\"email\"}"));
     }
+
+    @Test
+    void emailScansIncrementTheScanCounter() throws Exception {
+        server = newServer().start(0);
+        String eml = "From: Alice <alice@example.com>\\r\\nTo: bob@example.com\\r\\nSubject: Lunch\\r\\n\\r\\nSee you at noon.\\r\\n";
+
+        assertEquals(200, send("POST", "/api/scan/email", null, "{\"raw\":\"" + eml + "\"}").statusCode());
+
+        String body = scrape(null).body();
+        double emails = 0;
+        for (String level : new String[] {"LOW", "MEDIUM", "HIGH"}) {
+            emails += value(body, "phishnet_scans_total{level=\"" + level + "\",type=\"email\"}");
+        }
+        assertEquals(1, emails);
+        assertEquals(1, value(body, "phishnet_scan_duration_seconds_count{type=\"email\"}"));
+    }
 }
