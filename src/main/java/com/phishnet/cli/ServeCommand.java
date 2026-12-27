@@ -205,6 +205,10 @@ final class ServeCommand implements Callable<Integer> {
             out.println(Messages.text("serve.recording", history.file()));
         }
         printApiKey(apiKey, server.port());
+        if (apiKey != null) {
+            out.println(Messages.text(metricsRequireAuth ? "serve.metrics.auth" : "serve.metrics.open",
+                    ApiServer.METRICS_PATH));
+        }
         int limit = effectiveRateLimit(config);
         out.println(limit > 0
                 ? Messages.text("serve.rateLimit", limit)
