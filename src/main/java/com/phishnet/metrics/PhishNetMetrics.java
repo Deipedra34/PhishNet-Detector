@@ -2,6 +2,7 @@ package com.phishnet.metrics;
 
 import com.phishnet.model.RiskLevel;
 import io.prometheus.metrics.core.metrics.Counter;
+import io.prometheus.metrics.core.metrics.Histogram;
 import io.prometheus.metrics.expositionformats.PrometheusTextFormatWriter;
 import io.prometheus.metrics.model.registry.PrometheusRegistry;
 
@@ -9,6 +10,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 
 /**
  * PhishNet's Prometheus metrics, and the registry they live in.
@@ -37,11 +39,19 @@ public final class PhishNetMetrics {
         }
     }
 
+    /**
+     * Upper bounds of the scan duration buckets, in seconds. A URL scan with a live WHOIS
+     * lookup can take up to the API's 20-second timeout, so they reach well past that.
+     */
+    static final double[] SCAN_DURATION_BUCKETS = {
+            0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 20, 30};
+
     private static final PhishNetMetrics GLOBAL = new PhishNetMetrics(new PrometheusRegistry());
 
     private final PrometheusRegistry registry;
     private final PrometheusTextFormatWriter writer = PrometheusTextFormatWriter.create();
     private final Counter scans;
+    private final Histogram scanDuration;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
@@ -50,6 +60,13 @@ public final class PhishNetMetrics {
                 .name("phishnet_scans_total")
                 .help("Scans performed, by what was scanned and the risk level found")
                 .labelNames("type", "level")
+                .register(registry);
+        this.scanDuration = Histogram.builder()
+                .name("phishnet_scan_duration_seconds")
+                .help("Time taken by one scan, from receiving the target to its score")
+                .labelNames("type")
+                .classicOnly()
+                .classicUpperBounds(SCAN_DURATION_BUCKETS)
                 .register(registry);
     }
 
@@ -71,6 +88,11 @@ public final class PhishNetMetrics {
     /** Counts one finished scan. */
     public void scanned(ScanType type, RiskLevel level) {
         scans.labelValues(type.label(), level.name()).inc();
+    }
+
+    /** Records how long one scan took. */
+    public void scanDuration(ScanType type, Duration duration) {
+        scanDuration.labelValues(type.label()).observe(duration.toNanos() / 1e9);
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
