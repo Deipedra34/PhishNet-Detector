@@ -79,6 +79,9 @@ final class ServeCommand implements Callable<Integer> {
     @Option(names = "--no-auth")
     private boolean noAuth;
 
+    @Option(names = "--metrics-require-auth")
+    private boolean metricsRequireAuth;
+
     /** Environment variable naming the built dashboard directory (set in the Docker image). */
     static final String DASHBOARD_DIR_ENV = "PHISHNET_DASHBOARD_DIR";
 
@@ -178,7 +181,8 @@ final class ServeCommand implements Callable<Integer> {
                 .withFeeds(threatFeeds.apply(config.threatFeeds().withEnvironment(System.getenv())))
                 .withDashboard(dashboard)
                 .withApiKey(apiKey == null ? null : apiKey.key())
-                .withRateLimit(effectiveRateLimit(config));
+                .withRateLimit(effectiveRateLimit(config))
+                .withMetricsAuth(metricsRequireAuth);
         try {
             server.start(port);
         } catch (RuntimeException e) {
