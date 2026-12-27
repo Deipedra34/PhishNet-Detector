@@ -586,4 +586,14 @@ class DashboardApiTest {
             return now;
         }
     }
+
+    @Test
+    void metricsAreStillServedAlongsideTheDashboard() throws Exception {
+        server = newServer().withHistory(readOnly()).withDashboard(builtDashboard()).start(0);
+
+        Response metrics = get("/metrics");
+        assertEquals(200, metrics.status());
+        assertTrue(metrics.contentType().startsWith("text/plain; version=0.0.4"), metrics.contentType());
+        assertTrue(metrics.text().contains("phishnet_scans_total"), metrics.text());
+    }
 }
