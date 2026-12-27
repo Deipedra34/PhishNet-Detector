@@ -55,6 +55,7 @@ public final class PhishNetMetrics {
     private final Histogram scanDuration;
     private final Counter apiRequests;
     private final Counter threatFeedMatches;
+    private final Counter pluginEvaluations;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
@@ -80,6 +81,11 @@ public final class PhishNetMetrics {
                 .name("phishnet_threat_feed_matches_total")
                 .help("Scans in which a threat feed listed the target, by feed")
                 .labelNames("feed")
+                .register(registry);
+        this.pluginEvaluations = Counter.builder()
+                .name("phishnet_plugin_evaluations_total")
+                .help("Calls made to scoring plugins, by plugin name")
+                .labelNames("plugin")
                 .register(registry);
     }
 
@@ -121,6 +127,11 @@ public final class PhishNetMetrics {
     /** Counts one scan that {@code feed} listed the target of. */
     public void threatFeedMatch(FeedSource feed) {
         threatFeedMatches.labelValues(feed.id()).inc();
+    }
+
+    /** Counts one call to the plugin named {@code plugin}, whatever its outcome. */
+    public void pluginEvaluation(String plugin) {
+        pluginEvaluations.labelValues(plugin).inc();
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
