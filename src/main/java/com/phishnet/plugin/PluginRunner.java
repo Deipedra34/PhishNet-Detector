@@ -144,6 +144,7 @@ public final class PluginRunner implements AutoCloseable {
             PluginResult result = call.get(timeoutMillis, TimeUnit.MILLISECONDS);
             active.consecutiveTimeouts.set(0);
             if (result == null) {
+                metrics.pluginFailure(active.metadata.name());
                 warn(active, Messages.text("plugin.warn.failed", active.metadata.name(), context.target(),
                         "evaluate() returned null"));
             }
@@ -165,6 +166,7 @@ public final class PluginRunner implements AutoCloseable {
             return null;
         } catch (ExecutionException e) {
             active.consecutiveTimeouts.set(0);
+            metrics.pluginFailure(active.metadata.name());
             warn(active, Messages.text("plugin.warn.failed", active.metadata.name(), context.target(),
                     PluginLoader.describe(e.getCause() == null ? e : e.getCause())));
             return null;
