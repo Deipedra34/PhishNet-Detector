@@ -2270,6 +2270,20 @@ separately from `serve`, often on other machines, and have no metrics endpoint, 
 the API process can't see them without a new mechanism such as worker heartbeats in
 Redis. The queue length is visible in Redis itself (`LLEN`).
 
+### Grafana dashboard
+
+[`monitoring/grafana-dashboard.json`](monitoring/grafana-dashboard.json) is a
+starter dashboard: scans over time by risk level, scan latency percentiles (p50,
+p95, p99), API request rate by status, threat feed match rate, and rate limit
+rejections and plugin failures. To use it:
+
+1. In Grafana, go to **Dashboards → New → Import**.
+2. Upload `monitoring/grafana-dashboard.json` (or paste its contents).
+3. Pick your Prometheus data source when asked, and click **Import**.
+
+The dashboard's **instance** variable switches between several `phishnet serve`
+instances scraped by the same Prometheus.
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
