@@ -449,6 +449,7 @@ public final class ApiServer {
         }
         RateLimiter.Decision decision = rateLimiter.tryAcquire(ctx.ip());
         if (!decision.allowed()) {
+            metrics.rateLimitRejection();
             long seconds = decision.retryAfterSeconds();
             // Headers set before throwing are kept on the error response.
             ctx.header("Retry-After", Long.toString(seconds));
