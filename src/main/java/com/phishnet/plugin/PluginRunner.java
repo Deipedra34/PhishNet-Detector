@@ -1,6 +1,7 @@
 package com.phishnet.plugin;
 
 import com.phishnet.i18n.Messages;
+import com.phishnet.metrics.PhishNetMetrics;
 import com.phishnet.plugin.api.PluginMetadata;
 import com.phishnet.plugin.api.PluginResult;
 import com.phishnet.plugin.api.ScanContext;
@@ -10,6 +11,7 @@ import java.io.PrintStream;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -43,7 +45,8 @@ public final class PluginRunner implements AutoCloseable {
     static final int MAX_CONSECUTIVE_TIMEOUTS = 3;
     static final int MAX_WARNINGS = 3;
 
-    private static final PluginRunner NONE = new PluginRunner(List.of(), DEFAULT_TIMEOUT, System.err);
+    private static final PluginRunner NONE =
+            new PluginRunner(List.of(), DEFAULT_TIMEOUT, System.err, PhishNetMetrics.global());
     private static final AtomicInteger THREAD_IDS = new AtomicInteger();
 
     /** One plugin's signal for one scan. */
@@ -68,6 +71,7 @@ public final class PluginRunner implements AutoCloseable {
     private final long timeoutMillis;
     private final PrintStream err;
     private final ExecutorService executor;
+    private final PhishNetMetrics metrics;
 
     /**
      * @param plugins the plugins to run: the loaded ones in {@code plugins}, in load order
@@ -75,10 +79,16 @@ public final class PluginRunner implements AutoCloseable {
      * @param err     where warnings go
      */
     public PluginRunner(PluginSet plugins, Duration timeout, PrintStream err) {
-        this(plugins.loaded(), timeout, err);
+        this(plugins, timeout, err, PhishNetMetrics.global());
     }
 
-    private PluginRunner(List<LoadedPlugin> loaded, Duration timeout, PrintStream err) {
+    /** Same, counting plugin calls in {@code metrics} instead of {@link PhishNetMetrics#global()}. */
+    public PluginRunner(PluginSet plugins, Duration timeout, PrintStream err, PhishNetMetrics metrics) {
+        this(plugins.loaded(), timeout, err, metrics);
+    }
+
+    private PluginRunner(List<LoadedPlugin> loaded, Duration timeout, PrintStream err, PhishNetMetrics metrics) {
+        this.metrics = Objects.requireNonNull(metrics);
         this.plugins = loaded.stream().map(Active::new).toList();
         this.timeoutMillis = Math.max(1, timeout.toMillis());
         this.err = err;
