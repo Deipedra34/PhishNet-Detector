@@ -85,4 +85,16 @@ class PhishNetMetricsTest {
         assertEquals(2, value(scrape, "phishnet_threat_feed_matches_total{feed=\"openphish\"}"));
         assertEquals(1, value(scrape, "phishnet_threat_feed_matches_total{feed=\"phishtank\"}"));
     }
+
+    @Test
+    void pluginEvaluationsAndFailuresAreCountedByPlugin() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        metrics.pluginEvaluation("brand-check");
+        metrics.pluginEvaluation("brand-check");
+        metrics.pluginFailure("brand-check");
+
+        String scrape = metrics.scrape();
+        assertEquals(2, value(scrape, "phishnet_plugin_evaluations_total{plugin=\"brand-check\"}"));
+        assertEquals(1, value(scrape, "phishnet_plugin_failures_total{plugin=\"brand-check\"}"));
+    }
 }
