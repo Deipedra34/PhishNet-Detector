@@ -60,4 +60,16 @@ class PhishNetMetricsTest {
         double[] buckets = PhishNetMetrics.SCAN_DURATION_BUCKETS;
         assertTrue(buckets[buckets.length - 1] > 20, "largest bucket " + buckets[buckets.length - 1]);
     }
+
+    @Test
+    void apiRequestsAreCountedByEndpointAndStatus() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        metrics.apiRequest("/api/scan/url", 200);
+        metrics.apiRequest("/api/scan/url", 200);
+        metrics.apiRequest("/api/scan/url", 401);
+
+        String scrape = metrics.scrape();
+        assertEquals(2, value(scrape, "phishnet_api_requests_total{endpoint=\"/api/scan/url\",status=\"200\"}"));
+        assertEquals(1, value(scrape, "phishnet_api_requests_total{endpoint=\"/api/scan/url\",status=\"401\"}"));
+    }
 }
