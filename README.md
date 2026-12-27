@@ -2203,7 +2203,8 @@ only: no URL, email address, or scan result ever appears in them.
 
 ### Prometheus scrape config
 
-Add a job for `phishnet serve` to `prometheus.yml`:
+Add a job for `phishnet serve` to `prometheus.yml` (a complete example is in
+[`monitoring/prometheus.yml`](monitoring/prometheus.yml)):
 
 ```yaml
 scrape_configs:

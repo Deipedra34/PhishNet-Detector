@@ -1,0 +1,20 @@
+# Example Prometheus configuration for scraping phishnet serve's GET /metrics.
+# Start Prometheus with: prometheus --config.file=monitoring/prometheus.yml
+# See the README's "Monitoring (Prometheus/Grafana)" section.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: phishnet
+    metrics_path: /metrics
+    static_configs:
+      # host:port of each phishnet serve instance
+      - targets: ["localhost:8080"]
+
+    # Only when phishnet serve runs with --metrics-require-auth: send the API key
+    # (needs Prometheus 2.55 or newer). The file holds the key on a line of its own.
+    # http_headers:
+    #   X-API-Key:
+    #     files: ["/etc/prometheus/phishnet-api-key"]
