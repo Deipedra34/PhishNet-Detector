@@ -251,4 +251,20 @@ class ServeAuthTest {
             assertTrue(help.stdout().contains(option), option);
         }
     }
+
+    @Test
+    void metricsAreOpenByDefaultAndKeyedWithMetricsRequireAuth() throws Exception {
+        Captured open = serve();
+        assertEquals(0, open.exitCode(), open.stderr());
+        assertTrue(open.stdout().contains("  GET  /metrics"), open.stdout());
+        assertTrue(open.stdout().contains("Metrics: GET /metrics is open without an API key"), open.stdout());
+        assertEquals(200, status("GET", "/metrics", null));
+        started.get(0).startedServer().stop();
+
+        Captured keyed = serve("--metrics-require-auth");
+        assertEquals(0, keyed.exitCode(), keyed.stderr());
+        assertTrue(keyed.stdout().contains("Metrics: GET /metrics requires the API key"), keyed.stdout());
+        assertEquals(401, status("GET", "/metrics", null));
+        assertEquals(200, status("GET", "/metrics", storedKey()));
+    }
 }
