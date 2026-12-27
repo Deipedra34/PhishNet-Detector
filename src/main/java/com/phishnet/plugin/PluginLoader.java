@@ -81,7 +81,8 @@ public final class PluginLoader {
         Set<String> names = new HashSet<>();
         for (Path jar : jars) {
             URL url;
-            try (JarFile ignored = new JarFile(jar.toFile())) {
+            // Opened only to check it's a readable JAR before handing it to a class loader.
+            try (JarFile _ = new JarFile(jar.toFile())) {
                 url = jar.toUri().toURL();
             } catch (IOException e) {
                 plugins.add(LoadedPlugin.failed(jar, jar.getFileName().toString(), "not a readable JAR file: "
