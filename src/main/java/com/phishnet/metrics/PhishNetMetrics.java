@@ -1,5 +1,6 @@
 package com.phishnet.metrics;
 
+import com.phishnet.feeds.FeedSource;
 import com.phishnet.model.RiskLevel;
 import io.prometheus.metrics.core.metrics.Counter;
 import io.prometheus.metrics.core.metrics.Histogram;
@@ -53,6 +54,7 @@ public final class PhishNetMetrics {
     private final Counter scans;
     private final Histogram scanDuration;
     private final Counter apiRequests;
+    private final Counter threatFeedMatches;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
@@ -73,6 +75,11 @@ public final class PhishNetMetrics {
                 .name("phishnet_api_requests_total")
                 .help("REST API requests answered, by endpoint and HTTP status code")
                 .labelNames("endpoint", "status")
+                .register(registry);
+        this.threatFeedMatches = Counter.builder()
+                .name("phishnet_threat_feed_matches_total")
+                .help("Scans in which a threat feed listed the target, by feed")
+                .labelNames("feed")
                 .register(registry);
     }
 
@@ -109,6 +116,11 @@ public final class PhishNetMetrics {
      */
     public void apiRequest(String endpoint, int status) {
         apiRequests.labelValues(endpoint, Integer.toString(status)).inc();
+    }
+
+    /** Counts one scan that {@code feed} listed the target of. */
+    public void threatFeedMatch(FeedSource feed) {
+        threatFeedMatches.labelValues(feed.id()).inc();
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
