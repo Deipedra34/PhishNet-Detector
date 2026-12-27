@@ -1,0 +1,80 @@
+package com.phishnet.api;
+
+import com.phishnet.metrics.PhishNetMetrics;
+import com.phishnet.model.PhishNetConfig;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/** {@code GET /metrics} over real HTTP, against an {@link ApiServer} on a free port. */
+class MetricsEndpointTest {
+
+    private static final String KEY = "test-api-key-0123456789abcdef";
+
+    private final HttpClient http = HttpClient.newHttpClient();
+    private final PhishNetMetrics metrics = PhishNetMetrics.create();
+    private ApiServer server;
+
+    @AfterEach
+    void stopServer() {
+        if (server != null) {
+            server.stop();
+        }
+    }
+
+    /** A server with WHOIS and history off, recording into this test's own metrics. */
+    private ApiServer newServer() {
+        PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
+        return new ApiServer(new ScanService(PhishNetConfig.defaultConfig(), null), log).withMetrics(metrics);
+    }
+
+    private HttpResponse<String> send(String method, String path, String apiKey, String json) throws Exception {
+        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://localhost:" + server.port() + path))
+                .method(method, json == null ? HttpRequest.BodyPublishers.noBody()
+                        : HttpRequest.BodyPublishers.ofString(json));
+        if (json != null) {
+            request.header("Content-Type", "application/json");
+        }
+        if (apiKey != null) {
+            request.header(ApiServer.API_KEY_HEADER, apiKey);
+        }
+        return http.send(request.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private HttpResponse<String> scrape(String apiKey) throws Exception {
+        return send("GET", ApiServer.METRICS_PATH, apiKey, null);
+    }
+
+    @Test
+    void metricsAreServedInThePrometheusTextFormat() throws Exception {
+        server = newServer().start(0);
+
+        HttpResponse<String> response = scrape(null);
+        assertEquals(200, response.statusCode());
+        String contentType = response.headers().firstValue("Content-Type").orElse("");
+        assertTrue(contentType.startsWith("text/plain; version=0.0.4"), contentType);
+        assertEquals("no-store", response.headers().firstValue("Cache-Control").orElse(null));
+        assertTrue(response.body().contains("# TYPE phishnet_scans_total counter"), response.body());
+        assertTrue(response.body().contains("# TYPE phishnet_scan_duration_seconds histogram"), response.body());
+    }
+
+    @Test
+    void metricsNeedNoApiKeyByDefault() throws Exception {
+        server = newServer().withApiKey(KEY).start(0);
+
+        assertEquals(200, scrape(null).statusCode());
+        assertEquals(200, scrape("wrong-key").statusCode());
+        // The API itself still requires the key.
+        assertEquals(401, send("GET", "/api/auth/check", null, null).statusCode());
+    }
+}
