@@ -1,5 +1,6 @@
 package com.phishnet.feeds;
 
+import com.phishnet.metrics.PhishNetMetrics;
 import com.phishnet.model.Signal;
 import com.phishnet.model.SignalCategory;
 import com.phishnet.scoring.RiskScorer;
@@ -9,6 +10,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 
+import static com.phishnet.metrics.MetricsText.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -165,5 +167,47 @@ class ThreatFeedIndexTest {
 
         assertTrue(index.matches("not a url at all").isEmpty());
         assertTrue(index.matches("").isEmpty());
+    }
+
+    @Test
+    void feedSignalsAreCountedOncePerFeedThatListsTheTarget() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        ThreatFeedIndex index = new ThreatFeedIndex(List.of(
+                snapshot(FeedSource.OPENPHISH, "evil.example/login"),
+                snapshot(FeedSource.PHISHTANK, "evil.example/login")), List.of(), Set.of(), metrics);
+
+        index.signalsFor("https://evil.example/login");
+        index.signalsFor("https://evil.example/other");
+        index.signalsFor("https://example.com/");
+
+        String scrape = metrics.scrape();
+        assertEquals(2, value(scrape, "phishnet_threat_feed_matches_total{feed=\"openphish\"}"));
+        assertEquals(2, value(scrape, "phishnet_threat_feed_matches_total{feed=\"phishtank\"}"));
+    }
+
+    @Test
+    void severalListedLinksInOneEmailCountAsOneMatchPerFeed() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        ThreatFeedIndex index = new ThreatFeedIndex(List.of(
+                snapshot(FeedSource.OPENPHISH, "evil.example/a", "evil.example/b")), List.of(), Set.of(), metrics);
+
+        index.signalsForAny(List.of("https://evil.example/a", "https://evil.example/b"));
+
+        assertEquals(1, value(metrics.scrape(), "phishnet_threat_feed_matches_total{feed=\"openphish\"}"));
+    }
+
+    @Test
+    void onlyTheFeedsBehindAUrlLevelSignalAreCounted() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        ThreatFeedIndex index = new ThreatFeedIndex(List.of(
+                snapshot(FeedSource.OPENPHISH, "evil.example/login"),
+                snapshot(FeedSource.PHISHTANK, "evil.example/other")), List.of(), Set.of(), metrics);
+
+        // OpenPhish lists this exact URL; PhishTank only lists the host, which the URL-level signal outranks.
+        index.signalsFor("https://evil.example/login");
+
+        String scrape = metrics.scrape();
+        assertEquals(1, value(scrape, "phishnet_threat_feed_matches_total{feed=\"openphish\"}"));
+        assertEquals(0, value(scrape, "phishnet_threat_feed_matches_total{feed=\"phishtank\"}"));
     }
 }
