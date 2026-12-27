@@ -352,4 +352,21 @@ class PluginRunnerTest {
         assertEquals(2, value(scrape, "phishnet_plugin_failures_total{plugin=\"Broken\"}"));
         assertEquals(2, value(scrape, "phishnet_plugin_failures_total{plugin=\"Nothing\"}"));
     }
+
+    @Test
+    void timeoutsCountAsFailuresAndATurnedOffPluginIsNoLongerCalled() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        PluginSet set = setOf(plugin("Hang", sleepFor(Duration.ofSeconds(5))));
+        try (PluginRunner runner = new PluginRunner(set, Duration.ofMillis(30), err, metrics)) {
+            for (int i = 0; i < PluginRunner.MAX_CONSECUTIVE_TIMEOUTS + 2; i++) {
+                runner.evaluate(CONTEXT);
+            }
+        }
+
+        String scrape = metrics.scrape();
+        assertEquals(PluginRunner.MAX_CONSECUTIVE_TIMEOUTS,
+                value(scrape, "phishnet_plugin_evaluations_total{plugin=\"Hang\"}"));
+        assertEquals(PluginRunner.MAX_CONSECUTIVE_TIMEOUTS,
+                value(scrape, "phishnet_plugin_failures_total{plugin=\"Hang\"}"));
+    }
 }
