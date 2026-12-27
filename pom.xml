@@ -138,6 +138,13 @@
             <artifactId>prometheus-metrics-core</artifactId>
             <version>${prometheus.version}</version>
         </dependency>
+        <!-- Writes the registry in the Prometheus text format that GET /metrics answers with.
+             Only the text formats: no protobuf, and no HTTP server, as Javalin serves it. -->
+        <dependency>
+            <groupId>io.prometheus</groupId>
+            <artifactId>prometheus-metrics-exposition-textformats</artifactId>
+            <version>${prometheus.version}</version>
+        </dependency>
 
         <!-- Test dependencies -->
         <!-- In-process, pure-Java fake Redis server, so the queue tests need no real Redis. -->
