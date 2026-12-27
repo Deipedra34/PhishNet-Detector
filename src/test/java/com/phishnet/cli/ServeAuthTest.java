@@ -267,4 +267,13 @@ class ServeAuthTest {
         assertEquals(401, status("GET", "/metrics", null));
         assertEquals(200, status("GET", "/metrics", storedKey()));
     }
+
+    @Test
+    void metricsRequireAuthCannotBeCombinedWithNoAuth() {
+        Captured result = serve("--no-auth", "--metrics-require-auth");
+
+        assertEquals(2, result.exitCode());
+        assertTrue(result.stderr().contains("--metrics-require-auth and --no-auth can't be combined"), result.stderr());
+        assertNull(started.get(0).startedServer());
+    }
 }
