@@ -57,6 +57,7 @@ public final class PhishNetMetrics {
     private final Counter threatFeedMatches;
     private final Counter pluginEvaluations;
     private final Counter pluginFailures;
+    private final Counter rateLimitRejections;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
@@ -92,6 +93,10 @@ public final class PhishNetMetrics {
                 .name("phishnet_plugin_failures_total")
                 .help("Plugin calls that threw, returned nothing, or ran over the time limit, by plugin name")
                 .labelNames("plugin")
+                .register(registry);
+        this.rateLimitRejections = Counter.builder()
+                .name("phishnet_rate_limit_rejections_total")
+                .help("Scan requests refused with 429 Too Many Requests by the rate limiter")
                 .register(registry);
     }
 
@@ -143,6 +148,11 @@ public final class PhishNetMetrics {
     /** Counts one call to the plugin named {@code plugin} that failed or timed out. */
     public void pluginFailure(String plugin) {
         pluginFailures.labelValues(plugin).inc();
+    }
+
+    /** Counts one request the rate limiter refused. */
+    public void rateLimitRejection() {
+        rateLimitRejections.inc();
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
