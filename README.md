@@ -2168,6 +2168,23 @@ own.
 Plugins run on CLI scans only. The REST API (`phishnet serve`), queue workers, and the
 mailbox monitor don't load them.
 
+## Monitoring (Prometheus/Grafana)
+
+`phishnet serve` exposes [Prometheus](https://prometheus.io) metrics at
+`GET /metrics`, in the standard text exposition format, so scan activity, the risk
+mix, latency, and API health can be followed over time in Prometheus and Grafana.
+Nothing needs turning on: the endpoint is there whenever the API runs.
+
+```
+$ curl -s http://localhost:8080/metrics | grep phishnet_scans_total
+# HELP phishnet_scans_total Scans performed, by what was scanned and the risk level found
+# TYPE phishnet_scans_total counter
+phishnet_scans_total{level="HIGH",type="url"} 12.0
+phishnet_scans_total{level="LOW",type="url"} 230.0
+phishnet_scans_total{level="MEDIUM",type="url"} 41.0
+...
+```
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
