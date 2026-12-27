@@ -1,6 +1,7 @@
 package com.phishnet.feeds;
 
 import com.phishnet.i18n.Text;
+import com.phishnet.metrics.PhishNetMetrics;
 import com.phishnet.model.Signal;
 import com.phishnet.model.SignalCategory;
 import com.phishnet.scoring.RiskScorer;
@@ -8,6 +9,7 @@ import com.phishnet.scoring.RiskScorer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -23,6 +25,7 @@ public final class ThreatFeedIndex {
     private final List<FeedSnapshot> snapshots;
     private final List<FeedStatus> statuses;
     private final Set<String> sharedHosts;
+    private final PhishNetMetrics metrics;
 
     /**
      * @param sharedHosts hosts where many unrelated sites live (shared hosting,
@@ -30,9 +33,16 @@ public final class ThreatFeedIndex {
      *                    the rest of the host, so they never produce a domain match
      */
     public ThreatFeedIndex(List<FeedSnapshot> snapshots, List<FeedStatus> statuses, Set<String> sharedHosts) {
+        this(snapshots, statuses, sharedHosts, PhishNetMetrics.global());
+    }
+
+    /** Same, counting feed matches in {@code metrics} instead of {@link PhishNetMetrics#global()}. */
+    public ThreatFeedIndex(List<FeedSnapshot> snapshots, List<FeedStatus> statuses, Set<String> sharedHosts,
+                           PhishNetMetrics metrics) {
         this.snapshots = List.copyOf(snapshots);
         this.statuses = List.copyOf(statuses);
         this.sharedHosts = Set.copyOf(sharedHosts);
+        this.metrics = Objects.requireNonNull(metrics);
     }
 
     /** No feed data at all - what {@code --no-threat-feeds} uses. */
