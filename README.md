@@ -64,6 +64,7 @@ menu. See [Languages](#languages).
 - [Real-Time Email Monitoring](#real-time-email-monitoring)
 - [Parallel & Distributed Scanning](#parallel--distributed-scanning)
 - [Plugin Architecture](#plugin-architecture)
+- [Monitoring (Prometheus/Grafana)](#monitoring-prometheusgrafana)
 - [Languages](#languages)
 - [Docker](#docker)
 - [Configuration](#configuration)
@@ -1134,8 +1135,10 @@ PhishNet API listening on http://localhost:8080 (Ctrl+C to stop)
   GET  /api/history/stats
   GET  /api/feeds/status
   GET  /api/auth/check
+  GET  /metrics
 Recording scans to /home/alice/.phishnet/phishnet-history.db
 API key required (X-API-Key header): from /home/alice/.phishnet/api-key
+Metrics: GET /metrics is open without an API key (--metrics-require-auth to require it)
 Rate limit: 60 scan requests per minute per client
 Web dashboard: http://localhost:8080/ (from /home/alice/PhishNet-Detector/dashboard/dist)
 ```
@@ -1156,10 +1159,12 @@ see [Authentication and rate limiting](#authentication-and-rate-limiting).)
 | `--regenerate-key` | Replace the API key with a new one (printed once) before starting; the old key stops working |
 | `--no-auth` | Don't require an API key - every endpoint is open to anyone who can reach the port. Local development only |
 | `--rate-limit <n>` | Scan requests each client IP may make per minute (default `api.rateLimitPerMinute` from the config, `60`; `0` turns it off) |
+| `--metrics-require-auth` | Require the API key on `GET /metrics` too; by default Prometheus can scrape it without one (see [Monitoring](#monitoring-prometheusgrafana)) |
 
 The server runs until stopped with Ctrl+C (or SIGTERM), which shuts it down
 cleanly. Exit code `2` means a bad option (e.g. an out-of-range port, a negative
-`--rate-limit`, or `--no-auth` together with `--regenerate-key`), `1` means the
+`--rate-limit`, or `--no-auth` together with `--regenerate-key` or
+`--metrics-require-auth`), `1` means the
 config couldn't be loaded, the API key couldn't be read or written, the port
 couldn't be bound, or `--dashboard` points at a directory without an
 `index.html`.
@@ -1273,6 +1278,7 @@ server runs with `--no-auth`); the examples below use `$API_KEY` for it.
 | `GET` | `/api/history/stats` | query `top` (optional) | the `phishnet history stats` figures |
 | `GET` | `/api/feeds/status` | - | the `phishnet feeds status` figures |
 | `GET` | `/api/auth/check` | - | `{"status":"ok"}` if the API key is accepted (401 if not) |
+| `GET` | `/metrics` | - (no API key needed unless `--metrics-require-auth`) | Prometheus metrics in the text exposition format (see [Monitoring](#monitoring-prometheusgrafana)) |
 
 Every scan result has the same core fields as the CLI's `--json` output -
 `target`, `score` (0-100), `level` (`LOW`/`MEDIUM`/`HIGH`), `recommendation`,
@@ -2828,6 +2834,7 @@ src/main/java/com/phishnet/
   api/        ApiServer (Javalin routes, validation, JSON errors, API key check, dashboard static files), ApiLanguage (Accept-Language), ScanService (analyzer/scorer wrapper), HistoryApi and FeedsApi (read-only dashboard endpoints), ApiKeyStore (API key file), RateLimiter (per-client token bucket)
   plugin/     PluginLoader (plugins directory, ServiceLoader), PluginApiClassLoader (isolation), PluginSet, LoadedPlugin, PluginRunner (time limit, failure handling), PluginScoring (plugin signals in the score)
   plugin/api/ ScoringPlugin, ScanContext, PluginResult, PluginMetadata (the API plugins are written against)
+  metrics/    PhishNetMetrics (Prometheus counters and histogram, served at GET /metrics)
   i18n/       Messages (resource bundle lookup, --lang and Accept-Language languages), Text, Localized
   util/       LevenshteinDistance, HomoglyphUtil, ConfigLoader, AnsiColor, ColorSupport
 src/main/resources/i18n/     messages.properties (English: help, output, scan results, API errors), messages_tr.properties (Turkish)
@@ -2842,6 +2849,7 @@ Dockerfile, .dockerignore    container image (see Docker)
 dashboard/                   React + Vite web dashboard (see Web Dashboard)
 browser-extension/           Chrome/Edge/Firefox extension (see Browser extension)
 examples/example-plugin/     example scoring plugin with its own Maven build (see Plugin Architecture)
+monitoring/                  prometheus.yml and grafana-dashboard.json examples (see Monitoring)
 .github/workflows/           ci.yml, release.yml, docker-publish.yml, security-scan.yml (see Security)
 .github/dependabot.yml       weekly dependency update pull requests (see Security)
 SECURITY.md                  how to report a vulnerability
