@@ -1,5 +1,6 @@
 package com.phishnet.plugin;
 
+import com.phishnet.metrics.PhishNetMetrics;
 import com.phishnet.plugin.api.PluginMetadata;
 import com.phishnet.plugin.api.PluginResult;
 import com.phishnet.plugin.api.ScanContext;
@@ -25,6 +26,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import static com.phishnet.metrics.MetricsText.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
@@ -324,5 +326,30 @@ class PluginRunnerTest {
             assertTrue(started.await(5, TimeUnit.SECONDS));
             assertTrue(worker[0].isDaemon());
         }
+    }
+
+    @Test
+    void everyCallIsCountedAndFailuresAreCountedApart() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        PluginSet set = setOf(
+                plugin("Flagger", c -> PluginResult.flag(10, "flagged")),
+                plugin("Quiet", c -> PluginResult.none()),
+                plugin("Broken", c -> {
+                    throw new IllegalStateException("boom");
+                }),
+                plugin("Nothing", c -> null));
+        try (PluginRunner runner = new PluginRunner(set, Duration.ofSeconds(5), err, metrics)) {
+            runner.evaluate(CONTEXT);
+            runner.evaluate(CONTEXT);
+        }
+
+        String scrape = metrics.scrape();
+        for (String name : List.of("Flagger", "Quiet", "Broken", "Nothing")) {
+            assertEquals(2, value(scrape, "phishnet_plugin_evaluations_total{plugin=\"" + name + "\"}"), name);
+        }
+        assertEquals(0, value(scrape, "phishnet_plugin_failures_total{plugin=\"Flagger\"}"));
+        assertEquals(0, value(scrape, "phishnet_plugin_failures_total{plugin=\"Quiet\"}"));
+        assertEquals(2, value(scrape, "phishnet_plugin_failures_total{plugin=\"Broken\"}"));
+        assertEquals(2, value(scrape, "phishnet_plugin_failures_total{plugin=\"Nothing\"}"));
     }
 }
