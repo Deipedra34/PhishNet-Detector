@@ -56,6 +56,7 @@ public final class PhishNetMetrics {
     private final Counter apiRequests;
     private final Counter threatFeedMatches;
     private final Counter pluginEvaluations;
+    private final Counter pluginFailures;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
@@ -85,6 +86,11 @@ public final class PhishNetMetrics {
         this.pluginEvaluations = Counter.builder()
                 .name("phishnet_plugin_evaluations_total")
                 .help("Calls made to scoring plugins, by plugin name")
+                .labelNames("plugin")
+                .register(registry);
+        this.pluginFailures = Counter.builder()
+                .name("phishnet_plugin_failures_total")
+                .help("Plugin calls that threw, returned nothing, or ran over the time limit, by plugin name")
                 .labelNames("plugin")
                 .register(registry);
     }
@@ -132,6 +138,11 @@ public final class PhishNetMetrics {
     /** Counts one call to the plugin named {@code plugin}, whatever its outcome. */
     public void pluginEvaluation(String plugin) {
         pluginEvaluations.labelValues(plugin).inc();
+    }
+
+    /** Counts one call to the plugin named {@code plugin} that failed or timed out. */
+    public void pluginFailure(String plugin) {
+        pluginFailures.labelValues(plugin).inc();
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
