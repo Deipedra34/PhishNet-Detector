@@ -171,4 +171,24 @@ class MetricsEndpointTest {
         // Scraping is never rate limited.
         assertEquals(200, scrape(null).statusCode());
     }
+
+    @Test
+    void metricsRequireTheApiKeyWhenAskedTo() throws Exception {
+        server = newServer().withApiKey(KEY).withMetricsAuth(true).start(0);
+
+        assertEquals(401, scrape(null).statusCode());
+        assertEquals(401, scrape("wrong-key").statusCode());
+        HttpResponse<String> allowed = scrape(KEY);
+        assertEquals(200, allowed.statusCode());
+        assertTrue(allowed.body().contains("phishnet_scans_total"), allowed.body());
+        // A refused scrape is still counted, so failing scrapers show up in the metrics.
+        assertEquals(2, value(allowed.body(), "phishnet_api_requests_total{endpoint=\"/metrics\",status=\"401\"}"));
+    }
+
+    @Test
+    void requiringTheKeyOnMetricsHasNoEffectWithoutAKey() throws Exception {
+        server = newServer().withMetricsAuth(true).start(0);
+
+        assertEquals(200, scrape(null).statusCode());
+    }
 }
