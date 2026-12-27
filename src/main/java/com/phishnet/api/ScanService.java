@@ -104,8 +104,10 @@ public final class ScanService {
 
     /** Same, with the human-readable text in {@code messages}' language. Doesn't close the stream. */
     public Map<String, Object> scanEmail(String label, InputStream eml, Messages messages) {
+        long start = System.nanoTime();
         EmailAnalysisResult result = emailAnalyzer.analyze(eml);
         RiskScore score = scorer.score(result.allSignals());
+        record(PhishNetMetrics.ScanType.EMAIL, score, start);
         if (history != null) {
             history.recordEmail(label, result.senderAddress(), result.subject(), score);
         }
