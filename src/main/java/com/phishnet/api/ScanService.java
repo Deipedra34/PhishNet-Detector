@@ -7,6 +7,7 @@ import com.phishnet.analyzer.WhoisClient;
 import com.phishnet.cli.ReportFormatter;
 import com.phishnet.history.HistoryDatabase;
 import com.phishnet.i18n.Messages;
+import com.phishnet.metrics.PhishNetMetrics;
 import com.phishnet.model.DomainAgeResult;
 import com.phishnet.model.EmailAnalysisResult;
 import com.phishnet.model.PhishNetConfig;
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Runs one URL or email through the same analyzers and {@link RiskScorer} the
@@ -37,6 +39,7 @@ public final class ScanService {
     private final RiskScorer scorer;
     private final WhoisClient whoisClient;
     private final HistoryDatabase history;
+    private final PhishNetMetrics metrics;
 
     /**
      * @param whoisClient WHOIS transport for URL scans' domain-age lookup, or {@code null}
@@ -51,11 +54,18 @@ public final class ScanService {
      * {@link HistoryDatabase} serializes its own writes, so concurrent requests are safe.
      */
     public ScanService(PhishNetConfig config, WhoisClient whoisClient, HistoryDatabase history) {
+        this(config, whoisClient, history, PhishNetMetrics.global());
+    }
+
+    /** Same, recording scan metrics in {@code metrics} instead of {@link PhishNetMetrics#global()}. */
+    public ScanService(PhishNetConfig config, WhoisClient whoisClient, HistoryDatabase history,
+                       PhishNetMetrics metrics) {
         this.urlAnalyzer = new UrlAnalyzer(config);
         this.emailAnalyzer = new EmailAnalyzer(config, urlAnalyzer);
         this.scorer = new RiskScorer(config);
         this.whoisClient = whoisClient;
         this.history = history;
+        this.metrics = Objects.requireNonNull(metrics);
     }
 
     public Map<String, Object> scanUrl(String url) {
