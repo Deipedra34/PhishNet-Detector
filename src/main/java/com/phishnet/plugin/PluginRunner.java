@@ -151,6 +151,7 @@ public final class PluginRunner implements AutoCloseable {
             return result;
         } catch (TimeoutException e) {
             call.cancel(true);
+            metrics.pluginFailure(active.metadata.name());
             boolean disable;
             synchronized (active) {
                 disable = active.consecutiveTimeouts.incrementAndGet() >= MAX_CONSECUTIVE_TIMEOUTS
