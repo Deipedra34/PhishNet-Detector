@@ -7,6 +7,7 @@ import com.phishnet.feeds.ThreatFeedService;
 import com.phishnet.history.HistoryDatabase;
 import com.phishnet.i18n.Messages;
 import com.phishnet.i18n.Text;
+import com.phishnet.metrics.PhishNetMetrics;
 import io.javalin.Javalin;
 import io.javalin.config.JavalinConfig;
 import io.javalin.config.SizeUnit;
@@ -30,6 +31,7 @@ import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 /**
@@ -119,6 +121,8 @@ public final class ApiServer {
     private byte[] apiKeyDigest;
     /** Limits scan requests per client, or {@code null} for no limit. */
     private RateLimiter rateLimiter;
+    /** Where request and rate limit metrics are recorded. */
+    private PhishNetMetrics metrics = PhishNetMetrics.global();
 
     /**
      * @param log where unexpected (500) errors are reported, with their stack trace
@@ -198,6 +202,16 @@ public final class ApiServer {
     ApiServer withRateLimiter(RateLimiter limiter) {
         requireNotStarted();
         this.rateLimiter = limiter;
+        return this;
+    }
+
+    /**
+     * Records this server's metrics in {@code metrics} instead of {@link PhishNetMetrics#global()}
+     * (lets tests count from zero). Must be called before {@link #start}.
+     */
+    public ApiServer withMetrics(PhishNetMetrics metrics) {
+        requireNotStarted();
+        this.metrics = Objects.requireNonNull(metrics);
         return this;
     }
 
