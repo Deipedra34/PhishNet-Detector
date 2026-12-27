@@ -1,5 +1,6 @@
 package com.phishnet.metrics;
 
+import com.phishnet.feeds.FeedSource;
 import com.phishnet.model.RiskLevel;
 import org.junit.jupiter.api.Test;
 
@@ -71,5 +72,17 @@ class PhishNetMetricsTest {
         String scrape = metrics.scrape();
         assertEquals(2, value(scrape, "phishnet_api_requests_total{endpoint=\"/api/scan/url\",status=\"200\"}"));
         assertEquals(1, value(scrape, "phishnet_api_requests_total{endpoint=\"/api/scan/url\",status=\"401\"}"));
+    }
+
+    @Test
+    void threatFeedMatchesAreCountedByFeed() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        metrics.threatFeedMatch(FeedSource.OPENPHISH);
+        metrics.threatFeedMatch(FeedSource.OPENPHISH);
+        metrics.threatFeedMatch(FeedSource.PHISHTANK);
+
+        String scrape = metrics.scrape();
+        assertEquals(2, value(scrape, "phishnet_threat_feed_matches_total{feed=\"openphish\"}"));
+        assertEquals(1, value(scrape, "phishnet_threat_feed_matches_total{feed=\"phishtank\"}"));
     }
 }
