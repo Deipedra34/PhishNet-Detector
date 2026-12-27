@@ -138,6 +138,7 @@ public final class PluginRunner implements AutoCloseable {
 
     /** One plugin call; {@code null} when it failed or timed out (after warning about it). */
     private PluginResult run(Active active, ScanContext context) {
+        metrics.pluginEvaluation(active.metadata.name());
         Future<PluginResult> call = executor.submit(() -> active.plugin.evaluate(context));
         try {
             PluginResult result = call.get(timeoutMillis, TimeUnit.MILLISECONDS);
