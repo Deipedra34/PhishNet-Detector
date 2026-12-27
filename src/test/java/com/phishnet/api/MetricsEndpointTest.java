@@ -109,4 +109,24 @@ class MetricsEndpointTest {
         assertEquals(1, emails);
         assertEquals(1, value(body, "phishnet_scan_duration_seconds_count{type=\"email\"}"));
     }
+
+    @Test
+    void everyScanIsTimed() throws Exception {
+        server = newServer().start(0);
+        send("POST", "/api/scan/url", null, "{\"url\":\"https://github.com/\"}");
+        send("POST", "/api/scan/url", null, "{\"url\":\"https://example.com/\"}");
+
+        String body = scrape(null).body();
+        assertEquals(2, value(body, "phishnet_scan_duration_seconds_count{type=\"url\"}"));
+        assertEquals(2, value(body, "phishnet_scan_duration_seconds_bucket{type=\"url\",le=\"+Inf\"}"));
+        assertTrue(value(body, "phishnet_scan_duration_seconds_sum{type=\"url\"}") > 0, body);
+    }
+
+    @Test
+    void rejectedScansAreNotCounted() throws Exception {
+        server = newServer().start(0);
+        assertEquals(400, send("POST", "/api/scan/url", null, "{\"url\":\"\"}").statusCode());
+
+        assertEquals(0, value(scrape(null).body(), "phishnet_scan_duration_seconds_count{type=\"url\"}"));
+    }
 }
