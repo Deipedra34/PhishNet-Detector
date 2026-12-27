@@ -127,6 +127,8 @@ public final class ApiServer {
     private RateLimiter rateLimiter;
     /** Where request and rate limit metrics are recorded. */
     private PhishNetMetrics metrics = PhishNetMetrics.global();
+    /** Whether GET /metrics needs the API key too (when one is set). */
+    private boolean metricsRequireAuth;
 
     /**
      * @param log where unexpected (500) errors are reported, with their stack trace
@@ -219,6 +221,18 @@ public final class ApiServer {
         return this;
     }
 
+    /**
+     * Whether {@code GET /metrics} requires the API key set with {@link #withApiKey}, like the
+     * API does. Off by default: metrics are usually scraped from a trusted monitoring network,
+     * and they hold counts only, never scanned URLs or results. Without an API key it has no
+     * effect. Must be called before {@link #start}.
+     */
+    public ApiServer withMetricsAuth(boolean required) {
+        requireNotStarted();
+        this.metricsRequireAuth = required;
+        return this;
+    }
+
     /** Whether {@code directory} looks like a built dashboard (it has an index.html). */
     public static boolean isDashboardDirectory(Path directory) {
         return directory != null && Files.isRegularFile(directory.resolve(DASHBOARD_INDEX));
@@ -290,6 +304,11 @@ public final class ApiServer {
         config.routes.get("/api/feeds/status", ctx -> respond(ctx, HttpStatus.OK, feeds().status()));
         // Reaching this handler means the key (if one is required) was accepted.
         config.routes.get("/api/auth/check", ctx -> respond(ctx, HttpStatus.OK, Map.of("status", "ok")));
+        config.routes.before(METRICS_PATH, ctx -> {
+            if (metricsRequireAuth) {
+                requireApiKey(ctx);
+            }
+        });
         config.routes.get(METRICS_PATH, this::metrics);
         // Per endpoint rather than "/api/*", so an unknown path still answers 404, not 405.
         for (String path : API_PATHS) {
