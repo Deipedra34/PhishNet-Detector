@@ -2214,6 +2214,31 @@ scrape_configs:
       - targets: ["phishnet.internal:8080"]   # host:port of phishnet serve
 ```
 
+### Requiring the API key on /metrics
+
+`GET /metrics` is open without the API key by default, unlike the rest of the API.
+Metrics are usually scraped from a trusted internal network, Prometheus is simpler
+to set up without credentials, and the metrics reveal only counts. Whether that's
+acceptable depends on who can reach the port, so it's a per-deployment choice:
+`phishnet serve --metrics-require-auth` makes `/metrics` require the same
+`X-API-Key` header as the API. Prometheus then needs the key:
+
+```yaml
+scrape_configs:
+  - job_name: phishnet
+    metrics_path: /metrics
+    http_headers:
+      X-API-Key:
+        files: ["/etc/prometheus/phishnet-api-key"]   # file holding the key
+    static_configs:
+      - targets: ["phishnet.internal:8080"]
+```
+
+(`http_headers` needs Prometheus 2.55 or newer.) The startup output says which way
+it is (`Metrics: GET /metrics is open without an API key` or `... requires the API
+key`). The flag can't be combined with `--no-auth`, which has no key to require.
+Refused scrapes still show up as `phishnet_api_requests_total{endpoint="/metrics",status="401"}`.
+
 ## Languages
 
 PhishNet speaks **English** and **Turkish** (Türkçe) everywhere people read its
