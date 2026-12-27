@@ -107,4 +107,20 @@ class PhishNetMetricsTest {
         metrics.rateLimitRejection();
         assertEquals(2, value(metrics.scrape(), "phishnet_rate_limit_rejections_total"));
     }
+
+    @Test
+    void everyKnownScanAndFeedSeriesStartsAtZero() {
+        String scrape = PhishNetMetrics.create().scrape();
+        for (String type : new String[] {"url", "email"}) {
+            for (RiskLevel level : RiskLevel.values()) {
+                String series = "phishnet_scans_total{level=\"" + level + "\",type=\"" + type + "\"} 0.0";
+                assertTrue(scrape.contains(series), series);
+            }
+            assertTrue(scrape.contains("phishnet_scan_duration_seconds_count{type=\"" + type + "\"} 0"), type);
+        }
+        for (FeedSource feed : FeedSource.values()) {
+            String series = "phishnet_threat_feed_matches_total{feed=\"" + feed.id() + "\"} 0.0";
+            assertTrue(scrape.contains(series), series);
+        }
+    }
 }

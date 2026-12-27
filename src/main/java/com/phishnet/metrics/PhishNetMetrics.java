@@ -98,6 +98,18 @@ public final class PhishNetMetrics {
                 .name("phishnet_rate_limit_rejections_total")
                 .help("Scan requests refused with 429 Too Many Requests by the rate limiter")
                 .register(registry);
+
+        // Every combination that can occur is exported from the start, at zero, so queries
+        // and dashboards see a value (rather than no data) before the first scan or match.
+        for (ScanType type : ScanType.values()) {
+            for (RiskLevel level : RiskLevel.values()) {
+                scans.initLabelValues(type.label(), level.name());
+            }
+            scanDuration.initLabelValues(type.label());
+        }
+        for (FeedSource feed : FeedSource.values()) {
+            threatFeedMatches.initLabelValues(feed.id());
+        }
     }
 
     /** A fresh instance with a registry of its own. */
