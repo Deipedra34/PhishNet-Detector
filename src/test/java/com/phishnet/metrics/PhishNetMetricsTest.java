@@ -3,6 +3,8 @@ package com.phishnet.metrics;
 import com.phishnet.model.RiskLevel;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
+
 import static com.phishnet.metrics.MetricsText.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -35,5 +37,27 @@ class PhishNetMetricsTest {
         assertEquals(2, value(scrape, "phishnet_scans_total{level=\"HIGH\",type=\"url\"}"));
         assertEquals(1, value(scrape, "phishnet_scans_total{level=\"LOW\",type=\"email\"}"));
         assertEquals(0, value(scrape, "phishnet_scans_total{level=\"MEDIUM\",type=\"url\"}"));
+    }
+
+    @Test
+    void scanDurationsFillTheHistogramBuckets() {
+        PhishNetMetrics metrics = PhishNetMetrics.create();
+        metrics.scanDuration(PhishNetMetrics.ScanType.URL, Duration.ofMillis(30));
+        metrics.scanDuration(PhishNetMetrics.ScanType.URL, Duration.ofSeconds(3));
+
+        String scrape = metrics.scrape();
+        assertTrue(scrape.contains("# TYPE phishnet_scan_duration_seconds histogram"), scrape);
+        assertEquals(0, value(scrape, "phishnet_scan_duration_seconds_bucket{type=\"url\",le=\"0.025\"}"));
+        assertEquals(1, value(scrape, "phishnet_scan_duration_seconds_bucket{type=\"url\",le=\"0.05\"}"));
+        assertEquals(2, value(scrape, "phishnet_scan_duration_seconds_bucket{type=\"url\",le=\"5.0\"}"));
+        assertEquals(2, value(scrape, "phishnet_scan_duration_seconds_bucket{type=\"url\",le=\"+Inf\"}"));
+        assertEquals(2, value(scrape, "phishnet_scan_duration_seconds_count{type=\"url\"}"));
+        assertEquals(3.03, value(scrape, "phishnet_scan_duration_seconds_sum{type=\"url\"}"), 1e-9);
+    }
+
+    @Test
+    void durationBucketsReachPastTheApiScanTimeout() {
+        double[] buckets = PhishNetMetrics.SCAN_DURATION_BUCKETS;
+        assertTrue(buckets[buckets.length - 1] > 20, "largest bucket " + buckets[buckets.length - 1]);
     }
 }
