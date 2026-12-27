@@ -156,4 +156,19 @@ class MetricsEndpointTest {
         assertEquals(2, value(body, "phishnet_api_requests_total{endpoint=\"other\",status=\"404\"}"));
         assertTrue(!body.contains("does-not-exist"), body);
     }
+
+    @Test
+    void rateLimitRejectionsAreCounted() throws Exception {
+        server = newServer().withRateLimit(1).start(0);
+        String scan = "{\"url\":\"https://github.com/\"}";
+        assertEquals(200, send("POST", "/api/scan/url", null, scan).statusCode());
+        assertEquals(429, send("POST", "/api/scan/url", null, scan).statusCode());
+        assertEquals(429, send("POST", "/api/scan/url", null, scan).statusCode());
+
+        String body = scrape(null).body();
+        assertEquals(2, value(body, "phishnet_rate_limit_rejections_total"));
+        assertEquals(2, value(body, "phishnet_api_requests_total{endpoint=\"/api/scan/url\",status=\"429\"}"));
+        // Scraping is never rate limited.
+        assertEquals(200, scrape(null).statusCode());
+    }
 }
