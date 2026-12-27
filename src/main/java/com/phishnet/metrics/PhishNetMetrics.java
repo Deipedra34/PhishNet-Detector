@@ -1,5 +1,7 @@
 package com.phishnet.metrics;
 
+import com.phishnet.model.RiskLevel;
+import io.prometheus.metrics.core.metrics.Counter;
 import io.prometheus.metrics.expositionformats.PrometheusTextFormatWriter;
 import io.prometheus.metrics.model.registry.PrometheusRegistry;
 
@@ -19,14 +21,36 @@ import java.nio.charset.StandardCharsets;
  */
 public final class PhishNetMetrics {
 
+    /** What was scanned, as the {@code type} label has it. */
+    public enum ScanType {
+        URL("url"),
+        EMAIL("email");
+
+        private final String label;
+
+        ScanType(String label) {
+            this.label = label;
+        }
+
+        public String label() {
+            return label;
+        }
+    }
+
     private static final PhishNetMetrics GLOBAL = new PhishNetMetrics(new PrometheusRegistry());
 
     private final PrometheusRegistry registry;
     private final PrometheusTextFormatWriter writer = PrometheusTextFormatWriter.create();
+    private final Counter scans;
 
     /** Registers PhishNet's metrics in {@code registry}, which must not have them already. */
     public PhishNetMetrics(PrometheusRegistry registry) {
         this.registry = registry;
+        this.scans = Counter.builder()
+                .name("phishnet_scans_total")
+                .help("Scans performed, by what was scanned and the risk level found")
+                .labelNames("type", "level")
+                .register(registry);
     }
 
     /** A fresh instance with a registry of its own. */
@@ -42,6 +66,11 @@ public final class PhishNetMetrics {
     /** The registry the metrics are registered in. */
     public PrometheusRegistry registry() {
         return registry;
+    }
+
+    /** Counts one finished scan. */
+    public void scanned(ScanType type, RiskLevel level) {
+        scans.labelValues(type.label(), level.name()).inc();
     }
 
     /** Every metric's current value, in the Prometheus text exposition format. */
