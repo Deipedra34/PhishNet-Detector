@@ -264,6 +264,9 @@ public final class ApiServer {
         config.jetty.multipartConfig.maxTotalRequestSize(maxRequestBytes, SizeUnit.BYTES);
         config.jetty.multipartConfig.maxInMemoryFileSize((int) maxRequestBytes, SizeUnit.BYTES);
 
+        // Runs once per request, after the response (errors included) is complete.
+        config.requestLogger.http((ctx, millis) -> countRequest(ctx));
+
         config.routes.before("/api/*", ctx -> {
             // Before anything can fail, so every error message is in the request's language too.
             Messages messages = ApiLanguage.fromHeader(ctx.header(ApiLanguage.HEADER));
@@ -384,6 +387,16 @@ public final class ApiServer {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, Text.of("api.error.feedsUnavailable"));
         }
         return feedsApi;
+    }
+
+    // --- metrics ----------------------------------------------------------------------
+
+    /** Counts an API request under its endpoint's path. Other paths (the dashboard's files) aren't API requests. */
+    private void countRequest(Context ctx) {
+        String path = ctx.path();
+        if (API_PATHS.contains(path) || path.equals(METRICS_PATH)) {
+            metrics.apiRequest(path, ctx.statusCode());
+        }
     }
 
     // --- API key ----------------------------------------------------------------------
