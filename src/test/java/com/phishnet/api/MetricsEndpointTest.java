@@ -13,6 +13,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 
+import static com.phishnet.metrics.MetricsText.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,7 +36,8 @@ class MetricsEndpointTest {
     /** A server with WHOIS and history off, recording into this test's own metrics. */
     private ApiServer newServer() {
         PrintStream log = new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8);
-        return new ApiServer(new ScanService(PhishNetConfig.defaultConfig(), null), log).withMetrics(metrics);
+        return new ApiServer(new ScanService(PhishNetConfig.defaultConfig(), null, null, metrics), log)
+                .withMetrics(metrics);
     }
 
     private HttpResponse<String> send(String method, String path, String apiKey, String json) throws Exception {
@@ -76,5 +78,19 @@ class MetricsEndpointTest {
         assertEquals(200, scrape("wrong-key").statusCode());
         // The API itself still requires the key.
         assertEquals(401, send("GET", "/api/auth/check", null, null).statusCode());
+    }
+
+    @Test
+    void urlScansIncrementTheScanCounterForTheirLevel() throws Exception {
+        server = newServer().start(0);
+
+        assertEquals(200, send("POST", "/api/scan/url", null, "{\"url\":\"http://paypa1-secure-login.tk/verify?redirect=http://evil.tk/x\"}").statusCode());
+        assertEquals(200, send("POST", "/api/scan/url", null, "{\"url\":\"https://github.com/login\"}").statusCode());
+        assertEquals(200, send("POST", "/api/scan/url", null, "{\"url\":\"https://github.com/\"}").statusCode());
+
+        String body = scrape(null).body();
+        assertEquals(1, value(body, "phishnet_scans_total{level=\"HIGH\",type=\"url\"}"));
+        assertEquals(2, value(body, "phishnet_scans_total{level=\"LOW\",type=\"url\"}"));
+        assertEquals(0, value(body, "phishnet_scans_total{level=\"LOW\",type=\"email\"}"));
     }
 }
