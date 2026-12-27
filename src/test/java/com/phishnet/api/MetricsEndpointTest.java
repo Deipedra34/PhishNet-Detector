@@ -145,4 +145,15 @@ class MetricsEndpointTest {
         // The scrape itself is counted once it has been answered.
         assertEquals(1, value(scrape(null).body(), "phishnet_api_requests_total{endpoint=\"/metrics\",status=\"200\"}"));
     }
+
+    @Test
+    void unknownApiPathsShareOneEndpointLabel() throws Exception {
+        server = newServer().start(0);
+        assertEquals(404, send("GET", "/api/does-not-exist", null, null).statusCode());
+        assertEquals(404, send("GET", "/api/another/" + System.nanoTime(), null, null).statusCode());
+
+        String body = scrape(null).body();
+        assertEquals(2, value(body, "phishnet_api_requests_total{endpoint=\"other\",status=\"404\"}"));
+        assertTrue(!body.contains("does-not-exist"), body);
+    }
 }
