@@ -1,5 +1,7 @@
 package com.phishnet.auth;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
@@ -7,9 +9,10 @@ import javax.crypto.SecretKey;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Date;
+import java.util.Optional;
 
 /**
- * Issues the signed JWTs (HMAC-SHA-256) behind a login session.
+ * Issues and checks the signed JWTs (HMAC-SHA-256) behind a login session.
  * A token only names the
  * session; whether that session is still good is looked up in {@link UserStore}.
  */
@@ -45,5 +48,32 @@ public final class SessionTokens {
                 .expiration(Date.from(expiresAt))
                 .signWith(key, Jwts.SIG.HS256)
                 .compact();
+    }
+
+    /** A verified token's contents. */
+    public record Verified(String sessionId, Instant expiresAt) {
+    }
+
+    /** The contents of a token that is genuine, unexpired, and of this kind; otherwise empty. */
+    public Optional<Verified> verify(Kind kind, String token) {
+        if (token == null || token.isBlank()) {
+            return Optional.empty();
+        }
+        try {
+            Claims claims = Jwts.parser()
+                    .verifyWith(key)
+                    .clock(() -> Date.from(clock.instant()))
+                    .requireIssuer(ISSUER)
+                    .require(KIND_CLAIM, kind.name())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+            if (claims.getId() == null || claims.getExpiration() == null) {
+                return Optional.empty();
+            }
+            return Optional.of(new Verified(claims.getId(), claims.getExpiration().toInstant()));
+        } catch (JwtException | IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 }
