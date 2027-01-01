@@ -139,6 +139,7 @@ public final class UserStore {
 
     /**
      * Changes an account; a {@code null} argument leaves that part as it is.
+     * Disabling an account or changing its password also ends all of its sessions.
      *
      * @throws AccountException if there is no such account, or the change would leave no
      *                          enabled admin to manage the others
@@ -146,6 +147,7 @@ public final class UserStore {
     public User update(long id, Role role, Boolean disabled, String passwordHash)
             throws SQLException, AccountException {
         try (Connection conn = database.openAccounts(true)) {
+            conn.setAutoCommit(false);
             int changed;
             // The last-admin check is part of the update itself, so two changes made at
             // the same moment can't each see the other admin still there.
@@ -164,6 +166,13 @@ public final class UserStore {
                 update.setLong(4, id);
                 changed = update.executeUpdate();
             }
+            if (changed > 0 && (Boolean.TRUE.equals(disabled) || passwordHash != null)) {
+                try (PreparedStatement delete = conn.prepareStatement("DELETE FROM user_sessions WHERE user_id = ?")) {
+                    delete.setLong(1, id);
+                    delete.executeUpdate();
+                }
+            }
+            conn.commit();
             User user = find(conn, id).orElseThrow(
                     () -> new AccountException(AccountException.Kind.NOT_FOUND, "account.error.notFound", id));
             if (changed == 0) {
@@ -172,6 +181,57 @@ public final class UserStore {
             return user;
         }
     }
+
+    // --- sessions ---------------------------------------------------------------
+
+    /** Records a login session, and forgets the ones that have expired. */
+    public void createSession(String sessionId, long userId, Instant expiresAt) throws SQLException {
+        try (Connection conn = database.openAccounts(true)) {
+            try (PreparedStatement prune = conn.prepareStatement("DELETE FROM user_sessions WHERE expires_at <= ?")) {
+                prune.setLong(1, clock.instant().getEpochSecond());
+                prune.executeUpdate();
+            }
+            try (PreparedStatement insert = conn.prepareStatement(
+                    "INSERT INTO user_sessions (id, user_id, expires_at) VALUES (?, ?, ?)")) {
+                insert.setString(1, sessionId);
+                insert.setLong(2, userId);
+                insert.setLong(3, expiresAt.getEpochSecond());
+                insert.executeUpdate();
+            }
+        }
+    }
+
+    /** The user of a session that hasn't ended or expired, unless the account has been disabled. */
+    public Optional<User> findSessionUser(String sessionId) throws SQLException {
+        try (Connection conn = database.openAccounts(false)) {
+            if (conn == null) {
+                return Optional.empty();
+            }
+            try (PreparedStatement query = conn.prepareStatement("SELECT " + COLUMNS
+                    + " FROM user_sessions JOIN users ON users.id = user_sessions.user_id"
+                    + " WHERE user_sessions.id = ? AND user_sessions.expires_at > ? AND users.disabled = 0")) {
+                query.setString(1, sessionId);
+                query.setLong(2, clock.instant().getEpochSecond());
+                try (ResultSet rows = query.executeQuery()) {
+                    return rows.next() ? Optional.of(toUser(rows)) : Optional.empty();
+                }
+            }
+        }
+    }
+
+    public void deleteSession(String sessionId) throws SQLException {
+        try (Connection conn = database.openAccounts(false)) {
+            if (conn == null) {
+                return;
+            }
+            try (PreparedStatement delete = conn.prepareStatement("DELETE FROM user_sessions WHERE id = ?")) {
+                delete.setString(1, sessionId);
+                delete.executeUpdate();
+            }
+        }
+    }
+
+    // --- internals --------------------------------------------------------------
 
     private Instant now() {
         return clock.instant().truncatedTo(ChronoUnit.MILLIS);

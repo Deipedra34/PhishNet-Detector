@@ -92,6 +92,12 @@ public final class HistoryDatabase {
                 created_at    TEXT    NOT NULL,
                 last_login_at TEXT
             )""",
+            """
+            CREATE TABLE IF NOT EXISTS user_sessions (
+                id         TEXT    PRIMARY KEY,
+                user_id    INTEGER NOT NULL REFERENCES users (id),
+                expires_at INTEGER NOT NULL
+            )""",
     };
 
     private static final String COLUMNS =
