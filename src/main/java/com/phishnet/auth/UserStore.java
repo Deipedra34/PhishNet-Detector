@@ -137,6 +137,33 @@ public final class UserStore {
         }
     }
 
+    /**
+     * Changes an account; a {@code null} argument leaves that part as it is.
+     *
+     * @throws AccountException if there is no such account
+     */
+    public User update(long id, Role role, Boolean disabled, String passwordHash)
+            throws SQLException, AccountException {
+        try (Connection conn = database.openAccounts(true)) {
+            int changed;
+            try (PreparedStatement update = conn.prepareStatement("""
+                    UPDATE users SET role = COALESCE(?1, role),
+                                     disabled = COALESCE(?2, disabled),
+                                     password_hash = COALESCE(?3, password_hash)
+                    WHERE id = ?4
+                    """)) {
+                update.setString(1, role == null ? null : role.id());
+                update.setObject(2, disabled == null ? null : disabled ? 1 : 0);
+                update.setString(3, passwordHash);
+                update.setLong(4, id);
+                changed = update.executeUpdate();
+            }
+            User user = find(conn, id).orElseThrow(
+                    () -> new AccountException(AccountException.Kind.NOT_FOUND, "account.error.notFound", id));
+            return user;
+        }
+    }
+
     private Instant now() {
         return clock.instant().truncatedTo(ChronoUnit.MILLIS);
     }
