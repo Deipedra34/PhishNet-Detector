@@ -7,6 +7,89 @@ From 3.3.0 on, each version's section is generated from its commit messages when
 release is tagged (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages)). Earlier
 sections were written from the release notes published on GitHub.
 
+## [3.7.0] - 2027-01-01
+
+### Features
+
+- Add account roles ([4f1c779](https://github.com/Deipedra34/PhishNet-Detector/commit/4f1c779a47722ba07da28c33be8f2836768da153))
+- Add the user account model ([3a308f3](https://github.com/Deipedra34/PhishNet-Detector/commit/3a308f353948155714029577a7fe1567a6b578f0))
+- Add users table to the history database ([f2b296f](https://github.com/Deipedra34/PhishNet-Detector/commit/f2b296f312f8cc839d7021674fc3f38e74f4c9ca))
+- Hash passwords with bcrypt ([8223350](https://github.com/Deipedra34/PhishNet-Detector/commit/8223350094aac6bad74678229bfcc7909d9f7aaf))
+- Add password rules for user accounts ([80946cf](https://github.com/Deipedra34/PhishNet-Detector/commit/80946cf8619f3ece19525060bd5298f00c6a6d0d))
+- Add username rules for user accounts ([b8c9832](https://github.com/Deipedra34/PhishNet-Detector/commit/b8c9832b53af0e97fe165e26fb116444e23ba80d))
+- Store and look up user accounts ([111cfa8](https://github.com/Deipedra34/PhishNet-Detector/commit/111cfa8518d13f313ee9358088bdb38ac7bdeee2))
+- List user accounts ([90fb606](https://github.com/Deipedra34/PhishNet-Detector/commit/90fb6060312a20b91e3b9eb53d630fa6e9ca1415))
+- Record when a user last logged in ([055d00d](https://github.com/Deipedra34/PhishNet-Detector/commit/055d00dac9af816628e035d54e6959ad56db52a1))
+- Change a user's role, password, and disabled state ([ecb0183](https://github.com/Deipedra34/PhishNet-Detector/commit/ecb0183c278d062ed52a7466ee50cba61eff74b3))
+- Always keep one admin who can log in ([a0c3157](https://github.com/Deipedra34/PhishNet-Detector/commit/a0c31572c93d15842ffb82f295a3a34904660544))
+- Restrict the database file to its owner once it holds password hashes ([3365cbe](https://github.com/Deipedra34/PhishNet-Detector/commit/3365cbe08c14d7c10061a4988e6888dfe3a58f6a))
+- Add a table for login sessions ([f56a86b](https://github.com/Deipedra34/PhishNet-Detector/commit/f56a86b9937eb77ded847dac58db2707b695e3e8))
+- Add JWT session issuance ([03f393e](https://github.com/Deipedra34/PhishNet-Detector/commit/03f393e6cb025f48329e65504dcccee00b18cad1))
+- Add JWT session validation ([0ce029b](https://github.com/Deipedra34/PhishNet-Detector/commit/0ce029b2508947120135d3b3ad42ba58f6f15245))
+- Log users in with a username and password ([62c5e8f](https://github.com/Deipedra34/PhishNet-Detector/commit/62c5e8f7d0f35f7b5680f300262001880df03324))
+- Look up the user behind an access token ([ef70fe2](https://github.com/Deipedra34/PhishNet-Detector/commit/ef70fe2d6653f1d21b04e49b3e1db5a6c99de844))
+- Renew a login session with its refresh token ([7aa0655](https://github.com/Deipedra34/PhishNet-Detector/commit/7aa06559a8d6ea5eb0a3194545ce485cd0c99afa))
+- End a login session on logout ([2476062](https://github.com/Deipedra34/PhishNet-Detector/commit/247606268c751eaeeebf6c7b990a177ce60c9805))
+- Add admin account creation prompt ([31d7a96](https://github.com/Deipedra34/PhishNet-Detector/commit/31d7a968a649e4cbf12f0901775152ee9512e57d))
+- Remember when the admin account prompt is declined ([c69c7b4](https://github.com/Deipedra34/PhishNet-Detector/commit/c69c7b492caf895c0c24a9f855255827b99d543c))
+- Create the first admin from environment variables ([98fc946](https://github.com/Deipedra34/PhishNet-Detector/commit/98fc946b5f025d6aa18e891c7904adf6a656d8eb))
+- Offer to create an admin on the first serve run ([b489647](https://github.com/Deipedra34/PhishNet-Detector/commit/b489647c55710e0b5b6ba1b6507cdcf3ce279e15))
+- Add --create-admin to serve ([bc16c10](https://github.com/Deipedra34/PhishNet-Detector/commit/bc16c107527ecfc400c0ff94cf5eaa8004c26866))
+- Add login endpoint with session cookies ([b8710fc](https://github.com/Deipedra34/PhishNet-Detector/commit/b8710fc5d75ee34beb58b873884b4efdab311e27))
+- Add endpoint for the current user ([f4045b8](https://github.com/Deipedra34/PhishNet-Detector/commit/f4045b85e6131d471affea506bb7eaf4f4b75f8d))
+- Add session refresh endpoint ([bf7a4c0](https://github.com/Deipedra34/PhishNet-Detector/commit/bf7a4c053b14b581e2459c25eb7e4d1667ff74c0))
+- Add logout endpoint ([5ba560a](https://github.com/Deipedra34/PhishNet-Detector/commit/5ba560ae6dd32fdf3bf0675d5f5de2f916c801c9))
+- Report whether user accounts exist ([39e8051](https://github.com/Deipedra34/PhishNet-Detector/commit/39e8051cc523dcb2d4c18b0b28d1c8d5df105c05))
+- Accept login sessions on the existing endpoints ([d01e1e4](https://github.com/Deipedra34/PhishNet-Detector/commit/d01e1e4b8bb20eb485d1f55104106711621d87f5))
+- Refuse cross-site requests that rely on a login session ([2d5c926](https://github.com/Deipedra34/PhishNet-Detector/commit/2d5c926200cfe4393ef3b62783d1967b87f56a4c))
+- Add admin-only user list endpoint ([2d1598c](https://github.com/Deipedra34/PhishNet-Detector/commit/2d1598c47f7608c69ad39a7beef032822e22fd54))
+- Add user creation endpoint for admins ([20d0c8b](https://github.com/Deipedra34/PhishNet-Detector/commit/20d0c8b7dc7903c0f53e0f1bf98bb9fe25858893))
+- Add user update endpoint for admins ([2f9b8e6](https://github.com/Deipedra34/PhishNet-Detector/commit/2f9b8e6647ca0a855a36457acbaae9a24b46ea9c))
+- Add endpoint to disable users ([803218a](https://github.com/Deipedra34/PhishNet-Detector/commit/803218a55b9cd8e10964493bf486d93618304bc4))
+- Add stricter rate limiting to the login endpoint ([c8e73e0](https://github.com/Deipedra34/PhishNet-Detector/commit/c8e73e03d66f68741ca223506ba42bd7e65a178c))
+- Show user accounts in the serve startup output ([22885ed](https://github.com/Deipedra34/PhishNet-Detector/commit/22885ed8c65715930d317085fb9c8a782547409c))
+- **dashboard:** Add login calls to the API client ([91d7614](https://github.com/Deipedra34/PhishNet-Detector/commit/91d7614fb3f549e69a9457e5a7397b12cefb30cf))
+- **dashboard:** Renew expired login sessions automatically ([7978365](https://github.com/Deipedra34/PhishNet-Detector/commit/7978365900a9f558bcdb458d3bb02cc1237683c9))
+- **dashboard:** Keep track of the logged-in user ([9b86daa](https://github.com/Deipedra34/PhishNet-Detector/commit/9b86daa17ceb65ac2fabd473260dea657674a495))
+- **dashboard:** Add login page ([8fa366d](https://github.com/Deipedra34/PhishNet-Detector/commit/8fa366d31a69e90ef9133775c9b7dcca9f8e58de))
+- **dashboard:** Show the username and a logout button in the header ([a88b484](https://github.com/Deipedra34/PhishNet-Detector/commit/a88b48435cac63cdb308b5cb1d9c8475547b6eda))
+- **dashboard:** Add user management calls to the API client ([9039c4d](https://github.com/Deipedra34/PhishNet-Detector/commit/9039c4de2f16ccbd827565e8dda7ac7014c712a1))
+- **dashboard:** Add user management page for admins ([d85ff6d](https://github.com/Deipedra34/PhishNet-Detector/commit/d85ff6d2d8371aea06d7918f9d4103bcb235b7c3))
+
+### Refactoring
+
+- Use an unnamed variable for the plugin JAR readability check ([aa46567](https://github.com/Deipedra34/PhishNet-Detector/commit/aa465675c58bf380162eed76e0eb953dc9bd3e0e))
+- Share the owner-only secret file writer ([53aef97](https://github.com/Deipedra34/PhishNet-Detector/commit/53aef97f5175d9b967dfd091fa4108d005d33020))
+
+### Documentation
+
+- Add User Accounts section to the README ([8149a8c](https://github.com/Deipedra34/PhishNet-Detector/commit/8149a8c1e0169abcd68121d7d62e912d71a00be8))
+- Document the security limits of user accounts ([b7ba990](https://github.com/Deipedra34/PhishNet-Detector/commit/b7ba990680d977c5313e984a808374290a4e06a2))
+- **dashboard:** Describe the login flow ([88b6eb9](https://github.com/Deipedra34/PhishNet-Detector/commit/88b6eb9c458cf45141ba94c5dcd1c5eb3144e8ab))
+
+### Tests
+
+- Cover password hashing and account rules ([820f592](https://github.com/Deipedra34/PhishNet-Detector/commit/820f59279647003c13880d18b3bfa2600b03b160))
+- Cover the user account store ([8cad65a](https://github.com/Deipedra34/PhishNet-Detector/commit/8cad65a7c6cdfedbfb13c3b6c794b1810f15a5bc))
+- Cover login session storage ([cf834fa](https://github.com/Deipedra34/PhishNet-Detector/commit/cf834fa420df972a4fcb2beb0059532004a5a387))
+- Cover session token signing, expiry, and forgery ([a85abbf](https://github.com/Deipedra34/PhishNet-Detector/commit/a85abbfc34add24f00137d374540aa32f2ec9ea5))
+- Cover login, session renewal, and logout ([ec1823d](https://github.com/Deipedra34/PhishNet-Detector/commit/ec1823d4d356089afe7797d8f90dae3406bbc4e6))
+- Cover the admin account prompt ([2945c87](https://github.com/Deipedra34/PhishNet-Detector/commit/2945c87729c1bc679eb1212aecdb48f892576803))
+- Cover admin account creation in serve ([5d12d56](https://github.com/Deipedra34/PhishNet-Detector/commit/5d12d56cddc9956606f8c9b1d35d360ba0cdbc84))
+- Cover the login endpoints and session access ([16bd0c6](https://github.com/Deipedra34/PhishNet-Detector/commit/16bd0c683e92c1a80015492f1fb2571decfb78cc))
+- Cover roles and user management ([19c682c](https://github.com/Deipedra34/PhishNet-Detector/commit/19c682cde0ced73b348f9d2bdc76ffd96bda5fb3))
+- Cover login rate limiting ([fb73615](https://github.com/Deipedra34/PhishNet-Detector/commit/fb73615649413aa67dd2adf7468e226b1e74580a))
+- **dashboard:** Cover account calls and session renewal ([46a05a3](https://github.com/Deipedra34/PhishNet-Detector/commit/46a05a3e6f3eee56fdbd6a93ba971aa50047e7ee))
+- **dashboard:** Cover the login page and logout ([95ccc62](https://github.com/Deipedra34/PhishNet-Detector/commit/95ccc62f71d3c36d8b1fc1006da1b82b8f3345c1))
+- **dashboard:** Cover the user management page ([8d40122](https://github.com/Deipedra34/PhishNet-Detector/commit/8d40122e70080f9531d811b2e47f91fffde33880))
+
+### Build & CI
+
+- Add jBCrypt for password hashing ([941ff04](https://github.com/Deipedra34/PhishNet-Detector/commit/941ff04d27c0a2f6f80557ccae1675a192d93d3a))
+- Add JJWT for signed session tokens ([42c9fec](https://github.com/Deipedra34/PhishNet-Detector/commit/42c9fec713c592d8d442fbbfea1d3713292233af))
+
+**Full Changelog**: https://github.com/Deipedra34/PhishNet-Detector/compare/v3.6.0...v3.7.0
+
 ## [3.6.0] - 2026-12-27
 
 ### Features
