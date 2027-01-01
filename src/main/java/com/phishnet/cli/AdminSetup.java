@@ -8,7 +8,10 @@ import com.phishnet.auth.User;
 import com.phishnet.i18n.Messages;
 
 import java.io.Console;
+import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.Arrays;
 
@@ -18,6 +21,9 @@ import java.util.Arrays;
  * masked prompt.
  */
 final class AdminSetup {
+
+    /** Left next to the database once someone has chosen to go without accounts. */
+    static final String SKIPPED_FILE_NAME = "accounts-skipped";
 
     /** A terminal to ask questions in; both methods return null at end of input. */
     interface Terminal {
@@ -51,6 +57,27 @@ final class AdminSetup {
     AdminSetup(AccountService accounts, PrintStream out) {
         this.accounts = accounts;
         this.out = out;
+    }
+
+    /**
+     * Offers to create the first admin account. An empty username declines, which is
+     * remembered in {@code skippedFile}, so the question is only asked once.
+     *
+     * @return the new admin, or {@code null} if declined
+     */
+    User offer(Terminal terminal, Path skippedFile) throws SQLException, IOException {
+        if (Files.exists(skippedFile)) {
+            return null;
+        }
+        out.println(Messages.text("accounts.setup.intro"));
+        User admin = prompt(terminal);
+        if (admin == null) {
+            Path directory = skippedFile.toAbsolutePath().getParent();
+            Files.createDirectories(directory);
+            Files.writeString(skippedFile, "");
+            out.println(Messages.text("accounts.setup.skipped"));
+        }
+        return admin;
     }
 
     /**
