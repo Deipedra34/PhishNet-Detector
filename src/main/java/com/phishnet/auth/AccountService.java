@@ -114,6 +114,20 @@ public final class AccountService {
         return verified.isEmpty() ? Optional.empty() : store.findSessionUser(verified.get().sessionId());
     }
 
+    /**
+     * A new access token for a session that is still good. The refresh token stays the same:
+     * it doesn't extend the session past {@link #SESSION_LIFETIME}.
+     */
+    public Optional<Session> refresh(String refreshToken) throws SQLException {
+        Optional<User> user = userOf(SessionTokens.Kind.REFRESH, refreshToken);
+        if (user.isEmpty()) {
+            return Optional.empty();
+        }
+        SessionTokens.Verified session = tokens().verify(SessionTokens.Kind.REFRESH, refreshToken).orElseThrow();
+        return Optional.of(new Session(user.get(),
+                accessToken(session.sessionId(), user.get(), session.expiresAt()), refreshToken));
+    }
+
     private String accessToken(String sessionId, User user, Instant sessionEnd) {
         Instant expiresAt = clock.instant().plus(ACCESS_LIFETIME);
         return tokens().issue(SessionTokens.Kind.ACCESS, sessionId, user,
