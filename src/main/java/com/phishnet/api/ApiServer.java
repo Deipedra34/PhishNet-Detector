@@ -3,6 +3,7 @@ package com.phishnet.api;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.phishnet.auth.AccountService;
 import com.phishnet.feeds.ThreatFeedService;
 import com.phishnet.history.HistoryDatabase;
 import com.phishnet.i18n.Messages;
@@ -32,6 +33,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -47,6 +49,8 @@ import java.util.regex.Pattern;
  *   <li>{@code GET  /api/history/stats} - the aggregate figures of {@code phishnet history stats}</li>
  *   <li>{@code GET  /api/feeds/status} - threat feed cache state, as {@code phishnet feeds status}</li>
  *   <li>{@code GET  /api/auth/check} - {@code {"status":"ok"}} when the request's API key is accepted</li>
+ *   <li>{@code POST /api/auth/login} - starts a session for a user account (also {@code logout},
+ *       {@code refresh}, {@code me}, and {@code status}; see {@link AccountsApi})</li>
  *   <li>{@code GET  /metrics}        - Prometheus metrics, in the text exposition format</li>
  * </ul>
  *
@@ -86,6 +90,12 @@ public final class ApiServer {
     static final List<String> API_PATHS = List.of("/api/health", "/api/scan/url", "/api/scan/email",
             "/api/history", "/api/history/stats", "/api/feeds/status", "/api/auth/check");
 
+    /** The account endpoints, which browser extensions have no use for, so they answer no CORS preflights. */
+    static final List<String> ACCOUNT_PATHS = List.of("/api/auth/login");
+
+    /** Account endpoints that work without an API key or a session: they are how one gets a session. */
+    private static final Set<String> OPEN_ACCOUNT_PATHS = Set.of("/api/auth/login");
+
     /** Request header carrying the API key. */
     public static final String API_KEY_HEADER = "X-API-Key";
 
@@ -119,6 +129,8 @@ public final class ApiServer {
     private HistoryApi historyApi;
     /** Threat feed status endpoint, or {@code null} when no feed service was given. */
     private FeedsApi feedsApi;
+    /** User accounts, or {@code null} when this server has none. */
+    private AccountsApi accountsApi;
     /** Built web dashboard to serve at "/", or {@code null} to serve the API only. */
     private Path dashboardDirectory;
     /** SHA-256 of the required API key, or {@code null} when no key is required. */
@@ -164,6 +176,16 @@ public final class ApiServer {
     public ApiServer withFeeds(ThreatFeedService service) {
         requireNotStarted();
         this.feedsApi = service == null ? null : new FeedsApi(service);
+        return this;
+    }
+
+    /**
+     * Lets people log in with a user account, in addition to the API key. Must be called
+     * before {@link #start}; without it the account endpoints answer 503.
+     */
+    public ApiServer withAccounts(AccountService accounts) {
+        requireNotStarted();
+        this.accountsApi = accounts == null ? null : new AccountsApi(accounts);
         return this;
     }
 
@@ -292,7 +314,7 @@ public final class ApiServer {
             if (ctx.req().getContentLengthLong() > maxRequestBytes) {
                 throw tooLarge();
             }
-            requireApiKey(ctx);
+            authorize(ctx);
             // After the key check, so requests with a bad key don't use up a client's allowance.
             enforceRateLimit(ctx);
         });
@@ -304,6 +326,7 @@ public final class ApiServer {
         config.routes.get("/api/feeds/status", ctx -> respond(ctx, HttpStatus.OK, feeds().status()));
         // Reaching this handler means the key (if one is required) was accepted.
         config.routes.get("/api/auth/check", ctx -> respond(ctx, HttpStatus.OK, Map.of("status", "ok")));
+        config.routes.post("/api/auth/login", this::login);
         config.routes.before(METRICS_PATH, ctx -> {
             if (metricsRequireAuth) {
                 requireApiKey(ctx);
@@ -349,7 +372,7 @@ public final class ApiServer {
             // paths the answers they'd get without a dashboard: 405 for a known endpoint
             // called with the wrong method, otherwise a JSON 404.
             boolean apiPath = path.equals("/api") || path.startsWith("/api/");
-            if (apiPath && API_PATHS.contains(path)) {
+            if (apiPath && endpointOf(path) != null) {
                 throw new HttpResponseException(HttpStatus.METHOD_NOT_ALLOWED.getCode(),
                         HttpStatus.METHOD_NOT_ALLOWED.getMessage());
             }
@@ -408,6 +431,20 @@ public final class ApiServer {
         return feedsApi;
     }
 
+    // --- user accounts ----------------------------------------------------------------
+
+    private AccountsApi accounts() {
+        if (accountsApi == null) {
+            throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, Text.of("api.error.accountsUnavailable"));
+        }
+        return accountsApi;
+    }
+
+    private void login(Context ctx) throws SQLException {
+        AccountsApi accounts = accounts();
+        respond(ctx, HttpStatus.OK, accounts.login(ctx, readJsonObject(ctx)));
+    }
+
     // --- metrics ----------------------------------------------------------------------
 
     /** The {@code endpoint} label for requests to a path under /api/ that isn't an endpoint. */
@@ -420,10 +457,24 @@ public final class ApiServer {
      */
     private void countRequest(Context ctx) {
         String path = ctx.path();
-        if (API_PATHS.contains(path) || path.equals(METRICS_PATH)) {
-            metrics.apiRequest(path, ctx.statusCode());
+        String endpoint = path.equals(METRICS_PATH) ? path : endpointOf(path);
+        if (endpoint != null) {
+            metrics.apiRequest(endpoint, ctx.statusCode());
         } else if (path.equals("/api") || path.startsWith("/api/")) {
             metrics.apiRequest(OTHER_ENDPOINT, ctx.statusCode());
+        }
+    }
+
+    /** The endpoint a path belongs to, or {@code null} if it isn't one. */
+    private static String endpointOf(String path) {
+        return API_PATHS.contains(path) || ACCOUNT_PATHS.contains(path) ? path : null;
+    }
+
+    // --- authentication -----------------------------------------------------------------
+
+    private void authorize(Context ctx) {
+        if (accountsApi == null || !OPEN_ACCOUNT_PATHS.contains(ctx.path())) {
+            requireApiKey(ctx);
         }
     }
 
@@ -554,7 +605,7 @@ public final class ApiServer {
         return node;
     }
 
-    private static String requiredText(JsonNode body, String field) {
+    static String requiredText(JsonNode body, String field) {
         JsonNode value = body.get(field);
         if (value == null || value.isNull()) {
             throw ApiException.badRequest("api.error.fieldMissing", field);

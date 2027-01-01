@@ -216,6 +216,7 @@ final class ServeCommand implements Callable<Integer> {
                 .withHistory(historyReader)
                 .withFeeds(threatFeeds.apply(config.threatFeeds().withEnvironment(System.getenv())))
                 .withDashboard(dashboard)
+                .withAccounts(accounts)
                 .withApiKey(apiKey == null ? null : apiKey.key())
                 .withRateLimit(effectiveRateLimit(config))
                 .withMetricsAuth(metricsRequireAuth);
