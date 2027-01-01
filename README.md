@@ -60,6 +60,7 @@ menu. See [Languages](#languages).
 - [Threat Intelligence Feeds](#threat-intelligence-feeds)
 - [REST API (serve mode)](#rest-api-serve-mode)
 - [Web Dashboard](#web-dashboard)
+- [User Accounts](#user-accounts)
 - [Browser extension](#browser-extension)
 - [Real-Time Email Monitoring](#real-time-email-monitoring)
 - [Parallel & Distributed Scanning](#parallel--distributed-scanning)
@@ -752,7 +753,8 @@ Most frequently flagged domains (MEDIUM/HIGH risk):
 
 ### Database schema
 
-It's a plain SQLite file with a single `scans` table, so any SQLite tool can
+It's a plain SQLite file with a `scans` table (and, once you create
+[user accounts](#user-accounts), `users` and `user_sessions`), so any SQLite tool can
 query it directly too (e.g.
 `sqlite3 ~/.phishnet/phishnet-history.db "SELECT domain, COUNT(*) FROM scans GROUP BY domain"`).
 
@@ -1159,6 +1161,7 @@ see [Authentication and rate limiting](#authentication-and-rate-limiting).)
 | `--regenerate-key` | Replace the API key with a new one (printed once) before starting; the old key stops working |
 | `--no-auth` | Don't require an API key - every endpoint is open to anyone who can reach the port. Local development only |
 | `--rate-limit <n>` | Scan requests each client IP may make per minute (default `api.rateLimitPerMinute` from the config, `60`; `0` turns it off) |
+| `--create-admin` | Create an admin account before starting, for logging in to the dashboard (asks for a username and password; see [User Accounts](#user-accounts)) |
 | `--metrics-require-auth` | Require the API key on `GET /metrics` too; by default Prometheus can scrape it without one (see [Monitoring](#monitoring-prometheusgrafana)) |
 
 The server runs until stopped with Ctrl+C (or SIGTERM), which shuts it down
@@ -1268,6 +1271,7 @@ server with `--no-auth`.
 
 Every endpoint except `/api/health` needs the `X-API-Key` header (unless the
 server runs with `--no-auth`); the examples below use `$API_KEY` for it.
+With [user accounts](#user-accounts), a login session works instead of the key.
 
 | Method | Path | Request | Response |
 | --- | --- | --- | --- |
@@ -1278,6 +1282,10 @@ server runs with `--no-auth`); the examples below use `$API_KEY` for it.
 | `GET` | `/api/history/stats` | query `top` (optional) | the `phishnet history stats` figures |
 | `GET` | `/api/feeds/status` | - | the `phishnet feeds status` figures |
 | `GET` | `/api/auth/check` | - | `{"status":"ok"}` if the API key is accepted (401 if not) |
+| `POST` | `/api/auth/login` | JSON `{"username": "...", "password": "..."}` | the user, and session cookies (see [User Accounts](#user-accounts)) |
+| `POST` | `/api/auth/logout`, `/api/auth/refresh` | session cookies | ends the session / renews it |
+| `GET` | `/api/auth/me`, `/api/auth/status` | - | the logged-in user / `{"accountsEnabled": true}` if there are accounts |
+| `GET`, `POST`, `DELETE` | `/api/users`, `/api/users/{id}` | an admin's session | [user management](#managing-users) |
 | `GET` | `/metrics` | - (no API key needed unless `--metrics-require-auth`) | Prometheus metrics in the text exposition format (see [Monitoring](#monitoring-prometheusgrafana)) |
 
 Every scan result has the same core fields as the CLI's `--json` output -
@@ -1566,7 +1574,9 @@ details and stack traces are only ever written to the server's own log
 | --- | --- |
 | `200` | Scan completed (whatever the risk level), or a history/stats/feed status read |
 | `401` | Missing or invalid API key (`X-API-Key` header) - every endpoint except `/api/health` |
-| `429` | Too many scan requests from this client; `Retry-After` says how many seconds to wait |
+| `403` | User management without an admin login, or a change requested by another site (see [User Accounts](#user-accounts)) |
+| `409` | A username that is taken, or a change that would leave no admin |
+| `429` | Too many scan requests or login attempts from this client; `Retry-After` says how many seconds to wait |
 | `400` | Missing, empty, or malformed input: empty body, invalid JSON, a body that isn't a JSON object, missing/empty/non-string `url` or `raw`, a URL over 8192 characters, a multipart request without a `file` field, an empty uploaded file, or an unreadable multipart body; for the history endpoints, a `limit`/`offset`/`top` that isn't a whole number in range, or an unknown `risk`/`type` |
 | `404` / `405` | Unknown path, or wrong HTTP method for a known path |
 | `413` | Request body larger than 5 MB |
@@ -1658,6 +1668,7 @@ On its first load in a browser, the dashboard asks for the
 against the server, and remembers it in that browser's local storage. **Forget API
 key** in the footer removes it; if the key is replaced on the server, the dashboard
 asks again. Against a server started with `--no-auth`, it doesn't ask at all.
+On a server with [user accounts](#user-accounts), it shows a login page instead.
 
 Without `--dashboard`, `phishnet serve` serves the first of these that has an
 `index.html`: the directory in `PHISHNET_DASHBOARD_DIR`, `./dashboard/dist`, or a
@@ -1686,6 +1697,108 @@ asks for the key there too.
 `npm test` runs the dashboard's unit tests (Vitest). See
 [dashboard/README.md](dashboard/README.md) for the full setup, the build options,
 and how to point the dashboard at a different API address.
+
+## User Accounts
+
+By default one shared [API key](#authentication-and-rate-limiting) opens the whole API
+and the dashboard. If more than one person uses your server, you can also give each of
+them a username and password for the [web dashboard](#web-dashboard). Accounts are
+optional and come on top of the API key: if you don't create any, nothing changes.
+
+### Creating the first admin
+
+The first time `phishnet serve` starts in a terminal with no accounts yet, it offers to
+create an admin. The password is typed hidden, as with `phishnet monitor`; there is no
+default account or password:
+
+```
+$ java -jar target/phishnet.jar serve
+There are no user accounts yet. You can create an admin account now, to log in to the dashboard with a username and password. To keep using only the API key, leave the username empty.
+Admin username: alice
+Password (input hidden):
+Repeat the password:
+Created the admin account "alice".
+```
+
+- **Leave the username empty** to go on without accounts. The server remembers that (in
+  `accounts-skipped`, next to the database) and doesn't ask again.
+- **Create an admin later**, or get back in after losing the last admin's password, with
+  `phishnet serve --create-admin`.
+- **Without a terminal** (a container, a service), nothing is asked. Set
+  `PHISHNET_ADMIN_USERNAME` and `PHISHNET_ADMIN_PASSWORD` for the first start instead;
+  once there is an account, they are ignored and can be removed.
+
+Usernames are 1-64 letters, digits, and `. _ @ -`, and upper and lower case count as
+the same. Passwords need at least 8 characters, and at most 72 bytes (bcrypt's limit).
+
+### Logging in and out
+
+Once there is an account, the dashboard opens with a login page. The header then shows
+who is logged in, with a **Log out** button. **Use an API key instead** on the login
+page leads to the API key screen, which works as before.
+
+A login lasts 7 days at most. It consists of two signed JWTs in cookies that scripts in
+the page can't read (`HttpOnly`) and other sites can't use (`SameSite=Strict`): one
+that expires after 15 minutes, and one that the dashboard exchanges for a new one in the
+background (`POST /api/auth/refresh`). Logging out ends the session on the server too, so
+copies of its cookies stop working.
+
+The same from a script, with a cookie file:
+
+```bash
+curl -c cookies.txt -H "Content-Type: application/json" \
+  -d '{"username": "alice", "password": "..."}' http://localhost:8080/api/auth/login
+curl -b cookies.txt http://localhost:8080/api/auth/me
+curl -b cookies.txt -X POST http://localhost:8080/api/auth/logout
+```
+
+### Roles
+
+| | `user` | `admin` |
+| --- | --- | --- |
+| Scan URLs and emails | Yes | Yes |
+| See the scan history, stats, and feed status | Yes | Yes |
+| List, create, change, and disable users | No (`403 Forbidden`) | Yes |
+
+Everyone sees the same scan history: accounts control who gets in, they don't separate
+users' data.
+
+### Managing users
+
+Admins get a **Users** page in the dashboard, where they can add users, change roles, set
+new passwords, and disable or enable accounts. The same through the API, with an admin's
+login cookies:
+
+| Request | What it does |
+| --- | --- |
+| `GET /api/users` | `{"users": [...]}`, each with `id`, `username`, `role`, `disabled`, `createdAt`, `lastLoginAt` |
+| `POST /api/users` | Creates a user from `{"username", "password", "role"}` (`role` is `user` if left out); answers `201` |
+| `POST /api/users/{id}` | Changes any of `{"role", "disabled", "password"}` |
+| `DELETE /api/users/{id}` | Disables the user. The account is kept, so it can be enabled again with `{"disabled": false}` |
+
+Changes apply at once, also to people who are logged in. Disabling a user or setting a
+new password ends all of their sessions. The last admin who can log in can't be disabled
+or made a `user` (`409 Conflict`).
+
+### API key or account?
+
+| Use | For |
+| --- | --- |
+| **API key** | The browser extension, scripts, Prometheus, and a server only you use |
+| **User account** | People who use the dashboard, each with a login you can take away separately |
+
+| Endpoints | API key | Login session |
+| --- | --- | --- |
+| `GET /api/health` | not needed | not needed |
+| `/api/scan/*`, `/api/history*`, `/api/feeds/status`, `/api/auth/check` | Yes | Yes |
+| `/api/auth/login`, `logout`, `refresh`, `status` | not needed | not needed |
+| `GET /api/auth/me` | No (a key isn't a person) | Yes |
+| `/api/users*` | No | Admins only |
+| `GET /metrics` | With `--metrics-require-auth` | No |
+
+Anyone who has the API key can still use everything but user management, whatever
+happens to their account. Replace it with `--regenerate-key` if someone who knew it
+should lose access. With `--no-auth`, accounts are off too.
 
 ## Browser extension
 
@@ -2497,6 +2610,10 @@ docker run --rm -it -p 8080:8080 -v phishnet-history:/home/phishnet/.phishnet \
   ghcr.io/deipedra34/phishnet-detector serve --regenerate-key
 ```
 
+To create the first [admin account](#user-accounts) in a container, run `serve` once with
+`-it` and answer its questions, or pass `-e PHISHNET_ADMIN_USERNAME -e PHISHNET_ADMIN_PASSWORD`.
+Either way, keep the directory above in a volume, as the accounts live there too.
+
 `--rate-limit <n>` and `--no-auth` work as described in
 [Authentication and rate limiting](#authentication-and-rate-limiting).
 
@@ -2832,6 +2949,7 @@ src/main/java/com/phishnet/
   feeds/      ThreatFeedService, ThreatFeedIndex, FeedCache, FeedParser, FeedUrls, HttpFeedFetcher, ThreatFeedSettings (threat intelligence feeds)
   mail/       MailMonitorService, MailSource, ImapMailSource, Pop3MailSource, MessageConverter, MonitorActions, Backoff, MailServerSettings (mailbox monitoring)
   api/        ApiServer (Javalin routes, validation, JSON errors, API key check, dashboard static files), ApiLanguage (Accept-Language), ScanService (analyzer/scorer wrapper), HistoryApi and FeedsApi (read-only dashboard endpoints), ApiKeyStore (API key file), RateLimiter (per-client token bucket)
+  auth/       AccountService (login sessions), UserStore (users table), PasswordHasher (bcrypt), SessionTokens (JWTs), SessionSecret, AccountRules, User, Role
   plugin/     PluginLoader (plugins directory, ServiceLoader), PluginApiClassLoader (isolation), PluginSet, LoadedPlugin, PluginRunner (time limit, failure handling), PluginScoring (plugin signals in the score)
   plugin/api/ ScoringPlugin, ScanContext, PluginResult, PluginMetadata (the API plugins are written against)
   metrics/    PhishNetMetrics (Prometheus counters and histogram, served at GET /metrics)
