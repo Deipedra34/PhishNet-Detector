@@ -35,6 +35,14 @@ final class AccountsApi {
         return describe(session.user());
     }
 
+    /** Exchanges the refresh cookie for a new access cookie. */
+    Map<String, Object> refresh(Context ctx) throws SQLException {
+        AccountService.Session session = accounts.refresh(ctx.cookie(SessionCookies.REFRESH))
+                .orElseThrow(AccountsApi::loginRequired);
+        SessionCookies.setAccess(ctx, session);
+        return describe(session.user());
+    }
+
     Map<String, Object> me(Context ctx) throws SQLException {
         return describe(currentUser(ctx).orElseThrow(AccountsApi::loginRequired));
     }

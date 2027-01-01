@@ -23,6 +23,11 @@ final class SessionCookies {
         add(ctx, REFRESH, session.refreshToken(), AccountService.SESSION_LIFETIME);
     }
 
+    /** Replaces the access token only; the session still ends when it was going to. */
+    static void setAccess(Context ctx, AccountService.Session session) {
+        add(ctx, ACCESS, session.accessToken(), AccountService.ACCESS_LIFETIME);
+    }
+
     private static void add(Context ctx, String name, String value, Duration lifetime) {
         boolean https = "https".equals(ctx.scheme()) || "https".equalsIgnoreCase(ctx.header("X-Forwarded-Proto"));
         ctx.res().addHeader("Set-Cookie", name + "=" + value + "; Path=/; Max-Age=" + lifetime.toSeconds()
