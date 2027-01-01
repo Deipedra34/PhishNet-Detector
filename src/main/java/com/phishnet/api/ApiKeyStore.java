@@ -1,18 +1,14 @@
 package com.phishnet.api;
 
+import com.phishnet.util.SecretFiles;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.nio.file.attribute.FileAttribute;
-import java.nio.file.attribute.PosixFilePermission;
-import java.nio.file.attribute.PosixFilePermissions;
 import java.security.SecureRandom;
 import java.util.Base64;
-import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -95,7 +91,7 @@ public final class ApiKeyStore {
             return new LoadedKey(validate(stored, "API key file " + file), Source.FILE, file);
         } catch (NoSuchFileException e) {
             String key = generate();
-            write(file, key);
+            SecretFiles.write(file, key);
             return new LoadedKey(key, Source.CREATED, file);
         }
     }
@@ -103,7 +99,7 @@ public final class ApiKeyStore {
     /** Replaces the key in {@code file} (or creates the file) with a new random key. */
     public static LoadedKey regenerate(Path file) throws IOException {
         String key = generate();
-        write(file, key);
+        SecretFiles.write(file, key);
         return new LoadedKey(key, Source.REGENERATED, file);
     }
 
@@ -123,27 +119,5 @@ public final class ApiKeyStore {
             throw new IllegalArgumentException(source + " holds characters that can't be sent in an HTTP header");
         }
         return key;
-    }
-
-    /** Writes via a temporary file and a rename, so a reader never sees a half-written key. */
-    private static void write(Path file, String key) throws IOException {
-        Path directory = file.toAbsolutePath().getParent();
-        Files.createDirectories(directory);
-        boolean posix = directory.getFileSystem().supportedFileAttributeViews().contains("posix");
-        FileAttribute<?>[] ownerOnly = posix
-                ? new FileAttribute<?>[] {PosixFilePermissions.asFileAttribute(
-                        Set.of(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE))}
-                : new FileAttribute<?>[0];
-        Path temp = Files.createTempFile(directory, file.getFileName().toString(), ".tmp", ownerOnly);
-        try {
-            Files.writeString(temp, key + "\n", StandardCharsets.UTF_8);
-            try {
-                Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
-            }
-        } finally {
-            Files.deleteIfExists(temp);
-        }
     }
 }
