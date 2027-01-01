@@ -50,6 +50,11 @@ final class AccountsApi {
         return Map.of("status", "ok");
     }
 
+    /** Whether there is anyone to log in as, so the dashboard knows which screen to show. */
+    Map<String, Object> status() throws SQLException {
+        return Map.of("accountsEnabled", accounts.store().hasUsers());
+    }
+
     Map<String, Object> me(Context ctx) throws SQLException {
         return describe(currentUser(ctx).orElseThrow(AccountsApi::loginRequired));
     }

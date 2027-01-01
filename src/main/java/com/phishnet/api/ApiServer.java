@@ -92,11 +92,11 @@ public final class ApiServer {
 
     /** The account endpoints, which browser extensions have no use for, so they answer no CORS preflights. */
     static final List<String> ACCOUNT_PATHS = List.of("/api/auth/login", "/api/auth/me", "/api/auth/refresh",
-            "/api/auth/logout");
+            "/api/auth/logout", "/api/auth/status");
 
     /** Account endpoints that work without an API key or a session: they are how one gets a session. */
     private static final Set<String> OPEN_ACCOUNT_PATHS = Set.of("/api/auth/login", "/api/auth/me", "/api/auth/refresh",
-            "/api/auth/logout");
+            "/api/auth/logout", "/api/auth/status");
 
     /** Request header carrying the API key. */
     public static final String API_KEY_HEADER = "X-API-Key";
@@ -332,6 +332,7 @@ public final class ApiServer {
         config.routes.get("/api/auth/me", ctx -> respond(ctx, HttpStatus.OK, accounts().me(ctx)));
         config.routes.post("/api/auth/refresh", ctx -> respond(ctx, HttpStatus.OK, accounts().refresh(ctx)));
         config.routes.post("/api/auth/logout", ctx -> respond(ctx, HttpStatus.OK, accounts().logout(ctx)));
+        config.routes.get("/api/auth/status", ctx -> respond(ctx, HttpStatus.OK, accountStatus()));
         config.routes.before(METRICS_PATH, ctx -> {
             if (metricsRequireAuth) {
                 requireApiKey(ctx);
@@ -448,6 +449,11 @@ public final class ApiServer {
     private void login(Context ctx) throws SQLException {
         AccountsApi accounts = accounts();
         respond(ctx, HttpStatus.OK, accounts.login(ctx, readJsonObject(ctx)));
+    }
+
+    /** Also answered by a server without accounts, so the dashboard needn't treat that as an error. */
+    private Map<String, Object> accountStatus() throws SQLException {
+        return accountsApi == null ? Map.of("accountsEnabled", false) : accountsApi.status();
     }
 
     // --- metrics ----------------------------------------------------------------------
