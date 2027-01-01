@@ -170,4 +170,39 @@ class UserStoreTest {
         store.create("alice", "hash", Role.ADMIN);
         assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(file)));
     }
+
+    @Test
+    void sessionsLastUntilTheyExpireOrAreDeleted() throws Exception {
+        User alice = store.create("alice", "hash", Role.USER);
+        store.createSession("s1", alice.id(), NOW.plusSeconds(60));
+        store.createSession("s2", alice.id(), NOW.plusSeconds(600));
+
+        assertEquals(Optional.of(alice), store.findSessionUser("s1"));
+        assertEquals(Optional.empty(), store.findSessionUser("unknown"));
+        assertEquals(Optional.empty(), storeAt(NOW.plusSeconds(60)).findSessionUser("s1"));
+
+        store.deleteSession("s2");
+        assertEquals(Optional.empty(), store.findSessionUser("s2"));
+
+        storeAt(NOW.plusSeconds(61)).createSession("s3", alice.id(), NOW.plusSeconds(600));
+        assertEquals(1, query("SELECT COUNT(*) FROM user_sessions"), "expired sessions are removed");
+    }
+
+    @Test
+    void disablingOrANewPasswordEndsSessionsButANewRoleDoesNot() throws Exception {
+        store.create("admin", "hash", Role.ADMIN);
+        long id = store.create("bob", "hash", Role.USER).id();
+
+        store.createSession("s1", id, NOW.plusSeconds(60));
+        store.update(id, Role.ADMIN, null, null);
+        assertEquals(Role.ADMIN, store.findSessionUser("s1").orElseThrow().role());
+
+        store.update(id, null, null, "new-hash");
+        assertEquals(Optional.empty(), store.findSessionUser("s1"));
+
+        store.createSession("s2", id, NOW.plusSeconds(60));
+        store.update(id, null, true, null);
+        store.update(id, null, false, null);
+        assertEquals(Optional.empty(), store.findSessionUser("s2"), "enabling again doesn't bring sessions back");
+    }
 }
