@@ -28,7 +28,9 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
+import static com.phishnet.metrics.MetricsText.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -88,7 +90,7 @@ class AccountsApiTest {
         accounts.createUser("bob", PASSWORD, Role.USER);
         server = newServer()
                 .withHistory(database)
-                .withAccounts(accounts)
+                .withAccounts(accounts, new RateLimiter(100))
                 .start(0);
     }
 
@@ -344,5 +346,48 @@ class AccountsApiTest {
         assertEquals(409, send("DELETE", path, admin, null).status());
         assertEquals(409, send("POST", path, admin, "{\"role\":\"user\"}").status());
         assertEquals(200, send("GET", "/api/users", admin, null).status());
+    }
+
+    // --- login rate limit -----------------------------------------------------------
+
+    @Test
+    void loginAttemptsAreLimitedEvenWithTheRightPassword() throws Exception {
+        AtomicLong nanos = new AtomicLong();
+        server.stop();
+        server = newServer().withRateLimit(0)
+                .withAccounts(accounts, new RateLimiter(ApiServer.LOGIN_ATTEMPTS_PER_MINUTE, nanos::get)).start(0);
+
+        for (int i = 0; i < 5; i++) {
+            assertEquals(401, login("admin", "guess number " + i).status());
+        }
+        Response limited = login("admin", PASSWORD);
+        assertEquals(429, limited.status());
+        assertEquals("12", limited.retryAfter());
+        assertEquals("Too many login attempts: the limit is 5 per minute per client. Try again in 12 seconds.",
+                limited.json().get("error").asText());
+        assertEquals(List.of(), limited.setCookies());
+        assertEquals(1, value(metrics.scrape(), "phishnet_rate_limit_rejections_total"));
+        assertEquals(200, send("POST", "/api/scan/url", null, SCAN, "X-API-Key", KEY).status(), "scans go on");
+
+        nanos.addAndGet(12_000_000_000L);
+        assertEquals(200, login("admin", PASSWORD).status());
+    }
+
+    @Test
+    void theLimitIsOnByDefault() throws Exception {
+        server.stop();
+        server = newServer().withAccounts(accounts).start(0);
+        for (int i = 0; i < 5; i++) {
+            login("admin", "guess number " + i);
+        }
+        assertEquals(429, login("admin", PASSWORD).status());
+    }
+
+    @Test
+    void userPathsShareOneMetricsLabel() throws Exception {
+        String admin = session("admin");
+        send("DELETE", "/api/users/998", admin, null);
+        send("DELETE", "/api/users/999", admin, null);
+        assertEquals(2, value(metrics.scrape(), "phishnet_api_requests_total{endpoint=\"/api/users/{id}\",status=\"404\"}"));
     }
 }
