@@ -247,4 +247,102 @@ class AccountsApiTest {
         assertEquals(401, send("GET", "/api/history", null, null).status());
         assertEquals(503, send("POST", "/api/auth/login", null, "{}", "X-API-Key", KEY).status());
     }
+
+    // --- roles and user management --------------------------------------------------
+
+    private long idOf(String username) throws Exception {
+        return accounts.store().findCredentials(username).orElseThrow().user().id();
+    }
+
+    @Test
+    void userManagementIsForAdminsOnly() throws Exception {
+        String bob = session("bob");
+        String[][] requests = {{"GET", "/api/users", null},
+                {"POST", "/api/users", "{\"username\":\"eve\",\"password\":\"" + PASSWORD + "\",\"role\":\"admin\"}"},
+                {"POST", "/api/users/" + idOf("bob"), "{\"role\":\"admin\"}"},
+                {"DELETE", "/api/users/" + idOf("admin"), null}};
+        for (String[] request : requests) {
+            Response asUser = send(request[0], request[1], bob, request[2]);
+            assertEquals(403, asUser.status(), request[0] + " " + request[1]);
+            assertTrue(asUser.json().get("error").asText().contains("admin account"), asUser.body());
+            assertEquals(403, send(request[0], request[1], null, request[2], "X-API-Key", KEY).status());
+            assertEquals(401, send(request[0], request[1], null, request[2]).status());
+        }
+        assertEquals(2, accounts.store().list().size());
+        assertEquals(Role.USER, accounts.store().find(idOf("bob")).orElseThrow().role());
+    }
+
+    @Test
+    void adminsListAndCreateUsers() throws Exception {
+        String admin = session("admin");
+
+        Response created = send("POST", "/api/users", admin,
+                "{\"username\":\"carol\",\"password\":\"" + PASSWORD + "\"}");
+        assertEquals(201, created.status(), created.body());
+        assertEquals("user", created.json().get("role").asText(), "the lesser role by default");
+
+        Response list = send("GET", "/api/users", admin, null);
+        assertEquals(List.of("admin", "bob", "carol"), list.json().get("users").findValuesAsText("username"));
+        assertFalse(list.body().contains("$2a$"), "hashes never leave the server");
+        assertEquals(200, send("GET", "/api/history", session("carol"), null).status());
+    }
+
+    @Test
+    void unusableAccountsAreExplained() throws Exception {
+        String admin = session("admin");
+        assertEquals(409, send("POST", "/api/users", admin,
+                "{\"username\":\"BOB\",\"password\":\"" + PASSWORD + "\"}").status());
+        for (String body : List.of("{\"username\":\"x\",\"password\":\"short\"}",
+                "{\"username\":\"a b\",\"password\":\"" + PASSWORD + "\"}",
+                "{\"username\":\"x\",\"password\":\"" + PASSWORD + "\",\"role\":\"root\"}",
+                "{\"username\":\"x\"}")) {
+            assertEquals(400, send("POST", "/api/users", admin, body).status(), body);
+        }
+        String bob = "/api/users/" + idOf("bob");
+        assertEquals(400, send("POST", bob, admin, "{}").status());
+        assertEquals(400, send("POST", bob, admin, "{\"disabled\":\"yes\"}").status());
+        assertEquals(404, send("POST", "/api/users/999", admin, "{\"role\":\"user\"}").status());
+        assertEquals(404, send("DELETE", "/api/users/abc", admin, null).status());
+    }
+
+    @Test
+    void aNewRoleAppliesToOpenSessions() throws Exception {
+        String admin = session("admin");
+        String bob = session("bob");
+        assertEquals(200, send("POST", "/api/users/" + idOf("bob"), admin, "{\"role\":\"admin\"}").status());
+        assertEquals(200, send("GET", "/api/users", bob, null).status());
+    }
+
+    @Test
+    void disablingAUserEndsTheirSessionsUntilEnabledAgain() throws Exception {
+        String admin = session("admin");
+        String bob = session("bob");
+        String path = "/api/users/" + idOf("bob");
+
+        Response disabled = send("DELETE", path, admin, null);
+        assertEquals(200, disabled.status());
+        assertTrue(disabled.json().get("disabled").asBoolean());
+        assertEquals(401, send("GET", "/api/history", bob, null).status());
+        assertEquals(401, login("bob", PASSWORD).status());
+
+        assertEquals(200, send("POST", path, admin, "{\"disabled\":false}").status());
+        assertEquals(200, login("bob", PASSWORD).status());
+    }
+
+    @Test
+    void anAdminCanSetANewPassword() throws Exception {
+        assertEquals(200, send("POST", "/api/users/" + idOf("bob"), session("admin"),
+                "{\"password\":\"another good one\"}").status());
+        assertEquals(401, login("bob", PASSWORD).status());
+        assertEquals(200, login("bob", "another good one").status());
+    }
+
+    @Test
+    void theLastAdminCannotBeRemoved() throws Exception {
+        String admin = session("admin");
+        String path = "/api/users/" + idOf("admin");
+        assertEquals(409, send("DELETE", path, admin, null).status());
+        assertEquals(409, send("POST", path, admin, "{\"role\":\"user\"}").status());
+        assertEquals(200, send("GET", "/api/users", admin, null).status());
+    }
 }
