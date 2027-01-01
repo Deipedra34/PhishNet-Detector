@@ -42,6 +42,8 @@
   "login.fillIn": "Enter your username and password.",
   "login.useKey": "Use an API key instead",
   "login.useAccount": "Log in with a user account instead",
+  "user.loggedInAs": "Logged in as {username}",
+  "user.logOut": "Log out",
 
   "settings.api": "API:",
   "settings.thisServer": "this server",

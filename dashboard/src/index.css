@@ -168,6 +168,13 @@ h2 {
   font-size: 14px;
 }
 
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
 /* Read by screen readers, not shown. */
 .visually-hidden {
   position: absolute;

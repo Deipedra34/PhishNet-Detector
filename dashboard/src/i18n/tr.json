@@ -42,6 +42,8 @@
   "login.fillIn": "Kullanıcı adınızı ve parolanızı girin.",
   "login.useKey": "Bunun yerine API anahtarı kullan",
   "login.useAccount": "Bunun yerine kullanıcı hesabıyla oturum aç",
+  "user.loggedInAs": "{username} olarak oturum açıldı",
+  "user.logOut": "Oturumu kapat",
 
   "settings.api": "API:",
   "settings.thisServer": "bu sunucu",
