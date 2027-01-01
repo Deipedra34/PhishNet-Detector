@@ -6,9 +6,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -105,6 +108,23 @@ public final class UserStore {
                 }
             }
         }
+    }
+
+    /** Every account, disabled ones included, in username order. */
+    public List<User> list() throws SQLException {
+        List<User> users = new ArrayList<>();
+        try (Connection conn = database.openAccounts(false)) {
+            if (conn == null) {
+                return users;
+            }
+            try (Statement statement = conn.createStatement();
+                 ResultSet rows = statement.executeQuery("SELECT " + COLUMNS + " FROM users ORDER BY username")) {
+                while (rows.next()) {
+                    users.add(toUser(rows));
+                }
+            }
+        }
+        return users;
     }
 
     private Instant now() {
