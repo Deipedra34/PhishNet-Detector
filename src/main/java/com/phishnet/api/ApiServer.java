@@ -51,6 +51,7 @@ import java.util.regex.Pattern;
  *   <li>{@code GET  /api/auth/check} - {@code {"status":"ok"}} when the request's API key is accepted</li>
  *   <li>{@code POST /api/auth/login} - starts a session for a user account (also {@code logout},
  *       {@code refresh}, {@code me}, and {@code status}; see {@link AccountsApi})</li>
+ *   <li>{@code /api/users}           - user management, for admins only</li>
  *   <li>{@code GET  /metrics}        - Prometheus metrics, in the text exposition format</li>
  * </ul>
  *
@@ -93,7 +94,7 @@ public final class ApiServer {
 
     /** The account endpoints, which browser extensions have no use for, so they answer no CORS preflights. */
     static final List<String> ACCOUNT_PATHS = List.of("/api/auth/login", "/api/auth/me", "/api/auth/refresh",
-            "/api/auth/logout", "/api/auth/status");
+            "/api/auth/logout", "/api/auth/status", "/api/users");
 
     /** Account endpoints that work without an API key or a session: they are how one gets a session. */
     private static final Set<String> OPEN_ACCOUNT_PATHS = Set.of("/api/auth/login", "/api/auth/me", "/api/auth/refresh",
@@ -334,6 +335,7 @@ public final class ApiServer {
         config.routes.post("/api/auth/refresh", ctx -> respond(ctx, HttpStatus.OK, accounts().refresh(ctx)));
         config.routes.post("/api/auth/logout", ctx -> respond(ctx, HttpStatus.OK, accounts().logout(ctx)));
         config.routes.get("/api/auth/status", ctx -> respond(ctx, HttpStatus.OK, accountStatus()));
+        config.routes.get("/api/users", ctx -> respond(ctx, HttpStatus.OK, adminOnly(ctx).list()));
         config.routes.before(METRICS_PATH, ctx -> {
             if (metricsRequireAuth) {
                 requireApiKey(ctx);
@@ -455,6 +457,14 @@ public final class ApiServer {
     /** Also answered by a server without accounts, so the dashboard needn't treat that as an error. */
     private Map<String, Object> accountStatus() throws SQLException {
         return accountsApi == null ? Map.of("accountsEnabled", false) : accountsApi.status();
+    }
+
+    /** The account endpoints, once the request is known to come from a logged-in admin. */
+    private AccountsApi adminOnly(Context ctx) throws SQLException {
+        AccountsApi accounts = accounts();
+        accounts.requireAdmin(ctx);
+        requireSameOrigin(ctx);
+        return accounts;
     }
 
     // --- metrics ----------------------------------------------------------------------

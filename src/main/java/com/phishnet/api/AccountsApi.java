@@ -8,11 +8,16 @@ import io.javalin.http.Context;
 import io.javalin.http.HttpStatus;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** The login endpoints ({@code /api/auth/...}), on top of {@link AccountService}. */
+/**
+ * The login endpoints ({@code /api/auth/...}) and user management ({@code /api/users}), on
+ * top of {@link AccountService}.
+ */
 final class AccountsApi {
 
     /** Where a request's user is kept once looked up. */
@@ -72,6 +77,23 @@ final class AccountsApi {
 
     private static ApiException loginRequired() {
         return new ApiException(HttpStatus.UNAUTHORIZED, Text.of("api.error.loginRequired"));
+    }
+
+    // --- user management ----------------------------------------------------------
+
+    /** Refuses anyone but a logged-in admin - the API key included, as it isn't anybody's account. */
+    void requireAdmin(Context ctx) throws SQLException {
+        if (currentUser(ctx).filter(User::isAdmin).isEmpty()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, Text.of("api.error.adminOnly"));
+        }
+    }
+
+    Map<String, Object> list() throws SQLException {
+        List<Map<String, Object>> users = new ArrayList<>();
+        for (User user : accounts.store().list()) {
+            users.add(describe(user));
+        }
+        return Map.of("users", users);
     }
 
     // --- shared -------------------------------------------------------------------
