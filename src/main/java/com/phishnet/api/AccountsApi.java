@@ -110,6 +110,38 @@ final class AccountsApi {
         }
     }
 
+    /** Any of {@code {"role", "disabled", "password"}}; what is left out stays as it is. */
+    Map<String, Object> update(Context ctx, JsonNode body) throws SQLException {
+        Role role = body.hasNonNull("role") ? role(body) : null;
+        String password = body.hasNonNull("password") ? requiredPassword(body) : null;
+        Boolean disabled = null;
+        if (body.hasNonNull("disabled")) {
+            if (!body.get("disabled").isBoolean()) {
+                throw ApiException.badRequest("api.error.fieldNotBoolean", "disabled");
+            }
+            disabled = body.get("disabled").booleanValue();
+        }
+        if (role == null && password == null && disabled == null) {
+            throw ApiException.badRequest("api.error.nothingToChange");
+        }
+        return change(ctx, role, disabled, password);
+    }
+
+    private Map<String, Object> change(Context ctx, Role role, Boolean disabled, String password)
+            throws SQLException {
+        long id;
+        try {
+            id = Long.parseLong(ctx.pathParam("id"));
+        } catch (NumberFormatException e) {
+            throw new ApiException(HttpStatus.NOT_FOUND, Text.of("account.error.notFound", ctx.pathParam("id")));
+        }
+        try {
+            return describe(accounts.updateUser(id, role, disabled, password));
+        } catch (AccountException e) {
+            throw refused(e);
+        }
+    }
+
     private static Role role(JsonNode body) {
         Role role = Role.fromId(ApiServer.requiredText(body, "role"));
         if (role == null) {

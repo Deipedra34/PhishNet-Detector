@@ -100,6 +100,9 @@ public final class ApiServer {
     private static final Set<String> OPEN_ACCOUNT_PATHS = Set.of("/api/auth/login", "/api/auth/me", "/api/auth/refresh",
             "/api/auth/logout", "/api/auth/status");
 
+    /** One user's path; also the metrics label, whatever the id. */
+    static final String USER_PATH = "/api/users/{id}";
+
     /** Request header carrying the API key. */
     public static final String API_KEY_HEADER = "X-API-Key";
 
@@ -338,6 +341,8 @@ public final class ApiServer {
         config.routes.get("/api/users", ctx -> respond(ctx, HttpStatus.OK, adminOnly(ctx).list()));
         config.routes.post("/api/users",
                 ctx -> respond(ctx, HttpStatus.CREATED, adminOnly(ctx).create(readJsonObject(ctx))));
+        config.routes.post(USER_PATH,
+                ctx -> respond(ctx, HttpStatus.OK, adminOnly(ctx).update(ctx, readJsonObject(ctx))));
         config.routes.before(METRICS_PATH, ctx -> {
             if (metricsRequireAuth) {
                 requireApiKey(ctx);
@@ -491,6 +496,9 @@ public final class ApiServer {
 
     /** The endpoint a path belongs to, or {@code null} if it isn't one. */
     private static String endpointOf(String path) {
+        if (path.startsWith("/api/users/") && path.indexOf('/', "/api/users/".length()) < 0) {
+            return USER_PATH;
+        }
         return API_PATHS.contains(path) || ACCOUNT_PATHS.contains(path) ? path : null;
     }
 
