@@ -488,13 +488,44 @@ public final class ApiServer {
     private void authorize(Context ctx) throws SQLException {
         if (accountsApi != null) {
             if (OPEN_ACCOUNT_PATHS.contains(ctx.path())) {
+                requireSameOrigin(ctx);
                 return;
             }
             if (apiKeyDigest != null && !hasApiKey(ctx) && accountsApi.currentUser(ctx).isPresent()) {
+                requireSameOrigin(ctx);
                 return;
             }
         }
         requireApiKey(ctx);
+    }
+
+    /**
+     * Refuses a change requested by a page on another site. Cookies are sent along with such
+     * requests too if that page is on the same host (another port on localhost, say), which
+     * SameSite doesn't count as another site. Scripts and other non-browser clients send
+     * none of these headers and are let through.
+     */
+    private static void requireSameOrigin(Context ctx) {
+        if (Set.of("GET", "HEAD", "OPTIONS").contains(ctx.method().name())) {
+            return;
+        }
+        String site = ctx.header("Sec-Fetch-Site");
+        String origin = ctx.header("Origin");
+        boolean allowed;
+        if (site != null) {
+            allowed = site.equals("same-origin") || site.equals("none");
+        } else if (origin != null) {
+            // Browsers leave Sec-Fetch-Site out on plain HTTP. A reverse proxy may have
+            // changed Host; no other site's page can send X-Forwarded-Host without a preflight.
+            String host = origin.substring(origin.indexOf("://") < 0 ? 0 : origin.indexOf("://") + 3);
+            allowed = host.equalsIgnoreCase(ctx.header("Host"))
+                    || host.equalsIgnoreCase(ctx.header("X-Forwarded-Host"));
+        } else {
+            allowed = true;
+        }
+        if (!allowed) {
+            throw new ApiException(HttpStatus.FORBIDDEN, Text.of("api.error.crossSite"));
+        }
     }
 
     // --- API key ----------------------------------------------------------------------
