@@ -1800,6 +1800,30 @@ Anyone who has the API key can still use everything but user management, whateve
 happens to their account. Replace it with `--regenerate-key` if someone who knew it
 should lose access. With `--no-auth`, accounts are off too.
 
+### Security notes
+
+- **What this is, and isn't.** It's a simple login for one self-hosted server. It has no
+  single sign-on, two-factor authentication, password reset by email, or separation
+  between tenants, and it doesn't replace a real identity provider. If you need those,
+  put the server behind a reverse proxy that handles them.
+- **Use HTTPS beyond your own machine.** The server speaks plain HTTP, so passwords and
+  cookies can be read on the way. Put it behind a reverse proxy with TLS that sets
+  `X-Forwarded-Proto: https`, and the cookies are marked `Secure` as well.
+- **Login attempts are limited** to 5 per minute per client IP address, right or wrong,
+  then `429 Too Many Requests` with `Retry-After`. This is separate from `--rate-limit`
+  and can't be turned off. It slows guessing down but doesn't stop a patient attacker
+  with many addresses, so choose good passwords. Behind a reverse proxy, all clients
+  share one allowance.
+- **Passwords are stored as bcrypt hashes** (cost 12), in the `users` table of the
+  [scan history database](#database-schema). Refused logins don't say whether the
+  username exists.
+- **The signing secret** is in `session-secret`, next to the database. Both files are
+  readable by their owner only (on Linux/macOS) once there are accounts. Keep them
+  private, and remember that copies of the database contain the password hashes.
+  Deleting `session-secret` and restarting logs everyone out.
+- **Requests from other sites** that would change something are refused with `403`, also
+  from pages on another port of the same host.
+
 ## Browser extension
 
 [`browser-extension/`](browser-extension/) contains a small Manifest V3

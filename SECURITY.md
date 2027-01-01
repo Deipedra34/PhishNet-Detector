@@ -28,6 +28,12 @@ To keep users safe until a fix is out:
 You can expect a first reply within a week. Once a fix is released, the issue is
 updated and closed.
 
+## User accounts
+
+The optional [user accounts](README.md#user-accounts) are a simple login for one
+self-hosted server, not a replacement for an identity provider. Their limits are listed in
+the [README](README.md#user-accounts) under *Security notes*.
+
 ## Automated scanning
 
 Dependencies and code are scanned automatically: Dependabot, OWASP Dependency-Check,
