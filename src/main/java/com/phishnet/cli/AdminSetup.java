@@ -1,0 +1,111 @@
+package com.phishnet.cli;
+
+import com.phishnet.auth.AccountException;
+import com.phishnet.auth.AccountRules;
+import com.phishnet.auth.AccountService;
+import com.phishnet.auth.Role;
+import com.phishnet.auth.User;
+import com.phishnet.i18n.Messages;
+
+import java.io.Console;
+import java.io.PrintStream;
+import java.sql.SQLException;
+import java.util.Arrays;
+
+/**
+ * Creates an admin account for {@code phishnet serve}. Like the mailbox password of
+ * {@code phishnet monitor}, the password is never a command-line value: it comes from a
+ * masked prompt.
+ */
+final class AdminSetup {
+
+    /** A terminal to ask questions in; both methods return null at end of input. */
+    interface Terminal {
+        String readLine(String prompt);
+
+        char[] readPassword(String prompt);
+    }
+
+    /** The terminal this process runs in, or {@code null} when there is nobody to ask. */
+    static Terminal console() {
+        Console console = System.console();
+        if (console == null || !console.isTerminal()) {
+            return null;
+        }
+        return new Terminal() {
+            @Override
+            public String readLine(String prompt) {
+                return console.readLine("%s", prompt);
+            }
+
+            @Override
+            public char[] readPassword(String prompt) {
+                return console.readPassword("%s", prompt);
+            }
+        };
+    }
+
+    private final AccountService accounts;
+    private final PrintStream out;
+
+    AdminSetup(AccountService accounts, PrintStream out) {
+        this.accounts = accounts;
+        this.out = out;
+    }
+
+    /**
+     * Asks for a username and password (twice) until they make a valid account.
+     *
+     * @return the new admin, or {@code null} if the username was left empty or the input ended
+     */
+    User prompt(Terminal terminal) throws SQLException {
+        while (true) {
+            String username = terminal.readLine(Messages.text("accounts.setup.username") + " ");
+            if (username == null || username.isBlank()) {
+                return null;
+            }
+            try {
+                AccountRules.checkUsername(username.strip());
+                String password = promptPassword(terminal);
+                if (password == null) {
+                    return null;
+                }
+                return created(accounts.createUser(username.strip(), password, Role.ADMIN));
+            } catch (AccountException e) {
+                out.println(e.localized());
+            }
+        }
+    }
+
+    private String promptPassword(Terminal terminal) {
+        while (true) {
+            char[] first = terminal.readPassword(Messages.text("accounts.setup.password") + " ");
+            if (first == null) {
+                return null;
+            }
+            String password = new String(first);
+            Arrays.fill(first, '\0');
+            try {
+                AccountRules.checkPassword(password);
+            } catch (AccountException e) {
+                out.println(e.localized());
+                continue;
+            }
+            char[] second = terminal.readPassword(Messages.text("accounts.setup.repeat") + " ");
+            if (second == null) {
+                return null;
+            }
+            boolean same = Arrays.equals(password.toCharArray(), second);
+            Arrays.fill(second, '\0');
+            if (same) {
+                return password;
+            }
+            out.println(Messages.text("accounts.setup.mismatch"));
+        }
+    }
+
+    private User created(User admin) {
+        out.println(Messages.text("accounts.setup.created", admin.username()));
+        return admin;
+    }
+}
