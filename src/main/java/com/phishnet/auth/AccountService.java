@@ -101,6 +101,19 @@ public final class AccountService {
                 tokens().issue(SessionTokens.Kind.REFRESH, sessionId, user, expiresAt)));
     }
 
+    /** The user an access token belongs to, as the account is right now (role changes included). */
+    public Optional<User> authenticate(String accessToken) throws SQLException {
+        return userOf(SessionTokens.Kind.ACCESS, accessToken);
+    }
+
+    private Optional<User> userOf(SessionTokens.Kind kind, String token) throws SQLException {
+        if (token == null) {
+            return Optional.empty();
+        }
+        Optional<SessionTokens.Verified> verified = tokens().verify(kind, token);
+        return verified.isEmpty() ? Optional.empty() : store.findSessionUser(verified.get().sessionId());
+    }
+
     private String accessToken(String sessionId, User user, Instant sessionEnd) {
         Instant expiresAt = clock.instant().plus(ACCESS_LIFETIME);
         return tokens().issue(SessionTokens.Kind.ACCESS, sessionId, user,
