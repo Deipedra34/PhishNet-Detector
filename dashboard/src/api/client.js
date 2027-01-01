@@ -169,9 +169,13 @@ export function buildQuery(params) {
  * @param {string} [options.apiKey] sent as the X-API-Key header on every request when set
  * @param {string} [options.language] sent as the Accept-Language header on every request when set
  * @param {() => void} [options.onUnauthorized] called when the server rejects the key (401)
+ * @param {() => Promise<boolean>} [options.renewSession] tried once on a 401; when it resolves to true the
+ *   request is repeated
  * @param {typeof fetch} [options.fetchImpl] fetch implementation (swapped out in tests)
  */
-export function createApiClient({ baseUrl = "", apiKey = "", language, onUnauthorized, fetchImpl } = {}) {
+export function createApiClient({
+  baseUrl = "", apiKey = "", language, onUnauthorized, renewSession, fetchImpl,
+} = {}) {
   const base = normalizeBaseUrl(baseUrl);
   const where = base || translate("client.thisServer");
   const authHeaders = apiKey ? { [API_KEY_HEADER]: apiKey } : {};
@@ -241,6 +245,9 @@ export function createApiClient({ baseUrl = "", apiKey = "", language, onUnautho
       return await send(path, init, timeoutMs, options);
     } catch (e) {
       if (e.kind === "auth" && !options.account) {
+        if (await renewSession?.()) {
+          return send(path, init, timeoutMs, options);
+        }
         onUnauthorized?.();
       }
       throw e;
@@ -307,6 +314,11 @@ export function createApiClient({ baseUrl = "", apiKey = "", language, onUnautho
       return account("GET", "/api/auth/me");
     },
 
+    /** `POST /api/auth/refresh`: a new access cookie, while the session lasts. */
+    refreshSession() {
+      return account("POST", "/api/auth/refresh");
+    },
+
     /** `POST /api/scan/url`. */
     async scanUrl(url) {
       return checkScanResult(await postJson("/api/scan/url", { url }));
@@ -368,6 +380,19 @@ export function notifyUnauthorized() {
   globalThis.dispatchEvent?.(new Event(UNAUTHORIZED_EVENT));
 }
 
+let renewal = null;
+
+/** Renews the login session. Requests that fail together share one attempt. */
+function renewSession() {
+  renewal ??= createApiClient({ baseUrl: getConfiguredBaseUrl(), language: getLanguage() })
+    .refreshSession()
+    .then(() => true, () => false)
+    .finally(() => {
+      renewal = null;
+    });
+  return renewal;
+}
+
 /** A client for the base URL, API key, and language currently configured. */
 export function defaultClient() {
   return createApiClient({
@@ -375,5 +400,6 @@ export function defaultClient() {
     apiKey: getStoredApiKey(),
     language: getLanguage(),
     onUnauthorized: notifyUnauthorized,
+    renewSession,
   });
 }
