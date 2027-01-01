@@ -140,17 +140,23 @@ public final class UserStore {
     /**
      * Changes an account; a {@code null} argument leaves that part as it is.
      *
-     * @throws AccountException if there is no such account
+     * @throws AccountException if there is no such account, or the change would leave no
+     *                          enabled admin to manage the others
      */
     public User update(long id, Role role, Boolean disabled, String passwordHash)
             throws SQLException, AccountException {
         try (Connection conn = database.openAccounts(true)) {
             int changed;
+            // The last-admin check is part of the update itself, so two changes made at
+            // the same moment can't each see the other admin still there.
             try (PreparedStatement update = conn.prepareStatement("""
                     UPDATE users SET role = COALESCE(?1, role),
                                      disabled = COALESCE(?2, disabled),
                                      password_hash = COALESCE(?3, password_hash)
                     WHERE id = ?4
+                      AND (role <> 'admin' OR disabled = 1
+                           OR (COALESCE(?1, role) = 'admin' AND COALESCE(?2, disabled) = 0)
+                           OR (SELECT COUNT(*) FROM users WHERE role = 'admin' AND disabled = 0) > 1)
                     """)) {
                 update.setString(1, role == null ? null : role.id());
                 update.setObject(2, disabled == null ? null : disabled ? 1 : 0);
@@ -160,6 +166,9 @@ public final class UserStore {
             }
             User user = find(conn, id).orElseThrow(
                     () -> new AccountException(AccountException.Kind.NOT_FOUND, "account.error.notFound", id));
+            if (changed == 0) {
+                throw new AccountException(AccountException.Kind.CONFLICT, "account.error.lastAdmin");
+            }
             return user;
         }
     }
