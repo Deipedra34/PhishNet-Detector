@@ -10,6 +10,7 @@ A browser UI for [PhishNet Detector](../README.md), built with React and
 | **History** (`/history`) | Past scans from the CLI and the API, newest first, with search, risk/type filters, and pagination | `GET /api/history` |
 | **Stats** (`/stats`) | Totals, scans per risk level, and the most frequently flagged domains, the same figures as `phishnet history stats` | `GET /api/history/stats` |
 | **Feeds** (`/feeds`) | OpenPhish/PhishTank cache freshness and entry counts, as `phishnet feeds status` reports them | `GET /api/feeds/status` |
+| **Users** (`/users`, admins only) | Create users, change roles and passwords, disable and enable accounts | `GET`/`POST /api/users`, `POST`/`DELETE /api/users/{id}` |
 
 ## Requirements
 
@@ -82,6 +83,27 @@ build. It doesn't proxy the API, so use `phishnet serve` to try the real thing.
 The [Docker image](../README.md#docker) builds the dashboard in its own stage and
 ships it, so `docker run -p 8080:8080 <image> serve` serves the dashboard too.
 
+## Logging in
+
+On a server with [user accounts](../README.md#user-accounts) (3.7.0 and newer), the
+dashboard shows a login page when there is no valid session:
+
+1. It calls `GET /api/auth/check`, which accepts a session cookie or the saved API key.
+2. If neither is accepted, `GET /api/auth/status` says whether the server has accounts.
+   If so, the login page appears; if not, the API key screen below.
+3. `POST /api/auth/login` sets the session cookies. They are `HttpOnly`, so the
+   dashboard never sees or stores a token, and a saved API key is forgotten, so that
+   logging out really closes the dashboard.
+4. When a request gets a 401, the client calls `POST /api/auth/refresh` once and repeats
+   it. If that fails too, the login page comes back.
+
+The header shows the username and a **Log out** button, and for admins a link to the
+**Users** page. **Use an API key instead** on the login page opens the API key screen; with
+a key there is no user, so neither is shown.
+
+In development mode the Vite dev server passes the cookies through, so logging in
+works there too.
+
 ## The API key
 
 `phishnet serve` 2.9.0 and newer require an API key on every request except
@@ -145,6 +167,8 @@ The tests cover the API client (`src/api/client.test.js`: URL building, request
 shapes, error handling, the API key header and its storage, 401 and 429 handling),
 the key screen (`src/components/AuthGate.test.jsx`: when it appears, wrong and right
 keys, a key that stops working), the footer settings (`src/components/ApiSettings.test.jsx`),
+the account calls and session renewal (`src/api/account.test.js`), logging in and out
+(`src/components/LoginPage.test.jsx`), the Users page (`src/pages/UsersPage.test.jsx`),
 the scan result card (`src/components/ScanResultCard.test.jsx`:
 risk level colors and labels, signals, domain age, feed matches, ML confidence, email
 details), the translations (`src/i18n/i18n.test.js`: both files have the same keys and
@@ -166,6 +190,8 @@ dashboard/
     ├── format.js            date, number, and duration formatting
     ├── i18n/                index.js (useI18n, language detection and storage), en.json, tr.json
     ├── api/client.js        fetch-based API client
+    ├── api/session.js       who is logged in
+    │                        (LoginPage, UserMenu, and UsersPage are in the folders below)
     ├── components/          Layout, LanguageSwitcher, AuthGate and ApiKeySetup (API key screen), ScanResultCard, RiskBadge, Pagination, ApiSettings
     ├── pages/               ScanPage, HistoryPage, StatsPage, FeedsPage, NotFoundPage
     └── test/setup.js        Vitest setup
