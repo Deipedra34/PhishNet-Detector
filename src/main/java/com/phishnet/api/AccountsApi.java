@@ -1,7 +1,9 @@
 package com.phishnet.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.phishnet.auth.AccountException;
 import com.phishnet.auth.AccountService;
+import com.phishnet.auth.Role;
 import com.phishnet.auth.User;
 import com.phishnet.i18n.Text;
 import io.javalin.http.Context;
@@ -94,6 +96,35 @@ final class AccountsApi {
             users.add(describe(user));
         }
         return Map.of("users", users);
+    }
+
+    /** {@code {"username", "password", "role"}}; the role defaults to {@code user}. */
+    Map<String, Object> create(JsonNode body) throws SQLException {
+        String username = ApiServer.requiredText(body, "username");
+        String password = requiredPassword(body);
+        Role role = body.hasNonNull("role") ? role(body) : Role.USER;
+        try {
+            return describe(accounts.createUser(username, password, role));
+        } catch (AccountException e) {
+            throw refused(e);
+        }
+    }
+
+    private static Role role(JsonNode body) {
+        Role role = Role.fromId(ApiServer.requiredText(body, "role"));
+        if (role == null) {
+            throw ApiException.badRequest("api.error.roleUnknown", Role.ADMIN.id(), Role.USER.id());
+        }
+        return role;
+    }
+
+    private static ApiException refused(AccountException e) {
+        HttpStatus status = switch (e.kind()) {
+            case INVALID -> HttpStatus.BAD_REQUEST;
+            case CONFLICT -> HttpStatus.CONFLICT;
+            case NOT_FOUND -> HttpStatus.NOT_FOUND;
+        };
+        return new ApiException(status, e.text());
     }
 
     // --- shared -------------------------------------------------------------------

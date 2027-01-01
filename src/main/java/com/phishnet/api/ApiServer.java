@@ -336,6 +336,8 @@ public final class ApiServer {
         config.routes.post("/api/auth/logout", ctx -> respond(ctx, HttpStatus.OK, accounts().logout(ctx)));
         config.routes.get("/api/auth/status", ctx -> respond(ctx, HttpStatus.OK, accountStatus()));
         config.routes.get("/api/users", ctx -> respond(ctx, HttpStatus.OK, adminOnly(ctx).list()));
+        config.routes.post("/api/users",
+                ctx -> respond(ctx, HttpStatus.CREATED, adminOnly(ctx).create(readJsonObject(ctx))));
         config.routes.before(METRICS_PATH, ctx -> {
             if (metricsRequireAuth) {
                 requireApiKey(ctx);
