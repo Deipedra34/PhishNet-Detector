@@ -29,6 +29,7 @@
         <sqlite.jdbc.version>3.53.4.0</sqlite.jdbc.version>
         <jedis.version>8.0.2</jedis.version>
         <prometheus.version>1.10.0</prometheus.version>
+        <jbcrypt.version>0.4</jbcrypt.version>
         <jedis.mock.version>1.1.21</jedis.mock.version>
         <!-- Matches the slf4j-api version Javalin depends on -->
         <slf4j.version>2.0.18</slf4j.version>
@@ -144,6 +145,13 @@
             <groupId>io.prometheus</groupId>
             <artifactId>prometheus-metrics-exposition-textformats</artifactId>
             <version>${prometheus.version}</version>
+        </dependency>
+
+        <!-- bcrypt hashing for user account passwords (a single class, no dependencies). -->
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>${jbcrypt.version}</version>
         </dependency>
 
         <!-- Test dependencies -->
