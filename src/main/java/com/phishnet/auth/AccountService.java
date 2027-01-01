@@ -128,6 +128,22 @@ public final class AccountService {
                 accessToken(session.sessionId(), user.get(), session.expiresAt()), refreshToken));
     }
 
+    /** Ends the session either token belongs to, so copies of its tokens stop working too. */
+    public void logout(String accessToken, String refreshToken) throws SQLException {
+        end(SessionTokens.Kind.ACCESS, accessToken);
+        end(SessionTokens.Kind.REFRESH, refreshToken);
+    }
+
+    private void end(SessionTokens.Kind kind, String token) throws SQLException {
+        if (token == null) {
+            return;
+        }
+        Optional<SessionTokens.Verified> verified = tokens().verify(kind, token);
+        if (verified.isPresent()) {
+            store.deleteSession(verified.get().sessionId());
+        }
+    }
+
     private String accessToken(String sessionId, User user, Instant sessionEnd) {
         Instant expiresAt = clock.instant().plus(ACCESS_LIFETIME);
         return tokens().issue(SessionTokens.Kind.ACCESS, sessionId, user,
