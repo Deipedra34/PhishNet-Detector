@@ -142,6 +142,11 @@ final class AccountsApi {
         }
     }
 
+    /** Disables the account. Its row is kept, so the username can't be taken by someone else. */
+    Map<String, Object> disable(Context ctx) throws SQLException {
+        return change(ctx, null, true, null);
+    }
+
     private static Role role(JsonNode body) {
         Role role = Role.fromId(ApiServer.requiredText(body, "role"));
         if (role == null) {

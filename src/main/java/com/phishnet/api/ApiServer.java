@@ -343,6 +343,7 @@ public final class ApiServer {
                 ctx -> respond(ctx, HttpStatus.CREATED, adminOnly(ctx).create(readJsonObject(ctx))));
         config.routes.post(USER_PATH,
                 ctx -> respond(ctx, HttpStatus.OK, adminOnly(ctx).update(ctx, readJsonObject(ctx))));
+        config.routes.delete(USER_PATH, ctx -> respond(ctx, HttpStatus.OK, adminOnly(ctx).disable(ctx)));
         config.routes.before(METRICS_PATH, ctx -> {
             if (metricsRequireAuth) {
                 requireApiKey(ctx);
