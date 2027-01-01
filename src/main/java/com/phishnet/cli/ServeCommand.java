@@ -85,6 +85,9 @@ final class ServeCommand implements Callable<Integer> {
     @Option(names = "--metrics-require-auth")
     private boolean metricsRequireAuth;
 
+    @Option(names = "--create-admin")
+    private boolean createAdmin;
+
     /** Environment variable naming the built dashboard directory (set in the Docker image). */
     static final String DASHBOARD_DIR_ENV = "PHISHNET_DASHBOARD_DIR";
 
@@ -142,6 +145,15 @@ final class ServeCommand implements Callable<Integer> {
         if (noAuth && regenerateKey) {
             throw new ParameterException(spec.commandLine(),
                     Messages.text("serve.error.regenerateNoAuth"));
+        }
+        if (noAuth && createAdmin) {
+            throw new ParameterException(spec.commandLine(),
+                    Messages.text("serve.error.createAdminNoAuth"));
+        }
+        if (createAdmin && terminal == null) {
+            throw new ParameterException(spec.commandLine(),
+                    Messages.text("serve.error.createAdminNoTerminal", AdminSetup.USERNAME_ENV,
+                            AdminSetup.PASSWORD_ENV));
         }
         String envKey = environment.get(ApiKeyStore.KEY_ENV);
         if (regenerateKey && envKey != null && !envKey.isBlank()) {
@@ -257,13 +269,20 @@ final class ServeCommand implements Callable<Integer> {
 
     /**
      * Creates the first admin account if there is none yet: from the environment, or by asking
-     * in the terminal.
+     * in the terminal. With --create-admin, asks for another one whether or not there is.
      *
      * @return false if the server shouldn't start
      */
     private boolean setUpAdmin(AccountService accounts, Path historyFile) {
         AdminSetup setup = new AdminSetup(accounts, out);
         try {
+            if (createAdmin) {
+                if (setup.prompt(terminal) == null) {
+                    err.println(Messages.text("serve.error.createAdminCancelled"));
+                    return false;
+                }
+                return true;
+            }
             if (accounts.store().hasUsers()) {
                 return true;
             }
@@ -277,7 +296,7 @@ final class ServeCommand implements Callable<Integer> {
         } catch (SQLException | IOException e) {
             err.println(Messages.text("serve.error.createAdmin", e.getMessage()));
             // Nobody asked for an account: a database problem is no reason not to serve the API.
-            return true;
+            return !createAdmin;
         }
     }
 
