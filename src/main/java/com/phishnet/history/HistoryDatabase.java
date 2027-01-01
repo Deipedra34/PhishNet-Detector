@@ -77,6 +77,22 @@ public final class HistoryDatabase {
             "CREATE INDEX IF NOT EXISTS idx_scans_domain ON scans (domain)"
     };
 
+    /** The schema version once the account tables have been added (see {@link #openAccounts}). */
+    static final int ACCOUNTS_SCHEMA_VERSION = 2;
+
+    private static final String[] ACCOUNTS_SCHEMA = {
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                username      TEXT    NOT NULL UNIQUE COLLATE NOCASE,
+                password_hash TEXT    NOT NULL,
+                role          TEXT    NOT NULL CHECK (role IN ('admin', 'user')),
+                disabled      INTEGER NOT NULL DEFAULT 0 CHECK (disabled IN (0, 1)),
+                created_at    TEXT    NOT NULL,
+                last_login_at TEXT
+            )""",
+    };
+
     private static final String COLUMNS =
             "id, timestamp, type, target, domain, subject, risk_score, risk_level, signals, domain_age_days";
 
@@ -516,6 +532,55 @@ public final class HistoryDatabase {
                 }
             }
             return new HistoryStats(total, byLevel, byType, first, last, topFlagged);
+        }
+    }
+
+    // --- user accounts ------------------------------------------------------------
+
+    /**
+     * Opens a connection for the user account tables, which share this database file but are
+     * only added to it when {@code create} is set - a database nobody made accounts in is
+     * never changed.
+     *
+     * @return the connection, or {@code null} if there are no account tables and {@code create} is false
+     */
+    public Connection openAccounts(boolean create) throws SQLException {
+        if (!create && !Files.exists(file)) {
+            return null;
+        }
+        if (create) {
+            try {
+                createParentDirectories();
+            } catch (IOException e) {
+                throw new SQLException("Could not create the directory for " + file, e);
+            }
+        }
+        Connection conn = connect();
+        try {
+            if (hasAccountTables(conn)) {
+                return conn;
+            }
+            if (!create) {
+                conn.close();
+                return null;
+            }
+            try (Statement statement = conn.createStatement()) {
+                for (String ddl : ACCOUNTS_SCHEMA) {
+                    statement.execute(ddl);
+                }
+                statement.execute("PRAGMA user_version = " + ACCOUNTS_SCHEMA_VERSION);
+            }
+            return conn;
+        } catch (SQLException | RuntimeException e) {
+            conn.close();
+            throw e;
+        }
+    }
+
+    private static boolean hasAccountTables(Connection conn) throws SQLException {
+        try (Statement statement = conn.createStatement();
+             ResultSet version = statement.executeQuery("PRAGMA user_version")) {
+            return version.next() && version.getInt(1) >= ACCOUNTS_SCHEMA_VERSION;
         }
     }
 
