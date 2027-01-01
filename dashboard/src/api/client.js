@@ -319,6 +319,30 @@ export function createApiClient({
       return account("POST", "/api/auth/refresh");
     },
 
+    /** `GET /api/users` (admins only): every account. */
+    async users() {
+      const body = await getJson("/api/users");
+      if (!Array.isArray(body.users)) {
+        throw new ApiError("invalid", translate("client.notUsers", { where }));
+      }
+      return body.users;
+    },
+
+    /** `POST /api/users` (admins only). */
+    createUser({ username, password, role }) {
+      return postJson("/api/users", { username, password, role }, READ_TIMEOUT_MS);
+    },
+
+    /** `POST /api/users/{id}` (admins only) with any of `{role, disabled, password}`. */
+    updateUser(id, changes) {
+      return postJson(`/api/users/${id}`, changes, READ_TIMEOUT_MS);
+    },
+
+    /** `DELETE /api/users/{id}` (admins only): disables the account. */
+    disableUser(id) {
+      return request(`/api/users/${id}`, { method: "DELETE" }, READ_TIMEOUT_MS);
+    },
+
     /** `POST /api/scan/url`. */
     async scanUrl(url) {
       return checkScanResult(await postJson("/api/scan/url", { url }));

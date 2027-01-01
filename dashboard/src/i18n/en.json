@@ -68,6 +68,7 @@
   "client.notScanResult": "{where} answered, but not with a PhishNet scan result.",
   "client.notHistory": "{where} answered, but not with a PhishNet scan history.",
   "client.notStats": "{where} answered, but not with PhishNet history stats.",
+  "client.notUsers": "{where} answered, but not with PhishNet users.",
   "client.notFeeds": "{where} answered, but not with PhishNet feed status.",
 
   "scan.title": "Scan",

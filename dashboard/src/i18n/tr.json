@@ -68,6 +68,7 @@
   "client.notScanResult": "{where} yanıt verdi ama bir PhishNet tarama sonucuyla değil.",
   "client.notHistory": "{where} yanıt verdi ama bir PhishNet tarama geçmişiyle değil.",
   "client.notStats": "{where} yanıt verdi ama PhishNet geçmiş istatistikleriyle değil.",
+  "client.notUsers": "{where} yanıt verdi, ancak PhishNet kullanıcılarıyla değil.",
   "client.notFeeds": "{where} yanıt verdi ama PhishNet besleme durumuyla değil.",
 
   "scan.title": "Tarama",
