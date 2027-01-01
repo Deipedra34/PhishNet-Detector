@@ -26,9 +26,12 @@ final class AccountsApi {
     private static final String USER_ATTRIBUTE = "phishnet.user";
 
     private final AccountService accounts;
+    /** Deliberately much stricter than the scan limit: nobody types passwords this fast. */
+    private final RateLimiter loginLimiter;
 
-    AccountsApi(AccountService accounts) {
+    AccountsApi(AccountService accounts, RateLimiter loginLimiter) {
         this.accounts = accounts;
+        this.loginLimiter = loginLimiter;
     }
 
     // --- login ------------------------------------------------------------------
@@ -40,6 +43,19 @@ final class AccountsApi {
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, Text.of("api.error.loginFailed")));
         SessionCookies.set(ctx, session);
         return describe(session.user());
+    }
+
+    /**
+     * Counts a login attempt, right or wrong, against the client's allowance.
+     *
+     * @return 0 if it may go ahead, else the seconds to wait
+     */
+    long loginRetryAfterSeconds(Context ctx) {
+        return loginLimiter.tryAcquire(ctx.ip()).retryAfterSeconds();
+    }
+
+    int loginAttemptsPerMinute() {
+        return loginLimiter.requestsPerMinute();
     }
 
     /** Exchanges the refresh cookie for a new access cookie. */

@@ -116,6 +116,9 @@ public final class ApiServer {
     static final Text UNAUTHORIZED_TEXT = Text.of("api.error.unauthorized", API_KEY_HEADER);
     static final String UNAUTHORIZED_MESSAGE = UNAUTHORIZED_TEXT.english();
 
+    /** Login attempts each client may make per minute, whatever the scan limit is. */
+    public static final int LOGIN_ATTEMPTS_PER_MINUTE = 5;
+
     /** Where the before-handler keeps the request's {@link Messages}. */
     private static final String MESSAGES_ATTRIBUTE = "phishnet.messages";
 
@@ -191,8 +194,13 @@ public final class ApiServer {
      * before {@link #start}; without it the account endpoints answer 503.
      */
     public ApiServer withAccounts(AccountService accounts) {
+        return withAccounts(accounts, new RateLimiter(LOGIN_ATTEMPTS_PER_MINUTE));
+    }
+
+    /** Same, with a ready-made limiter for logins (lets tests control its clock). */
+    ApiServer withAccounts(AccountService accounts, RateLimiter loginLimiter) {
         requireNotStarted();
-        this.accountsApi = accounts == null ? null : new AccountsApi(accounts);
+        this.accountsApi = accounts == null ? null : new AccountsApi(accounts, loginLimiter);
         return this;
     }
 
@@ -459,6 +467,14 @@ public final class ApiServer {
 
     private void login(Context ctx) throws SQLException {
         AccountsApi accounts = accounts();
+        long wait = accounts.loginRetryAfterSeconds(ctx);
+        if (wait > 0) {
+            metrics.rateLimitRejection();
+            ctx.header("Retry-After", Long.toString(wait));
+            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS,
+                    Text.of(wait == 1 ? "api.error.loginLimited.one" : "api.error.loginLimited.other",
+                            accounts.loginAttemptsPerMinute(), wait));
+        }
         respond(ctx, HttpStatus.OK, accounts.login(ctx, readJsonObject(ctx)));
     }
 
