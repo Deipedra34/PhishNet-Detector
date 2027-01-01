@@ -43,6 +43,13 @@ public final class SecretFiles {
         }
     }
 
+    /** Makes an existing file readable and writable by its owner only, where permissions are supported. */
+    public static void restrictToOwner(Path file) throws IOException {
+        if (isPosix(file)) {
+            Files.setPosixFilePermissions(file, OWNER_ONLY);
+        }
+    }
+
     private static boolean isPosix(Path path) {
         return path.getFileSystem().supportedFileAttributeViews().contains("posix");
     }

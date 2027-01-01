@@ -10,6 +10,7 @@ import com.phishnet.model.RiskLevel;
 import com.phishnet.model.RiskScore;
 import com.phishnet.model.Signal;
 import com.phishnet.model.UrlComponents;
+import com.phishnet.util.SecretFiles;
 
 import java.io.IOException;
 import java.io.PrintStream;
@@ -541,6 +542,7 @@ public final class HistoryDatabase {
      * Opens a connection for the user account tables, which share this database file but are
      * only added to it when {@code create} is set - a database nobody made accounts in is
      * never changed.
+     * From then on the file holds password hashes, so only its owner may read it.
      *
      * @return the connection, or {@code null} if there are no account tables and {@code create} is false
      */
@@ -564,6 +566,7 @@ public final class HistoryDatabase {
                 conn.close();
                 return null;
             }
+            SecretFiles.restrictToOwner(file);
             try (Statement statement = conn.createStatement()) {
                 for (String ddl : ACCOUNTS_SCHEMA) {
                     statement.execute(ddl);
@@ -571,6 +574,9 @@ public final class HistoryDatabase {
                 statement.execute("PRAGMA user_version = " + ACCOUNTS_SCHEMA_VERSION);
             }
             return conn;
+        } catch (IOException e) {
+            conn.close();
+            throw new SQLException("Could not restrict access to " + file, e);
         } catch (SQLException | RuntimeException e) {
             conn.close();
             throw e;
