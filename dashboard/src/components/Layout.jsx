@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { useSessionUser } from "../api/session.js";
 import { useI18n } from "../i18n/index.js";
 import ApiSettings from "./ApiSettings.jsx";
 import AuthGate from "./AuthGate.jsx";
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
 
 export default function Layout() {
   const { t } = useI18n();
+  const isAdmin = useSessionUser()?.role === "admin";
   return (
     <div className="app">
       <header className="app-header">
@@ -35,6 +37,7 @@ export default function Layout() {
               {t(item.label)}
             </NavLink>
           ))}
+          {isAdmin ? <NavLink to="/users">{t("nav.users")}</NavLink> : null}
         </nav>
         <LanguageSwitcher />
         <UserMenu />
