@@ -34,6 +34,15 @@
   "key.rejected": "Sunucu bu anahtarı reddetti. Anahtarın tamamını kopyaladığınızdan emin olun.",
   "key.storageNote": "Anahtar bu tarayıcının yerel depolamasında saklanır. Sayfanın altındaki \"API anahtarını unut\" bağlantısı onu siler.",
 
+  "login.title": "Oturum aç",
+  "login.intro": "PhishNet kullanıcı hesabınızla oturum açın.",
+  "login.username": "Kullanıcı adı",
+  "login.password": "Parola",
+  "login.submit": "Oturum aç",
+  "login.fillIn": "Kullanıcı adınızı ve parolanızı girin.",
+  "login.useKey": "Bunun yerine API anahtarı kullan",
+  "login.useAccount": "Bunun yerine kullanıcı hesabıyla oturum aç",
+
   "settings.api": "API:",
   "settings.thisServer": "bu sunucu",
   "settings.change": "Değiştir",

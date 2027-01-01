@@ -34,6 +34,15 @@
   "key.rejected": "The server rejected that key. Check that you copied all of it.",
   "key.storageNote": "The key is kept in this browser's local storage. \"Forget API key\" at the bottom of the page removes it.",
 
+  "login.title": "Log in",
+  "login.intro": "Log in with your PhishNet user account.",
+  "login.username": "Username",
+  "login.password": "Password",
+  "login.submit": "Log in",
+  "login.fillIn": "Enter your username and password.",
+  "login.useKey": "Use an API key instead",
+  "login.useAccount": "Log in with a user account instead",
+
   "settings.api": "API:",
   "settings.thisServer": "this server",
   "settings.change": "Change",
