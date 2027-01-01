@@ -4,6 +4,8 @@ import com.phishnet.analyzer.WhoisClient;
 import com.phishnet.api.ApiKeyStore;
 import com.phishnet.api.ApiServer;
 import com.phishnet.api.ScanService;
+import com.phishnet.auth.AccountException;
+import com.phishnet.auth.AccountService;
 import com.phishnet.feeds.ThreatFeedService;
 import com.phishnet.feeds.ThreatFeedSettings;
 import com.phishnet.history.HistoryDatabase;
@@ -19,6 +21,7 @@ import picocli.CommandLine.Spec;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -90,6 +93,8 @@ final class ServeCommand implements Callable<Integer> {
     private final WhoisClient whoisClient;
     private final Function<ThreatFeedSettings, ThreatFeedService> threatFeeds;
     private final Map<String, String> environment;
+    /** Where to ask for an admin account, or {@code null} when there is nobody to ask. */
+    private final AdminSetup.Terminal terminal;
     /** The running server once {@link #call()} has started it, so tests can stop it. */
     private ApiServer startedServer;
 
@@ -99,17 +104,25 @@ final class ServeCommand implements Callable<Integer> {
      */
     ServeCommand(PrintStream out, PrintStream err, WhoisClient whoisClient,
                  Function<ThreatFeedSettings, ThreatFeedService> threatFeeds) {
-        this(out, err, whoisClient, threatFeeds, System.getenv());
+        this(out, err, whoisClient, threatFeeds, System.getenv(), AdminSetup.console());
     }
 
     /** Same, with the environment ({@value ApiKeyStore#KEY_ENV}) swapped out for tests. */
     ServeCommand(PrintStream out, PrintStream err, WhoisClient whoisClient,
                  Function<ThreatFeedSettings, ThreatFeedService> threatFeeds, Map<String, String> environment) {
+        this(out, err, whoisClient, threatFeeds, environment, null);
+    }
+
+    /** Same, with the terminal swapped out too. */
+    ServeCommand(PrintStream out, PrintStream err, WhoisClient whoisClient,
+                 Function<ThreatFeedSettings, ThreatFeedService> threatFeeds, Map<String, String> environment,
+                 AdminSetup.Terminal terminal) {
         this.out = out;
         this.err = err;
         this.whoisClient = whoisClient;
         this.threatFeeds = threatFeeds;
         this.environment = environment;
+        this.terminal = terminal;
     }
 
     @Override
@@ -159,6 +172,14 @@ final class ServeCommand implements Callable<Integer> {
             }
         }
 
+        Path historyFile = databaseFile != null ? Path.of(databaseFile) : HistoryDatabase.defaultPath();
+        // The accounts share the history's database file, whether or not scans are recorded in it.
+        AccountService accounts = noAuth ? null : AccountService.of(new HistoryDatabase(historyFile, false, err));
+        // Before the API key is created, so giving up here can't lose the one time it is shown.
+        if (accounts != null && !setUpAdmin(accounts, historyFile)) {
+            return 1;
+        }
+
         // Loaded only now, after every option and the config have been checked, so a
         // mistyped command line never creates a key file. null = --no-auth.
         ApiKeyStore.LoadedKey apiKey = null;
@@ -175,7 +196,6 @@ final class ServeCommand implements Callable<Integer> {
 
         // null = --no-whois / --no-history-db, same convention as the CLI scan modes.
         // The database is only created on the first recorded scan.
-        Path historyFile = databaseFile != null ? Path.of(databaseFile) : HistoryDatabase.defaultPath();
         HistoryDatabase history = noHistoryDb ? null : new HistoryDatabase(historyFile, true, err);
         // The dashboard's history endpoints only read, like `phishnet history`, so they work
         // even with --no-history-db (which only stops this server from recording scans).
@@ -233,6 +253,32 @@ final class ServeCommand implements Callable<Integer> {
     /** --rate-limit if given, else the config's api.rateLimitPerMinute. */
     private int effectiveRateLimit(PhishNetConfig config) {
         return rateLimit != null ? rateLimit : config.api().rateLimitPerMinute();
+    }
+
+    /**
+     * Creates the first admin account if there is none yet: from the environment, or by asking
+     * in the terminal.
+     *
+     * @return false if the server shouldn't start
+     */
+    private boolean setUpAdmin(AccountService accounts, Path historyFile) {
+        AdminSetup setup = new AdminSetup(accounts, out);
+        try {
+            if (accounts.store().hasUsers()) {
+                return true;
+            }
+            if (setup.fromEnvironment(environment) == null && terminal != null) {
+                setup.offer(terminal, historyFile.resolveSibling(AdminSetup.SKIPPED_FILE_NAME));
+            }
+            return true;
+        } catch (AccountException e) {
+            err.println(Messages.text("serve.error.createAdmin", e.localized()));
+            return false;
+        } catch (SQLException | IOException e) {
+            err.println(Messages.text("serve.error.createAdmin", e.getMessage()));
+            // Nobody asked for an account: a database problem is no reason not to serve the API.
+            return true;
+        }
     }
 
     /** Shows a newly generated key once, in full; otherwise only says where the key comes from. */
