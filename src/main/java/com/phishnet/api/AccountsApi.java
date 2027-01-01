@@ -10,9 +10,13 @@ import io.javalin.http.HttpStatus;
 import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 
 /** The login endpoints ({@code /api/auth/...}), on top of {@link AccountService}. */
 final class AccountsApi {
+
+    /** Where a request's user is kept once looked up. */
+    private static final String USER_ATTRIBUTE = "phishnet.user";
 
     private final AccountService accounts;
 
@@ -29,6 +33,25 @@ final class AccountsApi {
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, Text.of("api.error.loginFailed")));
         SessionCookies.set(ctx, session);
         return describe(session.user());
+    }
+
+    Map<String, Object> me(Context ctx) throws SQLException {
+        return describe(currentUser(ctx).orElseThrow(AccountsApi::loginRequired));
+    }
+
+    /** The user whose session cookie the request carries, if it is a valid one. */
+    Optional<User> currentUser(Context ctx) throws SQLException {
+        User known = ctx.attribute(USER_ATTRIBUTE);
+        if (known != null) {
+            return Optional.of(known);
+        }
+        Optional<User> user = accounts.authenticate(ctx.cookie(SessionCookies.ACCESS));
+        user.ifPresent(found -> ctx.attribute(USER_ATTRIBUTE, found));
+        return user;
+    }
+
+    private static ApiException loginRequired() {
+        return new ApiException(HttpStatus.UNAUTHORIZED, Text.of("api.error.loginRequired"));
     }
 
     // --- shared -------------------------------------------------------------------
