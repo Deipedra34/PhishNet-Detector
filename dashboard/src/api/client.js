@@ -178,7 +178,7 @@ export function createApiClient({ baseUrl = "", apiKey = "", language, onUnautho
   // Set explicitly: otherwise the browser sends its own preference, which may not be the dashboard's.
   const languageHeaders = language ? { "Accept-Language": language } : {};
 
-  async function request(path, init, timeoutMs) {
+  async function send(path, init, timeoutMs, { account = false } = {}) {
     const doFetch = fetchImpl ?? globalThis.fetch.bind(globalThis);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -208,7 +208,9 @@ export function createApiClient({ baseUrl = "", apiKey = "", language, onUnautho
       if (!response.ok) {
         // The PhishNet API always explains its errors as {"error": "..."}.
         if (response.status === 401 && typeof body?.error === "string") {
-          onUnauthorized?.();
+          if (account) {
+            throw new ApiError("auth", body.error, 401);
+          }
           throw new ApiError("auth", translate(apiKey ? "client.keyRejected" : "client.keyRequired"), 401);
         }
         if (response.status === 429 && typeof body?.error === "string") {
@@ -228,6 +230,29 @@ export function createApiClient({ baseUrl = "", apiKey = "", language, onUnautho
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  /**
+   * Sends a request. A 401 means the key or session no longer works - except from the
+   * account endpoints (`account`), where it's simply the answer: wrong password, or not logged in.
+   */
+  async function request(path, init, timeoutMs, options = {}) {
+    try {
+      return await send(path, init, timeoutMs, options);
+    } catch (e) {
+      if (e.kind === "auth" && !options.account) {
+        onUnauthorized?.();
+      }
+      throw e;
+    }
+  }
+
+  function account(method, path, payload) {
+    return request(path, {
+      method,
+      headers: payload ? { "Content-Type": "application/json" } : {},
+      body: payload ? JSON.stringify(payload) : undefined,
+    }, READ_TIMEOUT_MS, { account: true });
   }
 
   function getJson(path, params, timeoutMs = READ_TIMEOUT_MS) {
@@ -260,6 +285,26 @@ export function createApiClient({ baseUrl = "", apiKey = "", language, onUnautho
     /** `GET /api/auth/check`: resolves when the server accepts this client's API key (or needs none). */
     authCheck() {
       return getJson("/api/auth/check");
+    },
+
+    /** `GET /api/auth/status`: `{accountsEnabled}`, whether there is any user account to log in with. */
+    accountStatus() {
+      return account("GET", "/api/auth/status");
+    },
+
+    /** `POST /api/auth/login`: starts a session (in cookies); resolves to the user. */
+    login(username, password) {
+      return account("POST", "/api/auth/login", { username, password });
+    },
+
+    /** `POST /api/auth/logout`. */
+    logout() {
+      return account("POST", "/api/auth/logout");
+    },
+
+    /** `GET /api/auth/me`: the logged-in user; rejects when the API key is used instead. */
+    me() {
+      return account("GET", "/api/auth/me");
     },
 
     /** `POST /api/scan/url`. */
