@@ -237,12 +237,18 @@ final class ServeCommand implements Callable<Integer> {
         out.println("  GET  /api/history/stats");
         out.println("  GET  /api/feeds/status");
         out.println("  GET  /api/auth/check");
+        if (accounts != null) {
+            out.println("  POST /api/auth/login, /api/auth/logout, /api/auth/refresh");
+            out.println("  GET  /api/auth/me, /api/auth/status");
+            out.println("  GET, POST, DELETE /api/users");
+        }
         out.println("  GET  " + ApiServer.METRICS_PATH);
         if (history != null) {
             out.println(Messages.text("serve.recording", history.file()));
         }
         printApiKey(apiKey, server.port());
         if (apiKey != null) {
+            printAccounts(accounts);
             out.println(Messages.text(metricsRequireAuth ? "serve.metrics.auth" : "serve.metrics.open",
                     ApiServer.METRICS_PATH));
         }
@@ -298,6 +304,18 @@ final class ServeCommand implements Callable<Integer> {
             err.println(Messages.text("serve.error.createAdmin", e.getMessage()));
             // Nobody asked for an account: a database problem is no reason not to serve the API.
             return !createAdmin;
+        }
+    }
+
+    /** Says how many accounts can log in, or how to create the first. */
+    private void printAccounts(AccountService accounts) {
+        try {
+            long enabled = accounts.store().list().stream().filter(user -> !user.disabled()).count();
+            out.println(enabled > 0
+                    ? Messages.text("serve.accounts", enabled)
+                    : Messages.text("serve.accounts.none"));
+        } catch (SQLException e) {
+            err.println(Messages.text("serve.error.accountsRead", e.getMessage()));
         }
     }
 
