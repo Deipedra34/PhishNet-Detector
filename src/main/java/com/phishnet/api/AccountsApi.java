@@ -43,6 +43,13 @@ final class AccountsApi {
         return describe(session.user());
     }
 
+    /** Ends the session and clears its cookies. Fine to call without one. */
+    Map<String, Object> logout(Context ctx) throws SQLException {
+        accounts.logout(ctx.cookie(SessionCookies.ACCESS), ctx.cookie(SessionCookies.REFRESH));
+        SessionCookies.clear(ctx);
+        return Map.of("status", "ok");
+    }
+
     Map<String, Object> me(Context ctx) throws SQLException {
         return describe(currentUser(ctx).orElseThrow(AccountsApi::loginRequired));
     }

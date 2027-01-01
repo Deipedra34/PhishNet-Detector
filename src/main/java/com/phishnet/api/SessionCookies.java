@@ -28,6 +28,11 @@ final class SessionCookies {
         add(ctx, ACCESS, session.accessToken(), AccountService.ACCESS_LIFETIME);
     }
 
+    static void clear(Context ctx) {
+        add(ctx, ACCESS, "", Duration.ZERO);
+        add(ctx, REFRESH, "", Duration.ZERO);
+    }
+
     private static void add(Context ctx, String name, String value, Duration lifetime) {
         boolean https = "https".equals(ctx.scheme()) || "https".equalsIgnoreCase(ctx.header("X-Forwarded-Proto"));
         ctx.res().addHeader("Set-Cookie", name + "=" + value + "; Path=/; Max-Age=" + lifetime.toSeconds()
