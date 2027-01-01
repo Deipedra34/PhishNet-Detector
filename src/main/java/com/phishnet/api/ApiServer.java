@@ -57,6 +57,7 @@ import java.util.regex.Pattern;
  * <p>With an API key set ({@link #withApiKey}), every endpoint except {@code GET /api/health}
  * requires it in the {@value #API_KEY_HEADER} header and answers 401 without it. A missing
  * key and a wrong one get the same answer, and keys are compared in constant time.
+ * With user accounts ({@link #withAccounts}), a login session is accepted instead of the key.
  *
  * Every error - bad input, unknown route, oversized body, or an unexpected
  * failure - is answered with a JSON {@code {"error":"..."}} body; stack traces
@@ -483,10 +484,17 @@ public final class ApiServer {
 
     // --- authentication -----------------------------------------------------------------
 
-    private void authorize(Context ctx) {
-        if (accountsApi == null || !OPEN_ACCOUNT_PATHS.contains(ctx.path())) {
-            requireApiKey(ctx);
+    /** Lets a request through if it has the API key, or comes from someone who is logged in. */
+    private void authorize(Context ctx) throws SQLException {
+        if (accountsApi != null) {
+            if (OPEN_ACCOUNT_PATHS.contains(ctx.path())) {
+                return;
+            }
+            if (apiKeyDigest != null && !hasApiKey(ctx) && accountsApi.currentUser(ctx).isPresent()) {
+                return;
+            }
         }
+        requireApiKey(ctx);
     }
 
     // --- API key ----------------------------------------------------------------------
@@ -496,12 +504,16 @@ public final class ApiServer {
             // Browsers send CORS preflights without custom headers, so they can't carry the key.
             return;
         }
+        if (!hasApiKey(ctx)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, UNAUTHORIZED_TEXT);
+        }
+    }
+
+    private boolean hasApiKey(Context ctx) {
         String provided = ctx.header(API_KEY_HEADER);
         // Digests are compared rather than the keys, so the comparison takes the same time
         // whatever the provided key's length or how much of it matches.
-        if (provided == null || !MessageDigest.isEqual(sha256(provided), apiKeyDigest)) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, UNAUTHORIZED_TEXT);
-        }
+        return provided != null && MessageDigest.isEqual(sha256(provided), apiKeyDigest);
     }
 
     private static byte[] sha256(String value) {
