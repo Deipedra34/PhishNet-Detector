@@ -127,6 +127,16 @@ public final class UserStore {
         return users;
     }
 
+    /** Stamps the account's last login with the current time. */
+    public void recordLogin(long id) throws SQLException {
+        try (Connection conn = database.openAccounts(true);
+             PreparedStatement update = conn.prepareStatement("UPDATE users SET last_login_at = ? WHERE id = ?")) {
+            update.setString(1, now().toString());
+            update.setLong(2, id);
+            update.executeUpdate();
+        }
+    }
+
     private Instant now() {
         return clock.instant().truncatedTo(ChronoUnit.MILLIS);
     }
